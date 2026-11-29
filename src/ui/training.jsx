@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Plus, Upload, Trash2, Check, Copy, Scissors, Undo2, CalendarClock, CalendarCheck, Wand2, Download, Trophy, ClipboardList } from 'lucide-react';
 import { PlanImportSheet } from './plan-import.jsx';
+import { findPlanDuplicates } from '../lib/ical.js';
 import { dayVitals } from '../lib/readiness.js';
 import { useData, update, getData, getSeries, getLocalSeries, putSeries, uid } from '../lib/store.js';
 import { today, weeks, mondayOf, buildActivity, evaluate, estimatePlanLoad, matchPlan, compliance, sportSummary, sessionCompliance, cropActivity, localDate, reevaluate } from '../lib/activities.js';
@@ -111,6 +112,13 @@ export function Training({ openActivity, openAdd }) {
                 </div>
               </>
             );
+          })()}
+          {(() => {
+            // Doppelt geplante Einheiten (z. B. aus mehreren Importen) oder App-Einheiten neben dem Plan der Trainerin.
+            const dups = findPlanDuplicates(plan, monday, days[6]);
+            if (!dups.length) return null;
+            const min = plan.filter((p) => dups.includes(p.id)).reduce((a, p) => a + (Number(p.minutes) || 0), 0);
+            return <div className="notice" style={{ background: 'var(--warnbg)', color: 'var(--warn)' }}><b>{dups.length} Einheit(en) doppelt geplant</b> ({fmtMin(min)}) – gleicher Tag und gleiche Sportart, oder App-Einheiten neben dem Plan der Trainerin. Sie zählen im Soll mit. <button className="secondary" style={{ marginTop: 6 }} onClick={() => { update((d) => ({ ...d, plan: d.plan.filter((p) => !dups.includes(p.id)) })); toast(`${dups.length} doppelte Einheit(en) entfernt`); }}>Aufräumen</button></div>;
           })()}
           {(() => { const wp = weekPeriod(monday, settings.schedule); return wp && <div className="notice">{wp.label}: {wp.days} Tag(e) diese Woche · Umfang ca. {Math.round(wp.factor * 100)} %</div>; })()}
           {monday === mondayOf(t) && <AdaptCard />}

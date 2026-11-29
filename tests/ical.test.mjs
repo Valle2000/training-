@@ -39,7 +39,7 @@ test('Textheuristiken', () => {
   assert.equal(zoneFromText('Schwelle 3x10'), 'I3');
 });
 
-test('Feed hat Vorrang: offene App-Einheiten in TP-Wochen fliegen raus, erledigte und andere Wochen bleiben', () => {
+test('Feed hat Vorrang: App-Einheiten in TP-Wochen fliegen raus (auch erledigt markierte), andere Wochen bleiben', () => {
   let n = 0; const id = () => `n${++n}`;
   const plan = [
     { id: 'a', source: 'trainingpeaks', externalId: 'tp-old', date: '2026-12-02', done: false },
@@ -51,9 +51,9 @@ test('Feed hat Vorrang: offene App-Einheiten in TP-Wochen fliegen raus, erledigt
     { id: 'd', source: 'trainingpeaks', externalId: 'tp-x', date: '2026-11-20', done: false },
   ];
   const r = mergeFeedPlan(plan, icsToPlan(ICS), id);
-  assert.equal(r.removed, 3); assert.equal(r.replacedOwn, 2);
-  assert.ok(!r.plan.find((p) => p.id === 'c') && !r.plan.find((p) => p.id === 'e'));
-  assert.ok(['b', 'd', 'f', 'g'].every((id) => r.plan.find((p) => p.id === id)));
+  assert.equal(r.removed, 4); assert.equal(r.replacedOwn, 3);
+  assert.ok(!['c', 'e', 'f'].some((id) => r.plan.find((p) => p.id === id)));
+  assert.ok(['b', 'd', 'g'].every((id) => r.plan.find((p) => p.id === id)));
   assert.equal(r.plan.filter((p) => p.externalId === 'tp-1').length, 1);
   assert.equal(r.added, 3);
 });
@@ -76,4 +76,23 @@ test('App-Pläne nur außerhalb der TrainingPeaks-Wochen', async () => {
   const plan = [{ source: 'trainingpeaks', date: '2026-12-02', minutes: 60 }];
   const items = [{ date: '2026-11-30' }, { date: '2026-12-06' }, { date: '2026-12-07' }];
   assert.deepEqual(outsideTpWeeks(items, plan).map((x) => x.date), ['2026-12-07']);
+});
+
+test('Kein doppeltes Soll: zwei Screenshots derselben Woche, erneuter Import nach „Erledigt“', async () => {
+  const { mergeFeedPlan, findPlanDuplicates } = await import('../src/lib/ical.js');
+  let n = 0; const id = () => `n${++n}`;
+  const tp = (ext, date, sport, minutes) => ({ externalId: ext, source: 'trainingpeaks', date, sport, minutes, title: 'x' });
+  // Screenshot 1 und 2 zeigen beide Mittwoch
+  const batch = [tp('img-1', '2026-12-02', 'xc_skate', 90), tp('img-2', '2026-12-02', 'xc_skate', 95), tp('img-3', '2026-12-03', 'run', 50)];
+  let r = mergeFeedPlan([], batch, id);
+  assert.equal(r.added, 2);
+  // Mittwoch als erledigt markiert, dann dieselbe Woche neu eingelesen (andere externalIds)
+  const plan = r.plan.map((p) => (p.date === '2026-12-02' ? { ...p, done: true } : p));
+  r = mergeFeedPlan(plan, [tp('img-9', '2026-12-02', 'xc_classic', 90), tp('img-10', '2026-12-03', 'run', 50)], id);
+  const wed = r.plan.filter((p) => p.date === '2026-12-02');
+  assert.equal(wed.length, 1, 'erledigte TP-Einheit nicht doppelt');
+  assert.equal(r.plan.reduce((a, p) => a + p.minutes, 0), 140);
+  // Altbestand mit Doppelten aufräumen
+  const old = [{ id: 'a', date: '2026-12-02', sport: 'xc_skate', minutes: 90, source: 'trainingpeaks' }, { id: 'b', date: '2026-12-02', sport: 'rollerski_skate', minutes: 85, source: 'trainingpeaks', done: true }, { id: 'c', date: '2026-12-04', sport: 'bike', minutes: 60, source: 'wizard' }, { id: 'd', date: '2026-12-10', sport: 'bike', minutes: 60, source: 'wizard' }];
+  assert.deepEqual(findPlanDuplicates(old, '2026-11-30', '2026-12-13').sort(), ['a', 'c']);
 });
