@@ -5495,11 +5495,11 @@
  {
   "id": "mwxj0kgfgbfkz",
   "deleted": false,
-  "updated_at": "2026-11-26T12:26:12.53278+00:00",
+  "updated_at": "2026-11-28T19:42:00.740125+00:00",
   "data": {
    "id": "mwxj0kgfgbfkz",
    "date": "2026-11-28",
-   "done": false,
+   "done": true,
    "load": 50,
    "zone": "I1",
    "notes": "Laufen, 1:00:00. Keine weiteren Vorgaben sichtbar.",
@@ -5595,11 +5595,11 @@
  {
   "id": "mwxj0kgfy6nfk",
   "deleted": false,
-  "updated_at": "2026-11-26T12:26:12.532697+00:00",
+  "updated_at": "2026-11-28T19:42:00.737799+00:00",
   "data": {
    "id": "mwxj0kgfy6nfk",
    "date": "2026-11-28",
-   "done": false,
+   "done": true,
    "load": 220,
    "zone": "I4",
    "notes": "8x4min im Bereich I4 Skating, insgesamt 2:00:00.",
