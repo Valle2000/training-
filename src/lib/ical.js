@@ -158,3 +158,11 @@ export function findPlanDuplicates(plan, from, to) {
   for (const p of keep) if (p.source !== 'trainingpeaks' && tpWeeksSet.has(mondayOf(p.date)) && !drop.includes(p)) drop.push(p);
   return drop.map((p) => p.id);
 }
+
+// Wochenstunden aus dem Plan der Trainerin (Montag → Stunden). In diesen Wochen ist das ihr Plan das Wochenziel.
+export function tpWeekHours(plan) {
+  const out = {};
+  for (const p of plan) if (p.source === 'trainingpeaks') { const m = mondayOf(p.date); out[m] = (out[m] || 0) + (Number(p.minutes) || 0) / 60; }
+  for (const k of Object.keys(out)) out[k] = Math.round(out[k] * 10) / 10;
+  return out;
+}

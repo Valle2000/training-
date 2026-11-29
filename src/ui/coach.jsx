@@ -4,7 +4,7 @@ import { planForEdit, applyPlanEdits } from '../lib/plan-edit.js';
 import { shrinkImage } from '../lib/plan-import.js';
 import { PlanImportSheet } from './plan-import.jsx';
 import { useData, update, getData, uid } from '../lib/store.js';
-import { outsideTpWeeks } from '../lib/ical.js';
+import { outsideTpWeeks, tpWeekHours } from '../lib/ical.js';
 import { coachSummary, today, weeks as weekStats } from '../lib/activities.js';
 import { seasonPlan, seasonStart, PHASES } from '../lib/season.js';
 import { addDays } from '../lib/metrics.js';
@@ -231,7 +231,8 @@ function buildDaten(data, t) {
   const base = Number(ss.baseHours) || Math.round(avg) || 10, peak = Number(ss.peakHours) || Math.round(base * 1.25);
   const start = ss.start || seasonStart(t);
   const wk = seasonPlan(data.races, { start, end: ss.end || addDays(addDays(start, 365), -1), baseHours: base, peakHours: peak });
-  daten.saison = wk.filter((w) => w.to >= t).slice(0, 4).map((w) => ({ ab: w.from, phase: PHASES[w.phase].label, zielStunden: w.targetHours }));
+  const tpH = tpWeekHours(data.plan);
+  daten.saison = wk.filter((w) => w.to >= t).slice(0, 4).map((w) => ({ ab: w.from, phase: PHASES[w.phase].label, zielStunden: tpH[w.from] ?? w.targetHours, ...(tpH[w.from] != null ? { planDerTrainerin: true } : {}) }));
   daten.geplant = planForEdit(data.plan, t, 14);
   return daten;
 }

@@ -96,3 +96,9 @@ test('Kein doppeltes Soll: zwei Screenshots derselben Woche, erneuter Import nac
   const old = [{ id: 'a', date: '2026-12-02', sport: 'xc_skate', minutes: 90, source: 'trainingpeaks' }, { id: 'b', date: '2026-12-02', sport: 'rollerski_skate', minutes: 85, source: 'trainingpeaks', done: true }, { id: 'c', date: '2026-12-04', sport: 'bike', minutes: 60, source: 'wizard' }, { id: 'd', date: '2026-12-10', sport: 'bike', minutes: 60, source: 'wizard' }];
   assert.deepEqual(findPlanDuplicates(old, '2026-11-30', '2026-12-13').sort(), ['a', 'c']);
 });
+
+test('Wochenziel aus dem Plan der Trainerin', async () => {
+  const { tpWeekHours } = await import('../src/lib/ical.js');
+  const h = tpWeekHours([{ source: 'trainingpeaks', date: '2026-11-24', minutes: 90 }, { source: 'trainingpeaks', date: '2026-11-29', minutes: 150, done: true }, { source: 'wizard', date: '2026-11-25', minutes: 60 }]);
+  assert.deepEqual(h, { '2026-11-23': 4 });
+});

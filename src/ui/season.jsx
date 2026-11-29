@@ -7,6 +7,7 @@ import { PHASES, seasonPlan, seasonStart, gapPct, parseTime, fmtTime, PRIORITY_I
 import { SeasonChart, LineChart } from './charts.jsx';
 import { Sheet, fmtDate, fmtNum, toast } from './common.jsx';
 import { RaceApproachFields, FOCUS_HELP } from './race-approach.jsx';
+import { tpWeekHours } from '../lib/ical.js';
 const RACE_APPROACH_TECH = ['Lauf', 'Rad'];
 
 import { RaceReport, RacePlanSheet } from './race-plan.jsx';
@@ -51,7 +52,9 @@ export function Season() {
   const baseHours = Number(s.baseHours) || Math.round(avg) || 10;
   const peakHours = Number(s.peakHours) || Math.round(baseHours * 1.25) || 14;
   const start = s.start || seasonStart(t), end = s.end || addDays(addDays(start, 365), -1);
-  const wk = useMemo(() => seasonPlan(races, { start, end, baseHours, peakHours }).map((w) => ({ ...w, color: PHASES[w.phase].color })), [races, start, end, baseHours, peakHours]);
+  // Wochen mit Plan der Trainerin: deren Summe ist das Wochenziel.
+  const tpHours = useMemo(() => tpWeekHours(plan), [plan]);
+  const wk = useMemo(() => seasonPlan(races, { start, end, baseHours, peakHours }).map((w) => ({ ...w, color: PHASES[w.phase].color, ...(tpHours[w.from] != null ? { targetHours: tpHours[w.from], tp: true } : {}) })), [races, start, end, baseHours, peakHours, tpHours]);
   const actual = useMemo(() => { const out = {}; for (const a of activities) { const m = mondayOf(a.date); out[m] = (out[m] || 0) + (a.durationS || 0) / 3600; } return out; }, [activities]);
   const cur = wk.find((w) => t >= w.from && t <= w.to);
   const nr = nextRace(races.filter((r) => r.priority === 'A'), t) || nextRace(races, t);

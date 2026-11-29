@@ -284,7 +284,8 @@ function WeekList({ monday, onEdit }) {
   const [hours, setHours] = useState('');
   const suggest = { krank: 0.6, erschoepft: 0.8, alltag: 0.85, reise: 0.7, gut: 1.05 };
   const REASONS = [['krank', 'Krank'], ['erschoepft', 'Erholung schlecht'], ['alltag', 'Alltag / Beruf'], ['reise', 'Reise'], ['gut', 'Gut erholt, mehr Umfang']];
-  const plannedNow = plan.filter((p) => p.date >= monday && p.date <= sunday && !p.done).reduce((a, p) => a + (Number(p.minutes) || 0), 0) / 60;
+  // Wochensumme = alle geplanten Einheiten der Woche, auch schon erledigte (sonst sinkt „geplant“ mit jedem Haken).
+  const plannedNow = plan.filter((p) => p.date >= monday && p.date <= sunday).reduce((a, p) => a + (Number(p.minutes) || 0), 0) / 60;
   const applyTarget = () => {
     const h = Number(String(hours).replace(',', '.'));
     if (!reason) return toast('Bitte einen Grund wählen');
@@ -297,7 +298,7 @@ function WeekList({ monday, onEdit }) {
   };
   const days = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
   const items = plan.filter((p) => p.date >= monday && p.date <= days[6]);
-  const planned = items.filter((p) => !p.done).reduce((a, p) => a + (Number(p.minutes) || 0), 0);
+  const planned = items.reduce((a, p) => a + (Number(p.minutes) || 0), 0);
   const done = activities.filter((a) => a.date >= monday && a.date <= days[6]).reduce((a, x) => a + (x.durationS || 0) / 60, 0);
   const hardDays = new Set(items.filter((p) => HARD_ZONES.includes(p.zone) && !p.done).map((p) => p.date));
   const adjacentHard = days.slice(0, 6).filter((d, i) => hardDays.has(d) && hardDays.has(days[i + 1]));
@@ -311,7 +312,9 @@ function WeekList({ monday, onEdit }) {
   };
   const shift = (p, dm) => adjust(p, (Number(p.minutes) || 0) + dm);
   // Wochenziel (Soll) in den Einstellungen: automatisch auf die Einheiten verteilen, nur auf Wunsch.
-  const target = settings.weekTargets?.[monday] ?? adjust0?.hours ?? null;
+  // In Wochen mit Plan der Trainerin ist ihr Plan das Ziel – kein eigenes Wochenziel daneben.
+  const tpWeek = items.some((p) => p.source === 'trainingpeaks');
+  const target = tpWeek ? null : settings.weekTargets?.[monday] ?? adjust0?.hours ?? null;
   const diffH = target == null ? null : Math.round((plannedNow - target) * 10) / 10;
   const distribute = () => {
     const next = scaleWeek(getData().plan, monday, sunday, target * 60);
@@ -373,7 +376,8 @@ function WeekList({ monday, onEdit }) {
           <p className="muted small">Lockere Einheiten werden zuerst angepasst, harte Einheiten bleiben möglichst. Die neue Summe gilt dann wieder als fester Wert.</p>
           <div className="row" style={{ gap: 6 }}><button className="primary" onClick={applyTarget}><Check size={16} />Übernehmen</button><button className="ghost" onClick={() => setTuning(false)}>Abbrechen</button></div>
         </div>}
-        {target == null && <div className="row" style={{ marginTop: 8 }}><button className="secondary wide" onClick={setTarget}>Aktuelle Summe als Wochenziel festlegen ({(Math.round(plannedNow * 10) / 10).toString().replace('.', ',')} h)</button></div>}
+        {tpWeek && <p className="muted small" style={{ margin: '6px 0 0' }}>Wochenziel = Plan deiner Trainerin ({fmtDuration(planned * 60)}). Erledigt {fmtDuration(done * 60)}{done >= planned * 0.95 ? ' – Woche geschafft 💪' : `, noch ${fmtDuration(Math.max(0, planned - done) * 60)}`}.</p>}
+        {target == null && !tpWeek && <div className="row" style={{ marginTop: 8 }}><button className="secondary wide" onClick={setTarget}>Aktuelle Summe als Wochenziel festlegen ({(Math.round(plannedNow * 10) / 10).toString().replace('.', ',')} h)</button></div>}
         {target != null && diffH !== 0 && <div className="notice" style={{ marginTop: 8 }}>
           Geplant {(Math.round(plannedNow * 10) / 10).toString().replace('.', ',')} h, Wochenziel {String(target).replace('.', ',')} h: {diffH > 0 ? `${String(diffH).replace('.', ',')} h mehr` : `${String(-diffH).replace('.', ',')} h weniger`}.
           <div className="row" style={{ gap: 6, marginTop: 6 }}><button className="secondary" onClick={distribute}>Stunden automatisch verteilen</button><button className="ghost" onClick={setTarget}>Ziel anpassen</button></div>
