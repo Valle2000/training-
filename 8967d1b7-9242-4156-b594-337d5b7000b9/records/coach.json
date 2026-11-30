@@ -1618,5 +1618,213 @@
    },
    "question": "Diese Woche war wie geplant Ski weg bewusst etwas niedriger aber dann sollte ich 1h race pace machen mein Pulsgurt hat auch nicht funktioniert und ich habe nur mit hbadgemenksmessubg gemacht aber ich bin gefühlt nicht in die totale Ausbesserung gekommen ich konnte mein Puls nicht richtig hochtreiben also ähnliches Problem wie bei dem Berglauf die Woche war eigentlich etwas reduzierter aber ich war Sonntag dann von Gefühl schon einigermaßen fit und hat sich u h ok angefühlt aber gerade hintenraus konnte ich nicht richtig tief gehen "
   }
+ },
+ {
+  "id": "mx2zjs8sibkk0",
+  "deleted": false,
+  "updated_at": "2026-11-30T08:07:54.208563+00:00",
+  "data": {
+   "id": "mx2zjs8sibkk0",
+   "key": "1t8m50c",
+   "date": "2026-11-30",
+   "result": {
+    "model": "claude-opus-5-5",
+    "usage": {
+     "input": 4,
+     "output": 10256,
+     "cacheRead": 0,
+     "cacheWrite": 47677
+    },
+    "analyse": [
+     {
+      "text": "Rollski Skating am 28.11.: 125 min, 24 min I4, kein I5, RPE 9. Bei HFmax 193 nicht über 180 zu kommen, obwohl es sich sehr hart anfühlt, passt zu akkumulierter Ermüdung und eventuell leeren Glykogenspeichern. Die Woche davor hatte 17,8 h, am 25.11. eine harte Doppeleinheit und am 26.11. nur 4,2 h Schlaf. Auch das Gelände spielt mit: Auf Rollski geht der Puls oft weniger hoch als beim Laufen bergauf. Die HRV ist stabil (157 am 27.11., 149 am 29.11.), der Ruhepuls mit 41 aber leicht erhöht. Bewertung: beobachten. Bleibt der Puls in den nächsten harten Einheiten gedämpft und steigt der Ruhepuls weiter, die Intensität streichen.",
+      "titel": "Samstag: Puls gedämpft trotz hartem Pushen",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "Die Wochen ab 2.11. und ab 23.11. liegen bei rund 80–92 % I1 und damit nahe am Weltklasse-Muster (92/4/4). Die Woche ab 16.11. hatte mit 2,2 h I2 (17 %) viel Grauzone. Die Lauf-Intervalle laufen oft in I4 statt I3: 25.11. mit 14 min I3 und 16 min I4, 11.11. mit 20 min I4, 22.11. mit 41 min I4 auf Rollski. Für Double Threshold muss genau das kontrolliert bleiben.",
+      "titel": "Intensitätsverteilung",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "Nach dem Infekt (12.–25.10.) ging es von 10,9 h direkt auf 20,2 h (+85 %, Woche ab 2.11.). Das ist genau die Art Sprung, die mit mehr Infekten einhergeht (Svendsen 2016). Seitdem pendelt der Umfang zwischen 13 und 18 h. Das Belastungsverhältnis liegt bei 1,4 und damit knapp unter der Warnschwelle 1,5. Mit 404 h ist die Saison 26/27 schon stark. Ziel: gleichmäßiger statt zickzack.",
+      "titel": "Umfang und Belastungssprünge",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "Watt pro Schlag stieg von 1,35 W/bpm (31.10.: 213 W/158) auf 1,43–1,48 (7.11.: 227 W/153; 18.11.: 213 W/149). Die aerobe Effizienz verbessert sich leicht. Am 18.11. lag die Einheit allerdings komplett in I1/I2, ohne I3, und ist deshalb nur bedingt vergleichbar. Gut als Fortschrittsmesser, künftig bei gleicher Zielintensität fahren.",
+      "titel": "Key Session SkiErg 3×20 min",
+      "bewertung": "gut"
+     },
+     {
+      "text": "Von 13 Nächten lagen 9 unter 7 h, der Schlafscore meist bei 60–70, Nightly Recharge oft 3. Die HRV (116–158) zeigt keinen fallenden Trend. Schlaf ist dein größter ungenutzter Hebel, gerade jetzt mit Reise und Höhe.",
+      "titel": "Erholung: Schlaf ist der Engpass",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "Der Einstieg mit einem DT-Tag pro Woche ist sinnvoll, aber als Ersatz für einen harten Tag, nicht zusätzlich. Bisher hattest du faktisch schon harte Doppeltage (22.11., 25.11.), nur zu hart. DT heißt: Laktat 2–3,5 mmol/l, laut deiner Schwelle (170) beim Laufen etwa 158–166 bpm, auf dem SkiErg eher 150–160 bpm, letzte Wiederholung wie die erste. Die Evidenz für DT stammt aus Praxisberichten und kleinen Studien, nicht aus kontrollierten Vergleichen. Mehr I4/I5 erst ab Januar gezielt Richtung Engadiner (A, 14.3.), dann maximal 1 harte Einheit plus DT pro Woche.",
+      "titel": "Strategie: Double Threshold und mehr Intensität",
+      "bewertung": "info"
+     },
+     {
+      "text": "Zuletzt nur 1 Einheit pro Woche statt der geplanten 2, und es sind keine Übungsdaten erfasst (kraftLetzte4Wochen leer). In der beginnenden Rennsaison reichen 1–2 Einheiten zum Erhalt, schwer und explosiv, nicht am Tag vor DT oder Rennen. Trag Übungen und Lasten ein, damit sich der Verlauf beurteilen lässt.",
+      "titel": "Krafttraining",
+      "bewertung": "info"
+     },
+     {
+      "text": "Der Plan enthält Unstimmigkeiten: am 5.12. eine Einheit I4 6×3 plus 155 min Lauf, am 12.12. 175 min Lauf neben I4. Zudem ist am 2.12. nur die Abend-DT-Einheit eingetragen. In der Woche ab 7.12. kommen DT und I4 im Abstand von 3 Tagen dazu. Die Lauf-Doppelungen würde ich streichen. In Höhe sollte kein I4 am zweiten Tag stattfinden.",
+      "titel": "Bestehender Wizard-Plan",
+      "bewertung": "achtung"
+     }
+    ],
+    "costUsd": 0.4435,
+    "quellen": [
+     "Walther et al. 2023, Front Physiol – Junioren → Senioren, 17 Weltklasse-Langläufer",
+     "Walther, Kocbach & Sandbakk 2025, Eur J Sport Sci – Day-to-day Periodisierung",
+     "Sandbakk et al. 2025, Sports Med Open – Best Practice norwegischer Weltklasse-Trainer",
+     "Casado et al. 2023 – Das norwegische Modell (Review)",
+     "Seiler & Kjerland 2006, Scand J Med Sci Sports – Intensitätsverteilung",
+     "Svendsen et al. 2016, Br J Sports Med – Training und Infekte bei Elite-Langläufern",
+     "Plews et al. 2013 / Granero-Gallegos et al. 2020 – HRV-gesteuertes Training",
+     "Meeusen et al. 2013, Med Sci Sports Exerc – Konsens Übertraining",
+     "Walsh et al. 2021, Br J Sports Med – Schlaf und Athleten",
+     "Rønnestad & Mujika 2014, Scand J Med Sci Sports – Krafttraining",
+     "Wilson et al. 2012, J Strength Cond Res – Interferenz Kraft/Ausdauer",
+     "Kettunen et al. 2023, Scand J Med Sci Sports – Höhentraining bei Langläufern",
+     "Mountjoy et al. 2023, Br J Sports Med – IOC-Konsens REDs",
+     "Jeukendrup 2017, Sports Med – Darmtraining",
+     "Bosquet et al. 2007, Med Sci Sports Exerc – Tapering"
+    ],
+    "warnungen": [
+     "Gedämpfter Maximalpuls bei RPE 9 plus Ruhepuls 41: Liegt der Ruhepuls am Mittwochmorgen ≥ 41 oder die HRV deutlich unter deinem Normalbereich (z. B. < 130), DT streichen und locker trainieren.",
+     "Höhe im Engadin (~1800 m): Der Puls liegt bei gleichem Tempo höher, der Maximalpuls oft niedriger. Die ersten Tage nur I1, viel trinken, genug Kohlenhydrate. Ein Kurzaufenthalt bringt keinen Höheneffekt auf das Blut.",
+     "Reise, Hotel und Höhe erhöhen das Infektrisiko: Hände waschen, keine geteilten Flaschen. Bei Fieber oder Symptomen unterhalb des Halses kein Training.",
+     "Schlaf unter 7 h in 9 von 13 Nächten: Ziel sind 8 h, vor allem vor dem DT-Tag und nach der Anreise.",
+     "Energiemangel vermeiden: Bei 12–18 h pro Woche und 80 kg sind große Mengen Kohlenhydrate nötig. Gedämpfter Puls und hohes RPE können auch ein Zeichen von leeren Speichern sein.",
+     "Annahme: Engadin-Reise vom 3.12. abends bis 6.12. mittags. Ist die Woche ab 7.12. gemeint, den DT-Tag und die Schneetage entsprechend um eine Woche verschieben."
+    ],
+    "wochenplan": [
+     {
+      "zone": "Ruhe",
+      "datum": "2026-11-30",
+      "sport": "rest",
+      "titel": "Ruhetag",
+      "minuten": 0,
+      "belastung": 0,
+      "beschreibung": "Kompletter Ruhetag nach der 17,8-h-Woche und dem gedämpften Puls am Samstag. Viel essen (Kohlenhydrate auffüllen), Ziel 8 h Schlaf. Optional 15 min lockere Mobility."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-01",
+      "sport": "rollerski_classic",
+      "titel": "Grundlage Doppelstock",
+      "minuten": 120,
+      "belastung": 105,
+      "beschreibung": "Locker unter 139 bpm, ca. 50 % Doppelstock als Vorbereitung auf Gastein klassisch. Gegen Ende 4× 15 s Steigerungen. Danach 10 min Mobility."
+     },
+     {
+      "zone": "I3",
+      "datum": "2026-12-02",
+      "sport": "skierg",
+      "titel": "Double Threshold morgens: SkiErg 5×6 min",
+      "minuten": 70,
+      "belastung": 85,
+      "beschreibung": "Nur wenn Ruhepuls ≤ 40 und HRV im Normalbereich. 20 min ein, dann 5× 6 min an der Schwelle mit 1 min Pause, 15 min aus. Ziel ca. 150–160 bpm oder Laktat 2–3,5 mmol/l. Kontrolliert: ruhige Atmung, letzte Wiederholung wie die erste, Watt notieren (Vergleich mit 3×20)."
+     },
+     {
+      "zone": "I3",
+      "datum": "2026-12-02",
+      "sport": "run",
+      "titel": "Double Threshold abends: Lauf 10×3 min",
+      "minuten": 60,
+      "belastung": 75,
+      "beschreibung": "Mindestens 6 h nach der Morgeneinheit. 15 min ein, dann 10× 3 min mit 1 min Trabpause, 10 min aus. Puls 158–166 bpm, NICHT über 168 (deine Schwelle liegt bei 170). Fühlt es sich schwerer an als RPE 6: auf 6–8 Wiederholungen kürzen."
+     },
+     {
+      "zone": "Kraft",
+      "datum": "2026-12-03",
+      "sport": "strength",
+      "titel": "Kraft (Erhalt, schwer + explosiv)",
+      "minuten": 50,
+      "belastung": 35,
+      "beschreibung": "Morgens, vor der Anreise. 10 min Aufwärmen. Kniebeuge 4×4 bei ca. 85 % 1RM, explosiv hoch. Rumänisches Kreuzheben 3×5 schwer. Klimmzüge mit Zusatzgewicht 4×4. Kabelzug Doppelstock (stehend, beidarmig) 3×6 explosiv. Box Jumps 3×5 mit voller Pause. Copenhagen Plank 2×20 s je Seite. Satzpausen 2–3 min, kein Muskelversagen."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-03",
+      "sport": "run",
+      "titel": "Locker laufen vor der Abreise",
+      "minuten": 45,
+      "belastung": 38,
+      "beschreibung": "Ganz locker unter 135 bpm, flach. Danach Anreise ins Engadin: viel trinken, früh ins Bett."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-04",
+      "sport": "xc_skate",
+      "titel": "Schnee-Einstieg Skating, Technik",
+      "minuten": 100,
+      "belastung": 95,
+      "beschreibung": "Erster Tag auf ~1800 m: streng I1 (Puls unter 139, eher 125–135, da er in der Höhe schneller steigt). Technikfokus: 1-1 und 2-1, Gleiten, Balance. Ausreichend trinken."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-04",
+      "sport": "xc_classic",
+      "titel": "Klassisch locker, Technik",
+      "minuten": 60,
+      "belastung": 55,
+      "beschreibung": "Nachmittags. Diagonal und Doppelstock locker, Ski und Wachs für Gastein testen. 4× 10 s schnelle Doppelstock-Antritte mit voller Pause."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-05",
+      "sport": "xc_classic",
+      "titel": "Lange Grundlage klassisch mit Rennverpflegung",
+      "minuten": 180,
+      "belastung": 160,
+      "beschreibung": "Locker I1, ca. 50–60 % Doppelstock (Gastein 30 km klassisch). 60–80 g KH/h üben, ruhig mit Rennprodukten. Wegen Ermüdung und Höhe bewusst kein I4. Bei sehr gutem Gefühl und normalem Ruhepuls in der zweiten Hälfte 5× 1 min zügig (I2/I3), sonst nicht."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-06",
+      "sport": "xc_skate",
+      "titel": "Skating locker vor der Abreise",
+      "minuten": 75,
+      "belastung": 65,
+      "beschreibung": "Morgens locker I1, gegen Ende 6× 12 s Sprint mit voller Pause. Danach Abreise, auf der Fahrt essen und trinken."
+     }
+    ],
+    "zusammenfassung": "Gute Basis: Fitness 82,5 (Saisonhoch-Nähe), Form −15,4 im normalen Aufbaubereich, lockere Einheiten meist wirklich locker (KW ab 23.11.: 92 % I1). Der gedämpfte Puls am Samstag (28.11.) bei RPE 9 ist ein Ermüdungshinweis, kein Alarm: Ruhepuls am 29.11. leicht erhöht (41 statt 36–38), Schlaf meist unter 7 h, Belastungsverhältnis 1,4. Diese Woche ist laut Saisonplan ohnehin leichter (12,2 h). Daher heute Ruhe, ein kontrollierter erster Double-Threshold-Tag zu Hause und im Engadin nur Grundlage und Technik auf Schnee mit Blick auf Gastein (30 km klassisch, 19.12.)."
+   },
+   "question": "An sich ganz gutes feeling am Samstag nur Puls etwas gedämpft ich habe sehr hart gepusht aber nicht über 180 gekommen nächste Woche Engadin Anreise Donnerstag Abend und Abreise Sonntag Mittag "
+  }
+ },
+ {
+  "id": "mx346puxoyg8m",
+  "deleted": false,
+  "updated_at": "2026-11-30T10:17:42.345764+00:00",
+  "data": {
+   "id": "mx346puxoyg8m",
+   "date": "2026-11-30",
+   "mode": "frage",
+   "result": {
+    "model": "claude-sonnet-5-5",
+    "usage": {
+     "input": 4,
+     "output": 1179,
+     "cacheRead": 46999,
+     "cacheWrite": 0
+    },
+    "antwort": "Ehrliche Einschätzung mit Unsicherheit: Ich habe keine Marathon- oder Lauf-Bestzeiten, keine Lauf-Schwellenwerte und keine Pace-Daten. Die Daten zeigen nur Pulse und Belastung, nicht das Tempo. Eine Prognose ist daher grob.\n\nWas die Daten zeigen:\n- Halbmarathon 11.10.: 15,7 % Rückstand auf den Sieger, also deutlich unter Spitzenniveau im Laufen. Die genaue Zeit fehlt.\n- Dein Ziel Sub 1:15 in Freiburg (4.4.2027) ist ein Hinweis auf dein aktuelles Niveau von etwa 3:30–3:35 min/km.\n- Starke Ausdauerbasis: ca. 15–19 h pro Woche, davon viel I1, Laufanteil aber meist nur 3–6 h.\n- Schwelle: Laktatschwellenpuls 170 bei Maxpuls 193 (88 %). Das ist hoch und spricht für gute Ausdauer.\n\nRichtwerte (Faustregel, keine Studienzahl): Der Marathon wird meist grob 2,1–2,2× die Halbmarathonzeit plus Reserve.\n- Wenn Sub 1:15 im Frühjahr klappt, sind im Herbst bei Marathonfokus etwa 2:35–2:40 realistisch.\n- Ambitioniert bei Topform und top Tag: 2:30–2:33. Das ist nur mit einem klaren Laufblock möglich.\n- Unter 2:30 würde ich ohne weitere Daten nicht ansetzen.\n\nDafür nötig:\n- Laufumfang über Monate langsam steigern, nicht über Wochen. Ski und Rollski zählen fürs Herz, nicht für Sehnen und Knochen. Große Sprünge erhöhen das Verletzungsrisiko (Nielsen et al. 2014).\n- Ein bis zwei Qualitätseinheiten pro Woche (kontrollierte Schwelle, lange Tempoläufe), Rest locker. Das passt zur Logik der Weltklasse-Langstreckenläufer (Haugen et al. 2022).\n- Lange Läufe mit Verpflegung üben, 60–90 g Kohlenhydrate pro Stunde.\n- Energie sichern, Krafttraining und Sprünge für die Laufökonomie beibehalten.\n\nTipp: Mach nach Freiburg einen Halbmarathon- oder 10-km-Test im Wettkampf. Daraus lässt sich die Marathonzeit deutlich genauer ableiten. Die Langlaufsaison mit dem A-Rennen Engadiner geht vor, deshalb sollte der Marathonblock erst nach dem Frühjahr beginnen.",
+    "costUsd": 0.0212,
+    "quellen": [
+     "Haugen, Sandbakk, Seiler & Tønnessen 2022, Sports Med Open – Training von Weltklasse-Langstreckenläufern",
+     "Nielsen et al. 2014, J Orthop Sports Phys Ther – Umfangssteigerung und Laufverletzungen",
+     "Balsalobre-Fernández et al. 2016, J Strength Cond Res – Krafttraining und Laufökonomie"
+    ]
+   },
+   "question": "Was könnte ich nächsten Herbst bei gutem Marathonfokus für eine Zeit laufen was ist ein ambitioniertes  Zielaber bei guter Vorbereitung und top Tag möglich "
+  }
  }
 ]

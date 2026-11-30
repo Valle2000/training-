@@ -2,7 +2,7 @@
  {
   "id": "settings",
   "deleted": false,
-  "updated_at": "2026-11-28T19:41:51.126502+00:00",
+  "updated_at": "2026-11-30T10:17:42.377217+00:00",
   "data": {
    "ai": {
     "coach": {
@@ -66,6 +66,42 @@
      "usd": 0.0273,
      "date": "2026-11-26",
      "kind": "planImport",
+     "model": "claude-sonnet-5-5"
+    },
+    {
+     "usd": 0.4435,
+     "date": "2026-11-30",
+     "kind": "coach",
+     "model": "claude-opus-5-5"
+    },
+    {
+     "usd": 0.0231,
+     "date": "2026-11-30",
+     "kind": "planImport",
+     "model": "claude-sonnet-5-5"
+    },
+    {
+     "usd": 0.0226,
+     "date": "2026-11-30",
+     "kind": "planImport",
+     "model": "claude-sonnet-5-5"
+    },
+    {
+     "usd": 0.0225,
+     "date": "2026-11-30",
+     "kind": "planImport",
+     "model": "claude-sonnet-5-5"
+    },
+    {
+     "usd": 0.0115,
+     "date": "2026-11-30",
+     "kind": "planImport",
+     "model": "claude-sonnet-5-5"
+    },
+    {
+     "usd": 0.0212,
+     "date": "2026-11-30",
+     "kind": "ask",
      "model": "claude-sonnet-5-5"
     }
    ],
@@ -147,7 +183,7 @@
     "peakHours": "19",
     "winterRunHours": "5"
    },
-   "lastSync": "2026-11-28T19:41:46.471Z",
+   "lastSync": "2026-11-30T10:15:51.365Z",
    "strategy": "Aktuell ca. 15 h Ausdauer pro Woche plus 2 Krafteinheiten (zusammen ca. 2 h). Bald möchte ich Double-Threshold-Tage einbauen und später auch etwas mehr Intensität.",
    "weightKg": "80",
    "ftpSkierg": "224",
