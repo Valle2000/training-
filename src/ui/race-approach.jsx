@@ -31,6 +31,12 @@ export function RaceApproachFields({ race, onChange }) {
           <span>Harte Einheiten alle {race.technique === 'Rad' ? 'auf dem Rad' : 'beim Laufen'} (max. 2 pro Woche + lange Einheit), Rest locker in den anderen Sportarten</span>
         </label>
       )}
+      {race.approach !== 'none' && race.focusHardAll && (
+        <label style={{ gridColumn: '1 / -1', display: 'flex', gap: 8, alignItems: 'center', fontWeight: 400, marginTop: 4 }}>
+          <input type="checkbox" checked={!!race.focusExtraThr} onChange={(e) => onChange({ focusExtraThr: e.target.checked || undefined })} style={{ width: 18, height: 18, flex: 'none' }} />
+          <span>+1 kontrollierte Schwelle auf {race.technique === 'Rad' ? 'Rollski/Laufen' : 'Rad/Rollski'} – in der ersten Hälfte des Schwerpunkts, danach automatisch weg (Frische für die Schlüsseleinheiten)</span>
+        </label>
+      )}
     </div>
   );
 }

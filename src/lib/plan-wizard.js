@@ -448,6 +448,13 @@ export const RACE_KIND_LABEL = { run_marathon: 'Marathon', run_hm: 'Halbmarathon
 export const RACE_APPROACHES = { Lauf: ['run_10k', 'run_hm', 'run_marathon'], Rad: ['bike_climb', 'bike_marathon'] };
 // Wie stark ein Schwerpunkt-Zeitraum auf die Sportart setzt (Anteil der Trainingszeit); null = Standard.
 export const FOCUS_STRENGTHS = [[null, 'Standard'], [40, '40 %'], [60, '60 %'], [80, '80 %'], [100, '100 %']];
+// Zusätzliche kontrollierte Schwelle auf Rad/Rollski: nur in der ersten Hälfte des Schwerpunkt-Blocks.
+export function extraThrOn(date, list = []) {
+  const b = focusBlockOn(date, list);
+  if (!b?.hardAll || !b.extraThr) return false;
+  const mid = new Date((Date.parse(b.from) + Date.parse(b.to)) / 2).toISOString().slice(0, 10);
+  return date < mid;
+}
 export function focusOn(date, list = [], snow = [], winterSub = 'run') {
   const f = focusBlockOn(date, list);
   if (f) return f.sport;
@@ -470,7 +477,7 @@ export function focusSuggestions(races = [], focus = []) {
     if (from > addDays(r.date, -10)) continue; // weniger als 10 Tage Vorlauf (z. B. direkt nach einem Ski-Rennen): kein Vorschlag
     if (focus.some((f) => f.sport === sport && f.from <= r.date && f.to >= from)) continue; // gleiche Sportart ist schon abgedeckt
     const kind = raceKind(r);
-    out.push({ id: `sugg-${r.id}`, sport, kind, strength: r.focusStrength ?? null, hardAll: !!r.focusHardAll, label: `${SPORT_NAME[sport]} vor ${r.name?.trim() || 'Rennen'}${kind ? ` (${RACE_KIND_LABEL[kind]})` : ''}`, from, to: r.date, race: r.name?.trim() || '', priority: r.priority });
+    out.push({ id: `sugg-${r.id}`, sport, kind, strength: r.focusStrength ?? null, hardAll: !!r.focusHardAll, extraThr: !!(r.focusHardAll && r.focusExtraThr), label: `${SPORT_NAME[sport]} vor ${r.name?.trim() || 'Rennen'}${kind ? ` (${RACE_KIND_LABEL[kind]})` : ''}`, from, to: r.date, race: r.name?.trim() || '', priority: r.priority });
   }
   return out;
 }
@@ -744,6 +751,26 @@ export function generatePlan(opts, races = []) {
       const longSport = fSport === 'swim' ? 'bike' : fSport || (focus === 'tri' ? 'bike' : null) || (mSeason ? ((m) => (m === 'ski' ? null : m))(pickMix(longCred)) : null);
       const lg = longSport && LONG_BY_SPORT[longSport];
       if (min >= 60) put(days[longDay - 1], lg ? { title: lg.title, sport: longSport, minutes: Math.min(min, mSeason && prof === 'multi' && longSport === 'run' ? 120 : lg.max), zone: 'I1', description: lg.description, kind: 'long' } : { title: 'Lange Grundlage', sport: specificSport(w.from, 1), minutes: min, zone: 'I1', description: 'Locker, viel Doppelstock, Verpflegung üben (60 g KH/h)', kind: 'long' });
+    }
+    // 2b) Mit „harte Einheiten alle in der Rennsportart“ optional +1 kontrollierte Schwelle auf Rad bzw. Rollski
+    // (erste Hälfte des Schwerpunkt-Blocks): Schwellenreiz ohne Laufbelastung. Am liebsten nachmittags am Tag der
+    // Lauf-Schwelle (Doppeltag), sonst an einem freien Tag – nie am Tag vor dem langen Lauf oder einer harten Einheit.
+    if (hardAll && opts.focusExtraThrFor?.(w.from) && !['taper', 'race', 'recovery'].includes(w.phase)) {
+      const bikeOk = !opts.bikeFrom || !opts.bikeTo || bikeInSeason(w.from, opts.bikeFrom, opts.bikeTo);
+      const sp = otherMix.bike > 0 && bikeOk && (otherMix.bike >= otherMix.ski || !(otherMix.ski > 0)) ? 'bike' : 'ski';
+      const list = options.filter((o) => o.type === 'threshold' && o.zone === 'I3' && !o.id.startsWith('brick') && (sp === 'bike' ? o.sport === 'bike' : o.sport === 'specific') && (o.spec?.work || 0) >= 10);
+      const o = list.length ? list[wi % list.length] : null;
+      const hardDow = new Set(days.filter((d) => d.sessions.some((x) => x.kind === 'hard' || x.kind === 'race')).map((d) => d.dow));
+      const thrDay = days.find((d) => d.sessions.length === 1 && d.sessions[0].kind === 'hard' && d.sessions[0].sport === fSport && d.sessions[0].zone === 'I3' && room(d) >= 70 && d.dow + 1 !== longDay);
+      const freeDay = days.find((d) => !d.sessions.length && !rest.has(d.dow) && d.dow !== longDay && d.dow + 1 !== longDay && !hardDow.has(d.dow + 1) && !hardDow.has(d.dow - 1) && !raceDows.has(d.dow) && room(d) >= 70);
+      const day = thrDay || freeDay;
+      if (o && day) {
+        const x = session(o, day.date, rot++, thrDay ? 'nachmittags' : '', null);
+        x.sport = sp === 'bike' ? 'bike' : specificSport(day.date, wi);
+        x.title = `${x.title} – kontrolliert`;
+        x.description = `${x.description} Kontrolliert: Laktat ca. 2–3 mmol/l, Puls an der unteren Schwelle, „hätte noch mehr gekonnt“. Zusätzlicher Schwellenreiz ohne Laufbelastung – fällt weg, wenn die Beine für die Laufeinheiten schwer werden.`;
+        put(day, x);
+      }
     }
     // 3) Kraft auf Tage ohne harte Einheit.
     // Kraft: Vorbereitung wie gewählt, ab Wettkampfvorbereitung und in Erholungswochen höchstens 1× (Erhalt).
