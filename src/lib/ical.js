@@ -116,7 +116,18 @@ export const outsideTpWeeks = (items, plan) => { const w = tpWeeks(plan); return
 // TrainingPeaks-Einheiten im Feed-Zeitraum (sie hat umgeplant). Erledigte Einheiten bleiben immer.
 // Gleiche Einheit? Gleicher Tag, gleiche Sportgruppe (Ski-Varianten zusammen) und ähnliche Dauer (±15 min bzw. ±20 %).
 const groupOf = (sp) => (/^(xc_|rollerski|skierg)/.test(sp || '') ? 'ski' : sp || 'other');
-export const samePlanned = (a, b) => a.date === b.date && groupOf(a.sport) === groupOf(b.sport) && Math.abs((Number(a.minutes) || 0) - (Number(b.minutes) || 0)) <= Math.max(15, 0.2 * Math.max(Number(a.minutes) || 0, Number(b.minutes) || 0));
+// Titel ähnlich? (gleich nach Normalisierung oder ≥ 60 % gemeinsame Wörter). Zwei verschiedene Einheiten am selben Tag
+// (z. B. Double Threshold morgens und abends) haben verschiedene Titel und bleiben getrennt.
+const words = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9äöüß]+/g, ' ').trim().split(' ').filter(Boolean);
+export function similarTitle(a, b) {
+  const x = words(a), y = words(b);
+  if (!x.length || !y.length) return !x.length && !y.length;
+  if (x.join(' ') === y.join(' ')) return true;
+  const sx = new Set(x), sy = new Set(y), common = [...sx].filter((w) => sy.has(w)).length;
+  return common / new Set([...sx, ...sy]).size >= 0.6;
+}
+// Gleiche Einheit: gleicher Tag, gleiche Sportgruppe, ähnliche Dauer (±15 min bzw. ±20 %) UND ähnlicher Titel.
+export const samePlanned = (a, b) => a.date === b.date && groupOf(a.sport) === groupOf(b.sport) && Math.abs((Number(a.minutes) || 0) - (Number(b.minutes) || 0)) <= Math.max(15, 0.2 * Math.max(Number(a.minutes) || 0, Number(b.minutes) || 0)) && similarTitle(a.title, b.title);
 // Doppelte in einer Liste entfernen (z. B. zwei Screenshots derselben Woche): die erste behalten, längere Beschreibung übernehmen.
 export function dedupePlanned(items) {
   const out = [];
@@ -133,8 +144,10 @@ export function dedupePlanned(items) {
 // was du wirklich trainiert hast, zählt über die Aktivitäten). Offene TrainingPeaks-Einheiten im Feed-Zeitraum werden
 // ersetzt (sie hat umgeplant). Schon erledigte TrainingPeaks-Einheiten bleiben – und werden nicht doppelt angelegt.
 export function mergeFeedPlan(plan, items, newId, source = 'trainingpeaks') {
+  const n0 = items.length;
   items = dedupePlanned(items);
-  if (!items.length) return { plan, added: 0, removed: 0, replacedOwn: 0 };
+  const merged = n0 - items.length;
+  if (!items.length) return { plan, added: 0, removed: 0, replacedOwn: 0, merged, existing: 0 };
   const from = items[0].date, to = items[items.length - 1].date;
   const weeksTp = new Set(items.filter((it) => it.minutes > 0).map((it) => mondayOf(it.date)));
   const ownOut = (p) => p.source !== source && weeksTp.has(mondayOf(p.date));
@@ -143,7 +156,7 @@ export function mergeFeedPlan(plan, items, newId, source = 'trainingpeaks') {
   const keptTp = keep.filter((p) => p.source === source);
   const kept = new Set(keptTp.map((p) => p.externalId));
   const fresh = items.filter((it) => !kept.has(it.externalId) && !keptTp.some((p) => samePlanned(p, it))).map((it) => ({ id: newId(), ...it, done: false }));
-  return { plan: [...keep, ...fresh], added: fresh.length, removed: plan.length - keep.length, replacedOwn };
+  return { plan: [...keep, ...fresh], added: fresh.length, removed: plan.length - keep.length, replacedOwn, merged, existing: items.length - fresh.length };
 }
 
 // Doppelt geplante Einheiten in einem Zeitraum finden (z. B. aus früheren Importen). Behalten wird jeweils die Einheit

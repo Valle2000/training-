@@ -42,7 +42,7 @@ export function PlanImportSheet({ onClose }) {
     const list = items.filter((x) => x.date).sort((a, b) => a.date.localeCompare(b.date));
     let res = null;
     update((d) => { res = mergeFeedPlan(d.plan, list, uid); return { ...d, plan: res.plan }; });
-    toast(`${res.added} Einheit(en) der Trainerin eingetragen${res.replacedOwn ? `, ${res.replacedOwn} App-Einheiten in diesen Wochen entfernt` : ''}`);
+    toast([`${res.added} Einheit(en) der Trainerin eingetragen`, res.existing && `${res.existing} schon erledigt vorhanden`, res.merged && `${res.merged} doppelt (gleicher Tag, Sport und Titel) zusammengeführt`, res.replacedOwn && `${res.replacedOwn} App-Einheiten in diesen Wochen entfernt`].filter(Boolean).join(' · '));
     onClose();
   };
 

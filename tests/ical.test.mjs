@@ -102,3 +102,22 @@ test('Wochenziel aus dem Plan der Trainerin', async () => {
   const h = tpWeekHours([{ source: 'trainingpeaks', date: '2026-11-24', minutes: 90 }, { source: 'trainingpeaks', date: '2026-11-29', minutes: 150, done: true }, { source: 'wizard', date: '2026-11-25', minutes: 60 }]);
   assert.deepEqual(h, { '2026-11-23': 4 });
 });
+
+test('Zwei verschiedene Einheiten am selben Tag bleiben beide (Double Threshold)', async () => {
+  const { mergeFeedPlan, findPlanDuplicates, similarTitle } = await import('../src/lib/ical.js');
+  let n = 0; const id = () => `n${++n}`;
+  const tp = (ext, date, sport, minutes, title) => ({ externalId: ext, source: 'trainingpeaks', date, sport, minutes, title });
+  const week = [
+    tp('1', '2026-12-01', 'run', 60, 'DT AM: 5x6 min Schwelle'), tp('2', '2026-12-01', 'run', 55, 'DT PM: 10x3 min'),
+    tp('3', '2026-12-02', 'xc_skate', 90, 'Locker Skating'), tp('4', '2026-12-03', 'strength', 60, 'Kraft A'),
+    tp('5', '2026-12-03', 'run', 45, 'Locker Lauf'), tp('6', '2026-12-04', 'xc_classic', 75, '3x12 L4 klassisch'),
+    tp('7', '2026-12-05', 'run', 50, 'Locker'), tp('8', '2026-12-06', 'xc_skate', 150, 'Lang Skating'),
+  ];
+  const r = mergeFeedPlan([], week, id);
+  assert.equal(r.added, 8); assert.equal(r.merged, 0);
+  assert.deepEqual(findPlanDuplicates(r.plan, '2026-11-30', '2026-12-06'), []);
+  // Echte Doppelte (zweiter Screenshot) werden weiterhin zusammengeführt
+  const r2 = mergeFeedPlan([], [...week, tp('9', '2026-12-01', 'run', 60, 'DT AM: 5x6 min Schwelle')], id);
+  assert.equal(r2.added, 8); assert.equal(r2.merged, 1);
+  assert.ok(similarTitle('Locker Skating', 'locker skating!') && !similarTitle('DT AM: 5x6 min Schwelle', 'DT PM: 10x3 min'));
+});
