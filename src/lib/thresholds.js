@@ -42,6 +42,15 @@ export function suggestThresholds(data, t) {
     if (ftp && ftp > (cur(key) || 0)) push(key, label, ftp, `Aus deiner Bestwertkurve der letzten 3 Monate (95 % der besten 20 min${curve[3600] ? ' bzw. beste 60 min' : ''}).`, 'W');
   }
 
+  // Schwellenpuls Laufen (eigener Wert, weil der Puls beim Laufen meist höher ist als beim Skifahren):
+  // bester 30-min-Puls aus Läufen bzw. aus langen Rennen (Marathon-Ø ≈ 93 %, Halbmarathon-Ø ≈ 99 % der Schwelle).
+  const runs = recent.filter((a) => a.sport === 'run');
+  const cRun = [bestCurve(runs, 'hrCurve')[1800]?.value];
+  for (const a of runs) { const km = (a.distanceM || 0) / 1000; if (a.avgHr && km >= 38) cRun.push(a.avgHr / 0.93); else if (a.avgHr && km >= 19 && km <= 23 && (a.durationS || 0) <= 6000) cRun.push(a.avgHr / 0.99); }
+  const lthrRun = Math.round(Math.max(0, ...cRun.filter((x) => x > 120)));
+  const curRun = Number(settings.lthrRun) || null;
+  if (lthrRun && lthrRun > (curRun || 0) + 1 && (!cur('hrMax') || lthrRun < cur('hrMax') * 0.98) && lthrRun > (cur('lthr') || 0)) out.push({ key: 'lthrRun', label: 'Schwellenpuls Laufen', current: curRun, value: lthrRun, reason: 'Aus deinen Läufen der letzten 4 Monate (bester 30-min-Puls bzw. Ø-Puls langer Rennen). Beim Laufen ist der Puls meist 5–10 Schläge höher als beim Skifahren – deshalb ein eigener Wert für die Lauf-Vorgaben.', unit: 'bpm' });
+
   // Schwellentempo Laufen: aus Rennergebnissen, schnellen Läufen oder Testlauf (Riegel, ca. 60-min-Tempo).
   const lvl = estimateRunLevel(data, t);
   const curPace = (() => { const m = String(settings.thresholdPace || '').match(/^(\d{1,2})[:.,](\d{2})$/); return m ? +m[1] * 60 + +m[2] : null; })();

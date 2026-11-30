@@ -50,9 +50,11 @@ export function planTargets(item, settings = {}, ctx = null) {
     const f = KEY_POWER[item.keyId] || POWER[item.zone];
     if (f) parts.push(item.keyId === 'bike_overunder' ? `${Math.round(a.ftp * 1.05)} / ${Math.round(a.ftp * 0.95)} W im Wechsel` : `${Math.round(a.ftp * f[0])}–${Math.round(a.ftp * f[1])} W`);
   }
-  const runHr = item.sport === 'run' && a.lthr && (RUN_KEY_HR[item.keyId] || RUN_ZONE_HR[item.zone]);
+  // Laufen: eigener Schwellenpuls (meist 5–10 Schläge höher als beim Skifahren), sonst der allgemeine.
+  const lthrRun = Number(settings.lthrRun) || a.lthr;
+  const runHr = item.sport === 'run' && lthrRun && (RUN_KEY_HR[item.keyId] || RUN_ZONE_HR[item.zone]);
   const runHrMax = item.sport === 'run' && !runHr && a.hrMax && RUN_KEY_HRMAX[item.keyId];
-  if (runHr) parts.push(`Puls ${Math.round(a.lthr * runHr[0])}–${Math.round(a.lthr * runHr[1])} bpm (hat Vorrang)`);
+  if (runHr) parts.push(`Puls ${Math.round(lthrRun * runHr[0])}–${Math.round(lthrRun * runHr[1])} bpm${item.keyId === 'run_mp3x15' ? ' (im Rennen steigt er später an – normal)' : ''} (hat Vorrang)`);
   else if (runHrMax) parts.push(`Puls ${Math.round(a.hrMax * runHrMax[0])}–${Math.round(a.hrMax * runHrMax[1])} bpm (hat Vorrang)`);
   else if (a.hrMax) {
     const z = ZONES.find((x) => x.id === item.zone);

@@ -29,3 +29,12 @@ test('Zieltempo aus dem Ziel-Feld, Zielwerte im Plan: aktuelles Niveau, Puls hat
   const noLthr = planTargets({ sport: 'run', zone: 'I4', keyId: 'run_mp3x15', date: '2027-08-03' }, { hrMax: 196 }, ctx);
   assert.match(noLthr, /Puls 161–171/);
 });
+
+test('Eigener Schwellenpuls Laufen: aus Marathon-Ø vorgeschlagen und für Lauf-Vorgaben genutzt', async () => {
+  const { suggestThresholds } = await import('../src/lib/thresholds.js');
+  const data = { activities: [{ sport: 'run', date: '2026-10-20', distanceM: 42195, durationS: 9500, avgHr: 173, maxHr: 188 }], settings: { lthr: 170, hrMax: 196 } };
+  const s = suggestThresholds(data, '2026-11-30').find((x) => x.key === 'lthrRun');
+  assert.ok(s && s.value >= 184 && s.value <= 188, JSON.stringify(s));
+  const txt = planTargets({ sport: 'run', zone: 'I4', keyId: 'run_mp3x15', date: '2027-08-03' }, { lthr: 170, lthrRun: 186 }, null);
+  assert.match(txt, /Puls 167–175/);
+});
