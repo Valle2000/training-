@@ -38,3 +38,11 @@ test('Eigener Schwellenpuls Laufen: aus Marathon-Ø vorgeschlagen und für Lauf-
   const txt = planTargets({ sport: 'run', zone: 'I4', keyId: 'run_mp3x15', date: '2027-08-03' }, { lthr: 170, lthrRun: 186 }, null);
   assert.match(txt, /Puls 167–175/);
 });
+
+test('Schwellenpuls Laufen aus harten Läufen je nach Dauer (1:40 mit Ø 180, Marathon mit Ø 173)', async () => {
+  const { suggestThresholds } = await import('../src/lib/thresholds.js');
+  const s1 = suggestThresholds({ activities: [{ sport: 'run', date: '2026-11-01', distanceM: 19500, durationS: 6000, avgHr: 180, maxHr: 192 }], settings: { lthr: 170, hrMax: 196 } }, '2026-11-30').find((x) => x.key === 'lthrRun');
+  assert.ok(s1.value >= 184 && s1.value <= 188, JSON.stringify(s1));
+  const easy = suggestThresholds({ activities: [{ sport: 'run', date: '2026-11-01', distanceM: 15000, durationS: 4800, avgHr: 140 }], settings: { lthr: 170, hrMax: 196 } }, '2026-11-30').find((x) => x.key === 'lthrRun');
+  assert.equal(easy, undefined, 'lockere Läufe zählen nicht');
+});
