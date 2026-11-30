@@ -154,3 +154,25 @@ test('Rad-Sommer mit Herbst-Übergang und Rollski-Minimum', async () => {
   assert.ok(okt.ski > 55, JSON.stringify(okt));
   for (const w of weeks.filter((x) => x.from < '2026-09-01')) assert.ok(w.days.some((d) => d.sessions.some((s) => /^(rollerski|xc_|skierg)/.test(s.sport))), `Rollski in ${w.from}`);
 });
+
+test('Harte Einheiten alle in der Rennsportart: Marathon mit 2 Lauf-Intervallen + langem Lauf, Rest Rad/Rollski', async () => {
+  const { generatePlan, focusBlockOn, focusSuggestions } = await import('../src/lib/plan-wizard.js');
+  const berlin = { id: 'b', date: '2027-09-26', priority: 'A', name: 'Berlin', technique: 'Lauf', distanceKm: 42.2, approach: 'run_marathon', focusStrength: 50, focusHardAll: true };
+  const races = [{ id: 'e', date: '2027-03-14', priority: 'A', name: 'Engadin', technique: 'Skating' }, berlin];
+  const sug = focusSuggestions([berlin])[0];
+  assert.equal(sug.hardAll, true);
+  const focus = [{ sport: 'run', kind: sug.kind, from: sug.from, to: sug.to, strength: sug.strength, hardAll: sug.hardAll }];
+  const opts = { startHours: 11, peakHours: 14, start: '2027-03-22', end: '2027-10-03', restDays: [1], longDay: 7, strengthPerWeek: 2, bikeFrom: 4, bikeTo: 10, profile: { multi: 'multi', mix: { ski: 15, bike: 60, run: 25 } },
+    focusFor: (m) => focusBlockOn(m, focus)?.sport || null, focusKindFor: (m) => focusBlockOn(m, focus)?.kind || null, focusStrengthFor: (m) => focusBlockOn(m, focus)?.strength ?? null, focusHardAllFor: (m) => !!focusBlockOn(m, focus)?.hardAll };
+  const block = generatePlan(opts, races).filter((w) => w.from >= sug.from && w.phase === 'specific');
+  assert.ok(block.length >= 3);
+  for (const w of block) {
+    const ss = w.days.flatMap((d) => d.sessions).filter((s) => s.sport !== 'strength');
+    const hard = ss.filter((s) => s.kind === 'hard');
+    assert.ok(hard.length <= 2 && hard.every((s) => s.sport === 'run'), `${w.from}: ${hard.map((s) => s.sport).join(',')}`);
+    assert.ok(ss.some((s) => s.kind === 'long' && s.sport === 'run'), 'langer Lauf');
+    const runShare = ss.filter((s) => s.sport === 'run').reduce((a, s) => a + s.minutes, 0) / ss.reduce((a, s) => a + s.minutes, 0);
+    assert.ok(runShare > 0.38 && runShare < 0.65, `Laufanteil ${runShare}`);
+    assert.ok(ss.filter((s) => s.sport !== 'run').every((s) => s.kind !== 'hard'), 'Rad/Rollski locker');
+  }
+});

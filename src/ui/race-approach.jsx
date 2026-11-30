@@ -25,6 +25,12 @@ export function RaceApproachFields({ race, onChange }) {
           </select>
         </div>
       )}
+      {race.approach !== 'none' && (
+        <label style={{ gridColumn: '1 / -1', display: 'flex', gap: 8, alignItems: 'center', fontWeight: 400, marginTop: 6 }}>
+          <input type="checkbox" checked={!!race.focusHardAll} onChange={(e) => onChange({ focusHardAll: e.target.checked || undefined })} style={{ width: 18, height: 18, flex: 'none' }} />
+          <span>Harte Einheiten alle {race.technique === 'Rad' ? 'auf dem Rad' : 'beim Laufen'} (max. 2 pro Woche + lange Einheit), Rest locker in den anderen Sportarten</span>
+        </label>
+      )}
     </div>
   );
 }

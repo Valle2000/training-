@@ -54,7 +54,7 @@ export function PlanWizard({ onClose }) {
   const rec = recommend(pr, Number(o.startHours) || 10);
   // Hauptziel der Saison: gilt in allen Wochen ohne Schwerpunkt-Zeitraum (Ski/Rollski ist der Standard, dann null).
   const mainFocus = ['run', 'bike', 'swim', 'tri'].includes(settings.season?.mainSport) ? settings.season.mainSport : null;
-  const plan = useMemo(() => (step >= 5 ? generatePlan({ ...o, swimPace: parsePace(o.swimPaceTxt), swimGoal: parsePace(o.swimGoalTxt), keys, customKeys: custom, capFor: hasSchedule(settings.schedule) ? (d) => freeMinutes(d, settings.schedule) : null, periodFor: settings.schedule?.periods?.length ? (m) => periodForWeek(m, settings.schedule) : null, busyFor: hasSchedule(settings.schedule) ? (d) => busyOn(d, settings.schedule).length > 0 : null, focusFor: (m) => focusOn(m, settings.season?.focus, settings.season?.snow, settings.season?.winterSub) || mainFocus, bikeFrom: settings.season?.bikeFrom || null, bikeTo: settings.season?.bikeTo || null, focusStrengthFor: (m) => focusBlockOn(m, settings.season?.focus)?.strength ?? null, focusKindFor: (m) => { const b = focusBlockOn(m, settings.season?.focus); return b ? b.kind || raceKind(races.find((r) => r.date === b.to) || {}) : null; }, winterRunHours: settings.season?.winterRunHours ?? 2.5 }, races) : []), [step, o, keys, races, custom, settings.schedule, settings.season?.focus, settings.season?.snow, settings.season?.winterSub, settings.season?.winterRunHours, settings.season?.mainSport, settings.season?.bikeFrom, settings.season?.bikeTo]);
+  const plan = useMemo(() => (step >= 5 ? generatePlan({ ...o, swimPace: parsePace(o.swimPaceTxt), swimGoal: parsePace(o.swimGoalTxt), keys, customKeys: custom, capFor: hasSchedule(settings.schedule) ? (d) => freeMinutes(d, settings.schedule) : null, periodFor: settings.schedule?.periods?.length ? (m) => periodForWeek(m, settings.schedule) : null, busyFor: hasSchedule(settings.schedule) ? (d) => busyOn(d, settings.schedule).length > 0 : null, focusFor: (m) => focusOn(m, settings.season?.focus, settings.season?.snow, settings.season?.winterSub) || mainFocus, bikeFrom: settings.season?.bikeFrom || null, bikeTo: settings.season?.bikeTo || null, focusStrengthFor: (m) => focusBlockOn(m, settings.season?.focus)?.strength ?? null, focusHardAllFor: (m) => !!focusBlockOn(m, settings.season?.focus)?.hardAll, focusKindFor: (m) => { const b = focusBlockOn(m, settings.season?.focus); return b ? b.kind || raceKind(races.find((r) => r.date === b.to) || {}) : null; }, winterRunHours: settings.season?.winterRunHours ?? 2.5 }, races) : []), [step, o, keys, races, custom, settings.schedule, settings.season?.focus, settings.season?.snow, settings.season?.winterSub, settings.season?.winterRunHours, settings.season?.mainSport, settings.season?.bikeFrom, settings.season?.bikeTo]);
   const set = (k, v) => setO({ ...o, [k]: v });
   const toggleKey = (id) => set('keys', keys.includes(id) ? keys.filter((k) => k !== id) : [...keys, id]);
   const setPr = (k, v) => set('profile', { ...pr, [k]: v });
@@ -409,7 +409,7 @@ function FocusBlocks({ t, focus, suggestions = [], snow, winterSub, settings }) 
   const setSnow = (list) => update((d) => ({ ...d, settings: { ...d.settings, season: { ...(d.settings.season || {}), snow: list } } }));
   const setSub = (v) => update((d) => ({ ...d, settings: { ...d.settings, season: { ...(d.settings.season || {}), winterSub: v } } }));
   const mainSport = settings.season?.mainSport || 'rollerski';
-  const acceptSuggestion = (s) => set([...focus, { id: uid(), sport: s.sport, kind: s.kind || null, strength: s.strength ?? null, label: s.label, from: s.from, to: s.to }]);
+  const acceptSuggestion = (s) => set([...focus, { id: uid(), sport: s.sport, kind: s.kind || null, strength: s.strength ?? null, hardAll: !!s.hardAll, label: s.label, from: s.from, to: s.to }]);
   const setSeason = (k, v) => update((d) => ({ ...d, settings: { ...d.settings, season: { ...(d.settings.season || {}), [k]: v } } }));
   const setMain = (v) => update((d) => ({ ...d, settings: { ...d.settings, season: { ...(d.settings.season || {}), mainSport: v } } }));
   return (
@@ -471,7 +471,8 @@ function FocusBlocks({ t, focus, suggestions = [], snow, winterSub, settings }) 
               </select>
               <label>Wie stark der Fokus?</label>
               <div className="chips">{FOCUS_STRENGTHS.map(([v, l]) => <button key={l} className={`chip${(f.strength ?? null) === v ? ' on' : ''}`} onClick={() => set(focus.map((x) => (x.id === f.id ? { ...x, strength: v } : x)))}>{l}</button>)}</div>
-              <p className="small muted" style={{ margin: 0 }}>{FOCUS_HELP}</p>
+              <label style={{ display: 'flex', gap: 8, alignItems: 'center', fontWeight: 400, margin: '6px 0' }}><input type="checkbox" checked={!!f.hardAll} onChange={(e) => set(focus.map((x) => (x.id === f.id ? { ...x, hardAll: e.target.checked } : x)))} style={{ width: 18, height: 18, flex: 'none' }} />Harte Einheiten alle {f.sport === 'bike' ? 'auf dem Rad' : 'beim Laufen'} (max. 2 pro Woche + lange Einheit)</label>
+              <p className="small muted" style={{ margin: 0 }}>{FOCUS_HELP}{f.hardAll ? ' Mit Haken: Zeitanteil wie gewählt, aber Schwelle und Renntempo/VO2max beide in dieser Sportart; Rad/Rollski bleiben locker. Beispiel Marathon: 50 % ≈ 70–80 km pro Woche bei 11–12 h.' : ''}</p>
             </>}
           </div>
           <button className="ghost" style={{ flex: 'none' }} onClick={() => set(focus.filter((x) => x.id !== f.id))} aria-label="Entfernen"><Trash2 size={16} /></button>

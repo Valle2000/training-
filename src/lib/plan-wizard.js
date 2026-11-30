@@ -470,7 +470,7 @@ export function focusSuggestions(races = [], focus = []) {
     if (from > addDays(r.date, -10)) continue; // weniger als 10 Tage Vorlauf (z. B. direkt nach einem Ski-Rennen): kein Vorschlag
     if (focus.some((f) => f.sport === sport && f.from <= r.date && f.to >= from)) continue; // gleiche Sportart ist schon abgedeckt
     const kind = raceKind(r);
-    out.push({ id: `sugg-${r.id}`, sport, kind, strength: r.focusStrength ?? null, label: `${SPORT_NAME[sport]} vor ${r.name?.trim() || 'Rennen'}${kind ? ` (${RACE_KIND_LABEL[kind]})` : ''}`, from, to: r.date, race: r.name?.trim() || '', priority: r.priority });
+    out.push({ id: `sugg-${r.id}`, sport, kind, strength: r.focusStrength ?? null, hardAll: !!r.focusHardAll, label: `${SPORT_NAME[sport]} vor ${r.name?.trim() || 'Rennen'}${kind ? ` (${RACE_KIND_LABEL[kind]})` : ''}`, from, to: r.date, race: r.name?.trim() || '', priority: r.priority });
   }
   return out;
 }
@@ -572,6 +572,9 @@ export function generatePlan(opts, races = []) {
     // multisportlich bleibt. Harte Einheiten überwiegend in der Schwerpunkt-Sportart, bei unter 75 % eine nach Profil.
     const fStr = ['run', 'bike'].includes(fSport) && opts.focusStrengthFor ? opts.focusStrengthFor(w.from) : null;
     const mBlend = fStr != null && !['taper', 'race'].includes(w.phase);
+    // „Harte Einheiten alle in der Rennsportart“: Zeitanteil nach Fokus, aber alle harten Einheiten (und Double Threshold
+    // vor- und nachmittags) in der Schwerpunkt-Sportart – z. B. 2 Lauf-Intervalle + langer Lauf, Rest Rad/Rollski locker.
+    const hardAll = ['run', 'bike'].includes(fSport) && !!opts.focusHardAllFor?.(w.from);
     const baseMix = prof !== 'ski' ? profileMix(pr, w.from) : winter(w.from) ? { ski: 80, bike: 0, run: 20 } : { ski: 70, bike: 10, run: 20 };
     const otherMix = Object.fromEntries(MIX_KEYS.map((k) => [k, k === fSport ? 0 : baseMix[k]]));
     const otherSum = MIX_KEYS.reduce((a, k) => a + otherMix[k], 0);
@@ -650,13 +653,19 @@ export function generatePlan(opts, races = []) {
     const room = (day) => (opts.capFor ? opts.capFor(day.date) - day.sessions.reduce((a, x) => a + x.minutes, 0) - (day.sessions.length ? 30 : 0) : Infinity);
     // 1) Harte Einheiten auf die Wunschtage (Ruhetag und langer Tag ausgenommen, sonst nächster freier Tag).
     const hardUsed = new Set();
+    // Harte Einheiten alle in der Rennsportart: höchstens zwei pro Woche – eine Schwelle, eine im Renntempo (Wettkampfphase)
+    // bzw. VO2max – statt Double-Threshold-Tagen. Dazu der lange Lauf, der Rest locker in den anderen Sportarten.
+    if (hardAll && Array.isArray(hardSlots)) {
+      const n = Math.min(2, hardSlots.filter((x) => x !== 'opener').length);
+      hardSlots = [...['threshold', ['specific', 'taper'].includes(w.phase) ? 'race' : 'i4'].slice(0, n), ...hardSlots.filter((x) => x === 'opener')];
+    }
     const baseF = fSport, basePref = fPref;
     const realHard = Array.isArray(hardSlots) ? hardSlots.filter((x) => x !== 'opener').length : 0;
     hardSlots.forEach((slot, k) => {
       // Profil mit Gewichtung: Sportart jeder harten Einheit nach den Anteilen (über die Wochen ausgeglichen).
       fSport = baseF; fPref = basePref;
       if (mSeason && slot !== 'opener' && slot !== 'dt') { const m = pickMix(hardCred); fSport = m === 'ski' ? null : m; }
-      if (mBlend && fStr < 75 && otherSum && slot !== 'opener' && slot !== 'dt' && k === realHard - 1 && (realHard > 1 || (fStr < 50 && wi % 2 === 1))) { const m = pickOther(); if (m) { fSport = m === 'ski' ? null : m; fPref = null; } }
+      if (mBlend && !hardAll && fStr < 75 && otherSum && slot !== 'opener' && slot !== 'dt' && k === realHard - 1 && (realHard > 1 || (fStr < 50 && wi % 2 === 1))) { const m = pickOther(); if (m) { fSport = m === 'ski' ? null : m; fPref = null; } }
       let dow = hardDays[k] ?? hardDays[hardDays.length - 1] ?? 3;
       const need = slot === 'dt' ? 70 : 60;
       if (slot !== 'opener') for (let tries = 0; tries < 7 && (!hardOk(dow) || hardUsed.has(dow) || room(days[dow - 1]) < need); tries++) dow = (dow % 7) + 1;
@@ -676,10 +685,10 @@ export function generatePlan(opts, races = []) {
         const amO = amM && amM !== 'ski' ? thrFor(amM, 'am') || am : am;
         let pmO = pmM && pmM !== 'ski' ? thrFor(pmM, 'pm') || pm : pmM && pm?.id === 'dtpm_25x400' ? optionById('dt_pm') : pm;
         // Schwerpunkt mit Stärke unter 75 %: die Vormittagseinheit nach Profil (z. B. Rollski), abends die Schwerpunkt-Sportart.
-        const amOther = mBlend && fStr < 75 && otherSum ? pickOther() : null;
+        const amOther = mBlend && !hardAll && fStr < 75 && otherSum ? pickOther() : null;
         // Gewählter Ansatz fürs Rennen (z. B. Halbmarathon): eine Hälfte des Double-Threshold-Tags mit dessen Einheiten.
         let amSel = amO;
-        if (fPref) { const pf = pickByType('race', rot, fSport, fPref, true) || pickByType('threshold', rot, fSport, fPref, true); if (pf) { if (amOther || (fSport === 'run' && opts.dtSplit !== false)) pmO = pf; else amSel = pf; } }
+        if (fPref) { const pf = pickByType('race', rot, fSport, fPref, true) || pickByType('threshold', rot, fSport, fPref, true); if (pf) { if (amOther || (fSport === 'run' && opts.dtSplit !== false && !hardAll)) pmO = pf; else amSel = pf; } }
         if (!twice && am) {
           // Eine Schwelleneinheit statt zwei: der Tag bleibt frei, die Schwelle bleibt drin.
           const single = (amM && amM !== 'ski' && thrFor(amM, 'am')) || pickByType('threshold', rot, fSport, fPref) || optionById('thr_6x10');
@@ -689,7 +698,7 @@ export function generatePlan(opts, races = []) {
         } else if (am) {
           const x = sess(amOther ? am : amSel, day.date, rot++, 'vormittags');
           // Double Threshold getrennt: morgens Rad (gelenkschonend), abends Laufen – im Laufen-Schwerpunkt.
-          if (fSport === 'run' && opts.dtSplit !== false && x.sport !== 'bike' && am.sport === 'specific') x.sport = 'bike';
+          if (fSport === 'run' && opts.dtSplit !== false && !hardAll && x.sport !== 'bike' && am.sport === 'specific') x.sport = 'bike';
           // Morgens Double Threshold am SkiErg (Winter-Standard) oder Ski oder Rad – nach Einstellung.
           const amPref = opts.dtAmSport || 'auto';
           if (am.sport === 'specific' && (amPref === 'skierg' || (amPref === 'auto' && winter(day.date) && !fSport))) x.sport = 'skierg';
