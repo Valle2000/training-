@@ -46,3 +46,12 @@ test('Schwellenpuls Laufen aus harten Läufen je nach Dauer (1:40 mit Ø 180, Ma
   const easy = suggestThresholds({ activities: [{ sport: 'run', date: '2026-11-01', distanceM: 15000, durationS: 4800, avgHr: 140 }], settings: { lthr: 170, hrMax: 196 } }, '2026-11-30').find((x) => x.key === 'lthrRun');
   assert.equal(easy, undefined, 'lockere Läufe zählen nicht');
 });
+
+test('Kontrollierte Schwelle nach Laborschwelle, Renntempo nach Rennpuls', () => {
+  const s = { lthr: 170, lthrRun: 186 };
+  assert.match(planTargets({ sport: 'run', zone: 'I3', keyId: 'run_tempo4x8', date: '2027-08-03' }, s, null), /Puls 160–170/);
+  assert.match(planTargets({ sport: 'run', zone: 'I4', keyId: 'run_mp3x15', date: '2027-08-03' }, s, null), /Puls 167–175/);
+  assert.match(planTargets({ sport: 'run', zone: 'I4', keyId: 'run_hm3x10', date: '2027-08-03' }, s, null), /Puls 177–184/);
+  // nur Rennpuls bekannt: Schwelle ≈ 92 %
+  assert.match(planTargets({ sport: 'run', zone: 'I3', keyId: 'run_tempo4x8', date: '2027-08-03' }, { lthrRun: 186 }, null), /Puls 161–171/);
+});

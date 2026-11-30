@@ -50,11 +50,16 @@ export function planTargets(item, settings = {}, ctx = null) {
     const f = KEY_POWER[item.keyId] || POWER[item.zone];
     if (f) parts.push(item.keyId === 'bike_overunder' ? `${Math.round(a.ftp * 1.05)} / ${Math.round(a.ftp * 0.95)} W im Wechsel` : `${Math.round(a.ftp * f[0])}–${Math.round(a.ftp * f[1])} W`);
   }
-  // Laufen: eigener Schwellenpuls (meist 5–10 Schläge höher als beim Skifahren), sonst der allgemeine.
-  const lthrRun = Number(settings.lthrRun) || a.lthr;
-  const runHr = item.sport === 'run' && lthrRun && (RUN_KEY_HR[item.keyId] || RUN_ZONE_HR[item.zone]);
+  // Zwei Pulswerte fürs Laufen: Renntempo-Einheiten (Marathon, HM, 10 km) nach dem Rennpuls (Ø ca. 1 h Rennen,
+  // „Renn-Schwelle Laufen“), kontrollierte Schwellen- und Tempoeinheiten nach der Laborschwelle (2–3 mmol/l, wie im
+  // norwegischen Modell). Ohne Rennpuls: Laborschwelle; ohne Laborschwelle: ca. 92 % des Rennpulses.
+  const raceHr = Number(settings.lthrRun) || a.lthr;
+  const labHr = a.lthr || (Number(settings.lthrRun) ? Number(settings.lthrRun) * 0.92 : null);
+  const keyHr = item.sport === 'run' && RUN_KEY_HR[item.keyId];
+  const base = keyHr ? raceHr : labHr;
+  const runHr = item.sport === 'run' && base && (keyHr || RUN_ZONE_HR[item.zone]);
   const runHrMax = item.sport === 'run' && !runHr && a.hrMax && RUN_KEY_HRMAX[item.keyId];
-  if (runHr) parts.push(`Puls ${Math.round(lthrRun * runHr[0])}–${Math.round(lthrRun * runHr[1])} bpm${item.keyId === 'run_mp3x15' ? ' (im Rennen steigt er später an – normal)' : ''} (hat Vorrang)`);
+  if (runHr) parts.push(`Puls ${Math.round(base * runHr[0])}–${Math.round(base * runHr[1])} bpm${item.keyId === 'run_mp3x15' ? ' (im Rennen steigt er später an – normal)' : ''} (hat Vorrang)`);
   else if (runHrMax) parts.push(`Puls ${Math.round(a.hrMax * runHrMax[0])}–${Math.round(a.hrMax * runHrMax[1])} bpm (hat Vorrang)`);
   else if (a.hrMax) {
     const z = ZONES.find((x) => x.id === item.zone);

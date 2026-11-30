@@ -56,7 +56,7 @@ export function suggestThresholds(data, t) {
   }
   const lthrRun = Math.round(Math.max(0, ...cRun.filter((x) => x > 120)));
   const curRun = Number(settings.lthrRun) || null;
-  if (lthrRun && lthrRun > (curRun || 0) + 1 && (!cur('hrMax') || lthrRun < cur('hrMax') * 0.98) && lthrRun > (cur('lthr') || 0)) out.push({ key: 'lthrRun', label: 'Schwellenpuls Laufen', current: curRun, value: lthrRun, reason: 'Aus deinen Läufen der letzten 4 Monate (bester 30-min-Puls bzw. Ø-Puls harter langer Läufe, je nach Dauer umgerechnet). Beim Laufen ist der Puls meist 5–10 Schläge höher als beim Skifahren – deshalb ein eigener Wert für die Lauf-Vorgaben.', unit: 'bpm' });
+  if (lthrRun && lthrRun > (curRun || 0) + 1 && (!cur('hrMax') || lthrRun < cur('hrMax') * 0.98) && lthrRun > (cur('lthr') || 0)) out.push({ key: 'lthrRun', label: 'Rennpuls Laufen (Ø ~1 h Rennen)', current: curRun, value: lthrRun, reason: 'Aus deinen Läufen der letzten 4 Monate (bester 30-min-Puls bzw. Ø-Puls harter langer Läufe, je nach Dauer umgerechnet). Gilt für Renntempo-Einheiten (Marathon, Halbmarathon, 10 km). Kontrollierte Schwelleneinheiten richten sich weiter nach deiner Laborschwelle (Laktatschwellen-Puls).', unit: 'bpm' });
 
   // Schwellentempo Laufen: aus Rennergebnissen, schnellen Läufen oder Testlauf (Riegel, ca. 60-min-Tempo).
   const lvl = estimateRunLevel(data, t);

@@ -17,7 +17,7 @@ const FIELDS = [
   ['hrMax', 'Maximalpuls', 'z. B. 196'], ['hrRest', 'Ruhepuls', 'z. B. 42'], ['lthr', 'Laktatschwellen-Puls', 'z. B. 172'],
   ['ftp', 'FTP Rad (W)', 'z. B. 300'], ['ftpSkierg', 'FTP SkiErg (W)', 'optional'], ['ftpRow', 'FTP Rudern (W)', 'optional'],
   ['weightKg', 'Gewicht (kg)', 'für W/kg und Ernährung'], ['age', 'Alter', ''],
-  ['thresholdPace', 'Schwellen-Tempo Laufen (min/km)', 'z. B. 3:35'], ['lthrRun', 'Schwellenpuls Laufen', 'optional, oft 5–10 höher'],
+  ['thresholdPace', 'Schwellen-Tempo Laufen (min/km)', 'z. B. 3:35'], ['lthrRun', 'Rennpuls Laufen (Ø ~1 h Rennen)', 'optional, z. B. 186'],
 ];
 
 export function Settings() {
