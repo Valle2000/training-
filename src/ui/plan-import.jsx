@@ -3,7 +3,7 @@ import { ImagePlus, Sparkles, Trash2, Check } from 'lucide-react';
 import { getData, update, uid } from '../lib/store.js';
 import { kiPost } from '../lib/ai.js';
 import { aiToPlan, shrinkImage } from '../lib/plan-import.js';
-import { mergeFeedPlan } from '../lib/ical.js';
+import { mergeFeedPlan, samePlanned } from '../lib/ical.js';
 import { today } from '../lib/activities.js';
 import { SPORTS, sportEmoji } from '../lib/sports.js';
 import { Sheet, fmtDate, toast } from './common.jsx';
@@ -73,6 +73,7 @@ export function PlanImportSheet({ onClose }) {
               <input type="number" min="0" max="600" value={x.minutes} onChange={(e) => edit(i, 'minutes', Number(e.target.value) || 0)} style={{ flex: '0 0 80px' }} aria-label="Minuten" />
               <select value={x.zone || ''} onChange={(e) => edit(i, 'zone', e.target.value || null)} style={{ flex: '0 0 84px' }}>{['', 'I1', 'I2', 'I3', 'I4', 'I5', 'Kraft'].map((z) => <option key={z} value={z}>{z || 'Zone?'}</option>)}</select>
             </div>
+            {items.some((y, j) => j !== i && samePlanned(y, x)) && <div className="small" style={{ color: 'var(--warn)', marginTop: 4 }}>Gleicher Tag und gleiche Einheit wie eine andere – doppelt eingelesen? Dann eine löschen; zwei Einheiten an dem Tag sind aber auch möglich.</div>}
             <div className="small muted" style={{ marginTop: 4 }}>{fmtDate(x.date, { weekday: 'short', day: 'numeric', month: 'short' })}{x.minutesGuessed ? ' · Dauer geschätzt' : ''}{x.description ? ` · ${x.description.slice(0, 160)}` : ''}</div>
           </div>
         ))}

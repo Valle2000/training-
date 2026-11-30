@@ -147,6 +147,7 @@ async function food(body) {
 const PLAN_IMPORT_SYSTEM = `Du liest Trainingspläne einer Trainerin aus Screenshots, Fotos oder Text (TrainingPeaks-Kalender, Polar Flow, Tabellen, E-Mails) und überträgst sie 1:1 in eine Liste.
 Regeln:
 - Nur Einheiten übernehmen, die dort wirklich stehen. Nichts erfinden, nichts ergänzen, keine Ruhetage als Einheit.
+- Mehrere Bilder können sich überschneiden: Ist dieselbe Einheit (gleicher Tag, gleicher Inhalt) auf mehreren Bildern zu sehen, nur EINMAL aufführen. Stehen an einem Tag zwei Einheiten (z. B. zweimal Skating morgens und abends), beide aufführen – im Titel gern mit „(1)“/„(2)“ oder „morgens“/„abends“ unterscheiden.
 - Datum als YYYY-MM-DD. Steht nur ein Wochentag oder Tag ohne Jahr, nimm das nächstliegende passende Datum ab ca. 7 Tage vor „heute“ (Feld heute). In TrainingPeaks-Kalendern stehen die Wochentage als Spalten (meist Montag zuerst) und die Daten oben.
 - Dauer in Minuten (z. B. 1:30:00 = 90). Fehlt die Dauer, aus Distanz und Sportart grob schätzen und dauerGeschaetzt = true setzen.
 - Sportart aus Symbol, Titel oder Text: XC-Ski/Langlauf → xc_skate oder xc_classic (Skating/klassisch, sonst xc_skate), Rollski → rollerski_skate oder rollerski_classic (ohne Angabe rollerski_skate), SkiErg → skierg, Run → run, Bike/Rad → bike, Swim → swim, Strength/Kraft → strength, Rowing → row, Mobility/Yoga → mobility, sonst other.

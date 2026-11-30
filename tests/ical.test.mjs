@@ -83,7 +83,7 @@ test('Kein doppeltes Soll: zwei Screenshots derselben Woche, erneuter Import nac
   let n = 0; const id = () => `n${++n}`;
   const tp = (ext, date, sport, minutes) => ({ externalId: ext, source: 'trainingpeaks', date, sport, minutes, title: 'x' });
   // Screenshot 1 und 2 zeigen beide Mittwoch
-  const batch = [tp('img-1', '2026-12-02', 'xc_skate', 90), tp('img-2', '2026-12-02', 'xc_skate', 95), tp('img-3', '2026-12-03', 'run', 50)];
+  const batch = [tp('img-1', '2026-12-02', 'xc_skate', 90), tp('img-3', '2026-12-03', 'run', 50)];
   let r = mergeFeedPlan([], batch, id);
   assert.equal(r.added, 2);
   // Mittwoch als erledigt markiert, dann dieselbe Woche neu eingelesen (andere externalIds)
@@ -94,7 +94,9 @@ test('Kein doppeltes Soll: zwei Screenshots derselben Woche, erneuter Import nac
   assert.equal(r.plan.reduce((a, p) => a + p.minutes, 0), 140);
   // Altbestand mit Doppelten aufräumen
   const old = [{ id: 'a', date: '2026-12-02', sport: 'xc_skate', minutes: 90, source: 'trainingpeaks' }, { id: 'b', date: '2026-12-02', sport: 'rollerski_skate', minutes: 85, source: 'trainingpeaks', done: true }, { id: 'c', date: '2026-12-04', sport: 'bike', minutes: 60, source: 'wizard' }, { id: 'd', date: '2026-12-10', sport: 'bike', minutes: 60, source: 'wizard' }];
-  assert.deepEqual(findPlanDuplicates(old, '2026-11-30', '2026-12-13').sort(), ['a', 'c']);
+  assert.deepEqual(findPlanDuplicates(old, '2026-11-30', '2026-12-13').sort(), ['c']);
+  const twins = [{ id: 'x', date: '2026-12-02', sport: 'run', minutes: 50, title: 'Locker', source: 'trainingpeaks' }, { id: 'y', date: '2026-12-02', sport: 'run', minutes: 50, title: 'Locker', source: 'trainingpeaks' }];
+  assert.equal(findPlanDuplicates(twins, '2026-11-30', '2026-12-06').length, 1, 'wirklich identische Einträge');
 });
 
 test('Wochenziel aus dem Plan der Trainerin', async () => {
@@ -116,8 +118,12 @@ test('Zwei verschiedene Einheiten am selben Tag bleiben beide (Double Threshold)
   const r = mergeFeedPlan([], week, id);
   assert.equal(r.added, 8); assert.equal(r.merged, 0);
   assert.deepEqual(findPlanDuplicates(r.plan, '2026-11-30', '2026-12-06'), []);
-  // Echte Doppelte (zweiter Screenshot) werden weiterhin zusammengeführt
-  const r2 = mergeFeedPlan([], [...week, tp('9', '2026-12-01', 'run', 60, 'DT AM: 5x6 min Schwelle')], id);
-  assert.equal(r2.added, 8); assert.equal(r2.merged, 1);
+  // Zweimal Skating am selben Tag mit gleichem Titel: beide übernehmen
+  const ski2 = mergeFeedPlan([], [tp('a', '2026-12-02', 'xc_skate', 75, 'XC-Ski Skating'), tp('b', '2026-12-02', 'xc_skate', 70, 'XC-Ski Skating')], id);
+  assert.equal(ski2.added, 2);
+  // eine davon erledigt, Woche erneut eingelesen: die zweite bleibt bzw. kommt wieder
+  const marked = ski2.plan.map((p, i) => (i === 0 ? { ...p, done: true } : p));
+  const again = mergeFeedPlan(marked, [tp('c', '2026-12-02', 'xc_skate', 75, 'XC-Ski Skating'), tp('d', '2026-12-02', 'xc_skate', 70, 'XC-Ski Skating')], id);
+  assert.equal(again.plan.filter((p) => p.date === '2026-12-02').length, 2);
   assert.ok(similarTitle('Locker Skating', 'locker skating!') && !similarTitle('DT AM: 5x6 min Schwelle', 'DT PM: 10x3 min'));
 });

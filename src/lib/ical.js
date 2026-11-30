@@ -128,25 +128,15 @@ export function similarTitle(a, b) {
 }
 // Gleiche Einheit: gleicher Tag, gleiche Sportgruppe, ähnliche Dauer (±15 min bzw. ±20 %) UND ähnlicher Titel.
 export const samePlanned = (a, b) => a.date === b.date && groupOf(a.sport) === groupOf(b.sport) && Math.abs((Number(a.minutes) || 0) - (Number(b.minutes) || 0)) <= Math.max(15, 0.2 * Math.max(Number(a.minutes) || 0, Number(b.minutes) || 0)) && similarTitle(a.title, b.title);
-// Doppelte in einer Liste entfernen (z. B. zwei Screenshots derselben Woche): die erste behalten, längere Beschreibung übernehmen.
-export function dedupePlanned(items) {
-  const out = [];
-  for (const it of items) {
-    const twin = out.find((x) => samePlanned(x, it));
-    if (twin) { if (String(it.description || it.notes || '').length > String(twin.description || twin.notes || '').length) Object.assign(twin, { description: it.description, notes: it.notes }); continue; }
-    out.push({ ...it });
-  }
-  return out;
-}
-
 // Neue Feed-Einheiten mit dem Plan zusammenführen. Die Trainerin hat Vorrang: In jeder Woche mit TrainingPeaks-Einheiten
 // fliegen alle Einheiten aus der App raus (Saisonplan, KI-Coach, eigene, Polar-Planungen – auch als erledigt markierte;
 // was du wirklich trainiert hast, zählt über die Aktivitäten). Offene TrainingPeaks-Einheiten im Feed-Zeitraum werden
 // ersetzt (sie hat umgeplant). Schon erledigte TrainingPeaks-Einheiten bleiben – und werden nicht doppelt angelegt.
 export function mergeFeedPlan(plan, items, newId, source = 'trainingpeaks') {
-  const n0 = items.length;
-  items = dedupePlanned(items);
-  const merged = n0 - items.length;
+  // Was übernommen wird, landet im Kalender – nichts wird mehr automatisch zusammengeführt (zwei gleich benannte
+  // Einheiten am selben Tag sind oft gewollt, z. B. 2× Skating). Mögliche Doppelte markiert die Vorschau.
+  items = [...items].sort((a, b) => a.date.localeCompare(b.date));
+  const merged = 0;
   if (!items.length) return { plan, added: 0, removed: 0, replacedOwn: 0, merged, existing: 0 };
   const from = items[0].date, to = items[items.length - 1].date;
   const weeksTp = new Set(items.filter((it) => it.minutes > 0).map((it) => mondayOf(it.date)));
@@ -155,7 +145,15 @@ export function mergeFeedPlan(plan, items, newId, source = 'trainingpeaks') {
   const keep = plan.filter((p) => !(p.source === source && !p.done && p.date >= from && p.date <= to) && !ownOut(p));
   const keptTp = keep.filter((p) => p.source === source);
   const kept = new Set(keptTp.map((p) => p.externalId));
-  const fresh = items.filter((it) => !kept.has(it.externalId) && !keptTp.some((p) => samePlanned(p, it))).map((it) => ({ id: newId(), ...it, done: false }));
+  // Schon erledigte Einheiten der Trainerin: je erledigter Einheit höchstens EINE gleiche neue überspringen
+  // (zwei Skating-Einheiten am selben Tag, eine erledigt → die zweite kommt trotzdem).
+  const free = [...keptTp];
+  const fresh = items.filter((it) => {
+    if (kept.has(it.externalId)) return false;
+    const i = free.findIndex((p) => samePlanned(p, it));
+    if (i >= 0) { free.splice(i, 1); return false; }
+    return true;
+  }).map((it) => ({ id: newId(), ...it, done: false }));
   return { plan: [...keep, ...fresh], added: fresh.length, removed: plan.length - keep.length, replacedOwn, merged, existing: items.length - fresh.length };
 }
 
@@ -165,7 +163,10 @@ export function findPlanDuplicates(plan, from, to) {
   const list = plan.filter((p) => p.date >= from && p.date <= to && Number(p.minutes) > 0)
     .sort((a, b) => (a.source === 'trainingpeaks' ? 0 : 1) - (b.source === 'trainingpeaks' ? 0 : 1) || (b.done ? 1 : 0) - (a.done ? 1 : 0));
   const keep = [], drop = [];
-  for (const p of list) (keep.some((k) => samePlanned(k, p)) ? drop : keep).push(p);
+  // Nur wirklich identische Einträge (gleicher Tag, Sport, Dauer, Titel und Beschreibung) – zwei gleich benannte
+  // Einheiten am selben Tag mit anderem Inhalt sind gewollt.
+  const identical = (a, b) => a.date === b.date && a.sport === b.sport && Number(a.minutes) === Number(b.minutes) && String(a.title || '').trim() === String(b.title || '').trim() && String(a.description || '').trim() === String(b.description || '').trim();
+  for (const p of list) (keep.some((k) => identical(k, p)) ? drop : keep).push(p);
   // In Wochen mit Plan der Trainerin zählen App-Einheiten nicht mit.
   const tpWeeksSet = new Set(list.filter((p) => p.source === 'trainingpeaks').map((p) => mondayOf(p.date)));
   for (const p of keep) if (p.source !== 'trainingpeaks' && tpWeeksSet.has(mondayOf(p.date)) && !drop.includes(p)) drop.push(p);
