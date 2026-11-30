@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { thresholdFromRace, riegel, estimateRunLevel, raceGoalPace, targetContext } from '../src/lib/run-level.js';
+import { planTargets } from '../src/lib/targets.js';
+
+test('Riegel: Halbmarathon 1:15 → Schwelle ≈ 3:31, Marathon ≈ 2:36', () => {
+  assert.equal(Math.round(thresholdFromRace(4500, 21.0975)), 211);
+  const mp = riegel(4500, 21.0975, 42.195);
+  assert.ok(mp > 9300 && mp < 9450, String(mp));
+});
+
+test('Niveau aus Rennergebnis, schnellem Lauf oder Testzeit – die beste aktuelle Leistung zählt', () => {
+  const data = {
+    races: [{ technique: 'Lauf', date: '2026-10-01', distanceKm: '21,1', name: 'HM', result: { timeS: 4560 } }],
+    activities: [{ sport: 'run', date: '2026-11-10', distanceM: 10000, durationS: 2040, avgHr: 168 }, { sport: 'run', date: '2026-11-12', distanceM: 15000, durationS: 4500, avgHr: 135 }],
+    settings: { lthr: 170 },
+  };
+  const lvl = estimateRunLevel(data, '2026-11-30');
+  assert.ok(lvl.thresholdPace >= 205 && lvl.thresholdPace <= 215, JSON.stringify(lvl));
+  assert.equal(estimateRunLevel({ settings: {} }, '2026-11-30'), null);
+});
+
+test('Zieltempo aus dem Ziel-Feld, Zielwerte im Plan: aktuelles Niveau, Puls hat Vorrang', () => {
+  assert.equal(Math.round(raceGoalPace({ distanceKm: 42.2, goal: 'unter 2:30' }).pace), 213);
+  const ctx = targetContext({ races: [{ technique: 'Lauf', date: '2027-09-26', distanceKm: 42.2, goal: 'unter 2:30' }], activities: [], settings: { runTest: { km: 21.0975, timeS: 4500 } } }, '2027-08-01');
+  assert.equal(ctx.thresholdPace, 211);
+  const txt = planTargets({ sport: 'run', zone: 'I4', keyId: 'run_mp3x15', date: '2027-08-03' }, { lthr: 170 }, ctx);
+  assert.match(txt, /3:44–3:50/); assert.match(txt, /Puls 153–160/); assert.match(txt, /Ziel Marathon 3:33/);
+  const noLthr = planTargets({ sport: 'run', zone: 'I4', keyId: 'run_mp3x15', date: '2027-08-03' }, { hrMax: 196 }, ctx);
+  assert.match(noLthr, /Puls 161–171/);
+});

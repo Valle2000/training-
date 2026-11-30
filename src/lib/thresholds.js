@@ -3,6 +3,7 @@
 import { addDays } from './metrics.js';
 import { analyzeLactate } from './lactate.js';
 import { bestCurve, estimateFtp } from './analysis.js';
+import { estimateRunLevel, fmtTime } from './run-level.js';
 
 const median = (a) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
 
@@ -40,6 +41,11 @@ export function suggestThresholds(data, t) {
     const ftp = estimateFtp(curve);
     if (ftp && ftp > (cur(key) || 0)) push(key, label, ftp, `Aus deiner Bestwertkurve der letzten 3 Monate (95 % der besten 20 min${curve[3600] ? ' bzw. beste 60 min' : ''}).`, 'W');
   }
+
+  // Schwellentempo Laufen: aus Rennergebnissen, schnellen Läufen oder Testlauf (Riegel, ca. 60-min-Tempo).
+  const lvl = estimateRunLevel(data, t);
+  const curPace = (() => { const m = String(settings.thresholdPace || '').match(/^(\d{1,2})[:.,](\d{2})$/); return m ? +m[1] * 60 + +m[2] : null; })();
+  if (lvl && (!curPace || Math.abs(lvl.thresholdPace - curPace) >= 3)) out.push({ key: 'thresholdPace', label: 'Schwellen-Tempo Laufen', current: settings.thresholdPace || null, value: fmtTime(lvl.thresholdPace), reason: `Geschätzt aus ${lvl.why} – etwa das Tempo, das du rund 60 min halten kannst. Davon leiten sich alle Lauftempi im Plan ab (z. B. Marathontempo ca. 6–9 % langsamer).`, unit: 'min/km' });
 
   // Ruhepuls: Median der niedrigsten Morgenwerte der letzten 30 Tage.
   const rhs = wellness.filter((w) => w.date >= addDays(t, -30) && w.restHr).map((w) => w.restHr).sort((a, b) => a - b);

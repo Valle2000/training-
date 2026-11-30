@@ -4,6 +4,7 @@ import { useData, update } from '../lib/store.js';
 import { BIKE_SWAP, swapPlanItem } from '../lib/weather-swap.js';
 import { curve, today, weeks } from '../lib/activities.js';
 import { planTargets } from '../lib/targets.js';
+import { targetContext } from '../lib/run-level.js';
 import { addDays, rpeLoad } from '../lib/metrics.js';
 import { sportLabel, sportEmoji } from '../lib/sports.js';
 import { syncAll } from '../lib/sync.js';
@@ -47,6 +48,8 @@ export function Today({ go, openActivity, openAdd }) {
   const data = useData();
   const { activities, plan, settings, wellness } = data;
   const t = today(settings.timezone);
+  // Lauf-Niveau für Tempo- und Pulsvorgaben (aus Rennen und schnellen Läufen, passt sich laufend an).
+  const tctx = useMemo(() => targetContext(data, t), [data.races, activities, settings, t]);
   const [busy, setBusy] = useState(false);
   const days = useMemo(() => curve(activities, plan, t, 21), [activities, plan, t]);
   const now = days.find((d) => d.day === t);
@@ -146,7 +149,7 @@ export function Today({ go, openActivity, openAdd }) {
       {planned.map((p) => (
         <div key={p.id} className="item" style={{ borderStyle: 'dashed', flexDirection: 'column', alignItems: 'stretch' }}>
           <div className="row" style={{ flexWrap: 'nowrap', alignItems: 'flex-start' }}>
-            <span className="ico-badge">{sportEmoji(p.sport)}</span><div className="grow"><b>{p.title}</b><p>{sportLabel(p.sport)} · {p.minutes} min · {p.zone}</p>{planTargets(p, settings) && <p><b>Ziel:</b> {planTargets(p, settings)}</p>}{p.description && <p className={openDesc[p.id] ? '' : 'clamp3'} onClick={() => setOpenDesc({ ...openDesc, [p.id]: !openDesc[p.id] })}>{p.description}</p>}{p.description?.length > 140 && <button className="link-btn" onClick={() => setOpenDesc({ ...openDesc, [p.id]: !openDesc[p.id] })}>{openDesc[p.id] ? 'weniger' : 'mehr anzeigen'}</button>}</div>
+            <span className="ico-badge">{sportEmoji(p.sport)}</span><div className="grow"><b>{p.title}</b><p>{sportLabel(p.sport)} · {p.minutes} min · {p.zone}</p>{planTargets(p, settings, tctx) && <p><b>Ziel:</b> {planTargets(p, settings, tctx)}</p>}{p.description && <p className={openDesc[p.id] ? '' : 'clamp3'} onClick={() => setOpenDesc({ ...openDesc, [p.id]: !openDesc[p.id] })}>{p.description}</p>}{p.description?.length > 140 && <button className="link-btn" onClick={() => setOpenDesc({ ...openDesc, [p.id]: !openDesc[p.id] })}>{openDesc[p.id] ? 'weniger' : 'mehr anzeigen'}</button>}</div>
             <span className="badge b-info" style={{ flex: 'none' }}>geplant</span>
           </div>
           <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginTop: 6 }}>

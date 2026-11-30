@@ -8,6 +8,7 @@ import { fmtDate, toast } from './common.jsx';
 import { SPORTS } from '../lib/sports.js';
 import { AccountCard } from './account.jsx';
 import { ThresholdCard } from './week.jsx';
+import { parseTime, fmtTime, thresholdFromRace, riegel } from '../lib/run-level.js';
 
 // iPad meldet sich als Mac, hat aber einen Touchscreen; Safari auf iOS kann keine Ordner auswählen.
 const IOS = typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
@@ -70,6 +71,7 @@ export function Settings() {
     <>
       <AccountCard />
       <ThresholdCard onApplied={(items) => setS((prev) => ({ ...prev, ...Object.fromEntries(items.map((x) => [x.key, String(x.value)])) }))} />
+      <RunTestCard />
       <div className="card">
         <h3 style={{ marginTop: 0 }}>Athlet</h3>
         <div className="grid2">
@@ -245,6 +247,38 @@ function TrainingPeaksFeed() {
       </div>
       {settings.tpLastSync && <p className="small muted">Zuletzt geholt: {new Date(settings.tpLastSync).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })} · {settings.tpLastCount ?? 0} Termine im Feed</p>}
       <p className="small muted" style={{ marginBottom: 0 }}>Danach bei jedem „Abgleichen“ automatisch. Der Feed reicht ca. 5 Tage zurück und 14 Tage voraus. Der Plan der Trainerin hat Vorrang: In jeder Woche mit TrainingPeaks-Einheiten werden alle offenen Einheiten aus der App (Saisonplan, KI-Coach, eigene) entfernt, und Saisonplan bzw. KI-Coach tragen dort nichts mehr ein. Erledigte Einheiten bleiben. Dauer, Sportart und Zone liest die App aus Titel und Beschreibung, also bitte einmal prüfen.</p>
+    </div>
+  );
+}
+
+// Lauf-Niveau aus einer Renn- oder Testzeit: daraus Schwellentempo und alle Lauftempi im Plan (Riegel-Formel).
+const RUN_DIST = [['5', '5 km'], ['10', '10 km'], ['21.0975', 'Halbmarathon'], ['42.195', 'Marathon']];
+function RunTestCard() {
+  const { settings } = useData();
+  const cur = settings.runTest || {};
+  const [km, setKm] = useState(String(cur.km || '21.0975'));
+  const [time, setTime] = useState(cur.timeS ? fmtTime(cur.timeS) : '');
+  const sec = parseTime(time);
+  const thr = sec ? thresholdFromRace(sec, Number(km)) : null;
+  const mp = sec ? riegel(sec, Number(km), 42.195) : null, hm = sec ? riegel(sec, Number(km), 21.0975) : null, k10 = sec ? riegel(sec, Number(km), 10) : null;
+  const save = () => {
+    if (!sec) return toast('Zeit eingeben, z. B. 1:15:00');
+    update((d) => ({ ...d, settings: { ...d.settings, runTest: { km: Number(km), timeS: sec, date: new Date().toISOString().slice(0, 10) }, thresholdPace: fmtTime(thr) } }));
+    toast(`Schwellentempo ${fmtTime(thr)} min/km übernommen – die Lauftempi im Plan passen sich an`);
+  };
+  return (
+    <div className="card">
+      <h3 style={{ marginTop: 0 }}>Lauf-Niveau</h3>
+      <p className="muted small" style={{ marginTop: 0 }}>Trag eine aktuelle Renn- oder Testzeit ein. Daraus berechnet die App dein Schwellentempo und alle Lauftempi im Plan – am Anfang der Vorbereitung also dein aktuelles Niveau, nicht das Zieltempo. Neue Rennergebnisse und schnelle Läufe erkennt sie auch selbst (Vorschlag oben).</p>
+      <div className="grid2">
+        <div><label>Strecke</label><select value={km} onChange={(e) => setKm(e.target.value)}>{RUN_DIST.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
+        <div><label>Zeit</label><input value={time} onChange={(e) => setTime(e.target.value)} placeholder="z. B. 1:15:00" inputMode="text" /></div>
+      </div>
+      {thr && <div className="notice small" style={{ marginTop: 8 }}>
+        Schwelle ≈ <b>{fmtTime(thr)}/km</b> · Marathon ≈ <b>{fmtTime(mp)}</b> ({fmtTime(mp / 42.195)}/km) · Halbmarathon ≈ {fmtTime(hm)} · 10 km ≈ {fmtTime(k10)}
+        <div className="muted" style={{ marginTop: 4 }}>Hochrechnung nach Riegel – für den Marathon gilt sie nur mit passendem Laufumfang und langen Läufen.</div>
+      </div>}
+      <button className="secondary wide" style={{ marginTop: 8 }} disabled={!thr} onClick={save}>Als Lauf-Niveau übernehmen</button>
     </div>
   );
 }

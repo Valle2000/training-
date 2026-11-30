@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Plus, Upload, Trash2, Check, Copy, Scissors,
 import { PlanImportSheet } from './plan-import.jsx';
 import { findPlanDuplicates } from '../lib/ical.js';
 import { dayVitals } from '../lib/readiness.js';
+import { targetContext } from '../lib/run-level.js';
 import { useData, update, getData, getSeries, getLocalSeries, putSeries, uid } from '../lib/store.js';
 import { today, weeks, mondayOf, buildActivity, evaluate, estimatePlanLoad, matchPlan, compliance, sportSummary, sessionCompliance, cropActivity, localDate, reevaluate } from '../lib/activities.js';
 import { addDays, ZONES, cleanSeries } from '../lib/metrics.js';
@@ -276,7 +277,10 @@ export function scaleWeek(plan, from, to, targetMin) {
 // Wochenliste: alle Einheiten der Woche untereinander. Verschieben, Dauer anpassen und streichen, mit Hinweis bei harten Tagen hintereinander.
 const HARD_ZONES = ['I3', 'I4', 'I5'];
 function WeekList({ monday, onEdit }) {
-  const { plan, activities, settings } = useData();
+  const data = useData();
+  const { plan, activities, settings } = data;
+  // Aktuelles Lauf-Niveau (Rennen, schnelle Läufe) und Zieltempi für die Vorgaben – passt sich laufend an.
+  const tctx = useMemo(() => targetContext(data, today(settings.timezone)), [data.races, data.activities, settings]);
   const sunday = addDays(monday, 6);
   const adjust0 = (settings.weekAdjust || {})[monday];
   const [tuning, setTuning] = useState(false);
@@ -398,7 +402,7 @@ function WeekList({ monday, onEdit }) {
                   <button className="grow" style={{ textAlign: 'left', background: 'none', border: 0, padding: 0, color: 'inherit' }} onClick={() => onEdit(p)}>
                     <b>{p.title || sportLabel(p.sport)}</b>
                     <p className="small muted" style={{ margin: 0 }}>{sportLabel(p.sport)} · {p.minutes} min · {p.zone}{p.done ? ' · erledigt' : ''}</p>
-                    {!p.done && planTargets(p, settings) && <p className="small" style={{ margin: '2px 0 0' }}>Ziel: {planTargets(p, settings)}</p>}
+                    {!p.done && planTargets(p, settings, tctx) && <p className="small" style={{ margin: '2px 0 0' }}>Ziel: {planTargets(p, settings, tctx)}</p>}
                   </button>
                 </div>
                 {!p.done && <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
