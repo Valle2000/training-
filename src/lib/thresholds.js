@@ -47,16 +47,18 @@ export function suggestThresholds(data, t) {
   const runs = recent.filter((a) => a.sport === 'run');
   const cRun = [bestCurve(runs, 'hrCurve')[1800]?.value];
   // Harte lange Läufe/Rennen: Ø-Puls als Anteil der Schwelle je nach Dauer (bis ~65 min ≈ 100 %, bis ~110 min ≈ 97 %,
-  // bis ~150 min ≈ 95 %, länger ≈ 92 %). Nur Läufe, die wirklich hart waren (Ø nahe der Schwelle bzw. ≥ 88 % HFmax).
-  const share = (min) => (min <= 65 ? 1 : min <= 110 ? 0.97 : min <= 150 ? 0.95 : 0.92);
+  // bis ~150 min ≈ 95 %, länger ≈ 94 %). Nur Läufe, die wirklich hart waren (Ø nahe der Schwelle bzw. ≥ 88 % HFmax).
+  const share = (min) => (min <= 65 ? 1 : min <= 110 ? 0.97 : min <= 150 ? 0.95 : 0.94);
   for (const a of runs) {
     const min = (a.timerS || a.durationS || 0) / 60;
     const hard = a.avgHr && ((cur('lthr') && a.avgHr >= cur('lthr')) || (cur('hrMax') && a.avgHr >= cur('hrMax') * 0.88));
     if (hard && min >= 40) cRun.push(a.avgHr / share(min));
   }
-  const lthrRun = Math.round(Math.max(0, ...cRun.filter((x) => x > 120)));
+  // Mittelwert (Median) statt Höchstwert: Hitze, Höhenmeter und Tagesform verschieben den Puls einzelner Rennen um 5–10 Schläge.
+  const runVals = cRun.filter((x) => x > 120);
+  const lthrRun = runVals.length ? Math.round(median(runVals)) : 0;
   const curRun = Number(settings.lthrRun) || null;
-  if (lthrRun && lthrRun > (curRun || 0) + 1 && (!cur('hrMax') || lthrRun < cur('hrMax') * 0.98) && lthrRun > (cur('lthr') || 0)) out.push({ key: 'lthrRun', label: 'Rennpuls Laufen (Ø ~1 h Rennen)', current: curRun, value: lthrRun, reason: 'Aus deinen Läufen der letzten 4 Monate (bester 30-min-Puls bzw. Ø-Puls harter langer Läufe, je nach Dauer umgerechnet). Gilt für Renntempo-Einheiten (Marathon, Halbmarathon, 10 km). Kontrollierte Schwelleneinheiten richten sich weiter nach deiner Laborschwelle (Laktatschwellen-Puls).', unit: 'bpm' });
+  if (lthrRun && lthrRun > (curRun || 0) + 1 && (!cur('hrMax') || lthrRun < cur('hrMax') * 0.98) && lthrRun > (cur('lthr') || 0)) out.push({ key: 'lthrRun', label: 'Rennpuls Laufen (Ø ~1 h Rennen)', current: curRun, value: lthrRun, reason: 'Aus deinen Läufen der letzten 4 Monate (Mittelwert aus bestem 30-min-Puls und Ø-Puls harter langer Läufe, je nach Dauer umgerechnet). Gilt für Renntempo-Einheiten (Marathon, Halbmarathon, 10 km). Kontrollierte Schwelleneinheiten richten sich weiter nach deiner Laborschwelle (Laktatschwellen-Puls).', unit: 'bpm' });
 
   // Schwellentempo Laufen: aus Rennergebnissen, schnellen Läufen oder Testlauf (Riegel, ca. 60-min-Tempo).
   const lvl = estimateRunLevel(data, t);

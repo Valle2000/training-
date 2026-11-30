@@ -55,3 +55,14 @@ test('Kontrollierte Schwelle nach Laborschwelle, Renntempo nach Rennpuls', () =>
   // nur Rennpuls bekannt: Schwelle ≈ 92 %
   assert.match(planTargets({ sport: 'run', zone: 'I3', keyId: 'run_tempo4x8', date: '2027-08-03' }, { lthrRun: 186 }, null), /Puls 161–171/);
 });
+
+test('Rennpuls Laufen = Mittelwert mehrerer Rennen (HM Ø 171, 1:40 Ø 180, Marathon Ø 173)', async () => {
+  const { suggestThresholds } = await import('../src/lib/thresholds.js');
+  const acts = [
+    { sport: 'run', date: '2026-10-05', distanceM: 21100, durationS: 4500, avgHr: 171 },
+    { sport: 'run', date: '2026-11-01', distanceM: 19500, durationS: 6000, avgHr: 180 },
+    { sport: 'run', date: '2026-10-20', distanceM: 42195, durationS: 9500, avgHr: 173 },
+  ];
+  const s = suggestThresholds({ activities: acts, settings: { lthr: 170, hrMax: 196 } }, '2026-11-30').find((x) => x.key === 'lthrRun');
+  assert.ok(s.value >= 182 && s.value <= 187, JSON.stringify(s));
+});
