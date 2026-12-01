@@ -555,7 +555,7 @@
  {
   "id": "mwtfwrovtr4pm",
   "deleted": false,
-  "updated_at": "2026-11-23T15:48:45.187484+00:00",
+  "updated_at": "2026-12-01T08:39:50.372355+00:00",
   "data": {
    "id": "mwtfwrovtr4pm",
    "date": "2027-04-04",
@@ -567,9 +567,12 @@
     "gapPct": null,
     "winnerS": null
    },
+   "approach": "run_hm",
    "priority": "B",
    "technique": "Lauf",
-   "distanceKm": "21,1"
+   "distanceKm": "21,1",
+   "focusHardAll": true,
+   "focusStrength": 60
   }
  },
  {

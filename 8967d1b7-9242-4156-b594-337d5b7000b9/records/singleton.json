@@ -2,7 +2,7 @@
  {
   "id": "settings",
   "deleted": false,
-  "updated_at": "2026-11-30T10:17:42.377217+00:00",
+  "updated_at": "2026-12-01T08:40:05.771805+00:00",
   "data": {
    "ai": {
     "coach": {
@@ -108,7 +108,19 @@
    "hrMax": "193",
    "hrRest": "38",
    "season": {
-    "focus": [],
+    "focus": [
+     {
+      "id": "mx4g51qhlnw5j",
+      "to": "2027-04-04",
+      "from": "2027-03-15",
+      "kind": "run_hm",
+      "label": "Laufen vor Freiburg Marathon (Halbmarathon)",
+      "sport": "run",
+      "hardAll": true,
+      "extraThr": false,
+      "strength": 60
+     }
+    ],
     "bikeTo": 10,
     "wizard": {
      "end": "2027-03-21",
@@ -183,7 +195,7 @@
     "peakHours": "19",
     "winterRunHours": "5"
    },
-   "lastSync": "2026-11-30T10:15:51.365Z",
+   "lastSync": "2026-12-01T08:37:35.433Z",
    "strategy": "Aktuell ca. 15 h Ausdauer pro Woche plus 2 Krafteinheiten (zusammen ca. 2 h). Bald möchte ich Double-Threshold-Tage einbauen und später auch etwas mehr Intensität.",
    "weightKg": "80",
    "ftpSkierg": "224",
@@ -203,6 +215,7 @@
    "polarSportMap": {
     "83": "strength"
    },
+   "thresholdPace": "3:30",
    "metricsVersion": 12,
    "hiddenTemplates": [
     "JOE"
@@ -215,7 +228,8 @@
    "thresholdDismissed": {
     "ftp": 338,
     "lthr": 182,
-    "hrMax": 217
+    "hrMax": 217,
+    "lthrRun": 182
    }
   }
  }
