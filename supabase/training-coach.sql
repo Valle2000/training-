@@ -1,5 +1,6 @@
 -- Trainer-Zugang (nur lesen): Der Betreiber gibt die E-Mail-Adresse einer Trainerin frei.
--- Sie sieht dann Einheiten, Pläne, Rennen, Key Sessions, Wellness, Krankheiten und Verläufe des Betreibers,
+-- Sie sieht dann Einheiten, Pläne, Rennen, Key Sessions, Wellness, Krankheiten und Verläufe des Betreibers
+-- (nicht: KI-Coach-Verlauf, Einstellungen, Verbindungsschlüssel, Ernährung),
 -- kann aber nichts ändern oder löschen. Einmal im SQL Editor ausführen (nach training.sql und training-admin.sql).
 -- Kann erneut ausgeführt werden.
 
@@ -18,10 +19,17 @@ create policy training_coaches_self on public.training_coaches for select to aut
 revoke insert, update, delete on public.training_coaches from authenticated;
 grant select on public.training_coaches to authenticated;
 
--- Trainerin darf die Daten ihres Betreibers lesen (zusätzlich zur Eigentümer-Regel).
+-- Trainerin darf nur Trainingsdaten ihres Betreibers lesen (zusätzlich zur Eigentümer-Regel): Einheiten, Plan,
+-- Erholungswerte, Rennen, Kraft, Key Sessions, Laktattests, Gesundheit, Material, Workouts und das Profil
+-- (Puls, Schwellen, FTP). NICHT: KI-Coach-Verlauf („coach“), Einstellungen, Verbindungen (Zugangsschlüssel zu
+-- Polar & Co.), Ernährung und Rezepte.
 drop policy if exists training_records_coach_read on public.training_records;
 create policy training_records_coach_read on public.training_records for select to authenticated
-  using (exists (select 1 from public.training_coaches c where c.athlete = training_records.owner and c.coach = auth.uid()));
+  using (
+    (training_records.collection in ('activities', 'plan', 'wellness', 'races', 'strength', 'keySessions', 'lactateTests', 'health', 'gear', 'workouts', 'customExercises')
+      or (training_records.collection = 'singleton' and training_records.id = 'profile'))
+    and exists (select 1 from public.training_coaches c where c.athlete = training_records.owner and c.coach = auth.uid())
+  );
 drop policy if exists training_series_coach_read on public.training_series;
 create policy training_series_coach_read on public.training_series for select to authenticated
   using (exists (select 1 from public.training_coaches c where c.athlete = training_series.owner and c.coach = auth.uid()));

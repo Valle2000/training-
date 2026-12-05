@@ -7,7 +7,7 @@ const fpOf = (d) => Object.fromEntries(Object.entries(localRecords(d)).map(([k, 
 
 test('Erster Abgleich: alles hochladen, leere Singletons nicht', () => {
   const { push } = planSync(base, {}, []);
-  assert.deepEqual(push.map((p) => `${p.collection}:${p.id}`).sort(), ['activities:a1', 'activities:a2', 'singleton:settings', 'wellness:2026-10-01']);
+  assert.deepEqual(push.map((p) => `${p.collection}:${p.id}`).sort(), ['activities:a1', 'activities:a2', 'singleton:profile', 'singleton:settings', 'wellness:2026-10-01']);
 });
 
 test('Nur Server geändert → übernehmen; nur lokal geändert → hochladen', () => {
@@ -57,7 +57,7 @@ test('Abgleich prüfen: Zählen und fehlende Server-Einträge erkennen', async (
   const c = countLocal(data);
   assert.equal(c.activities, 2);
   assert.equal(c.plan, 1);
-  assert.equal(c.singleton, 1);
+  assert.equal(c.singleton, 2); // Einstellungen + Profil für die Trainerin
   const rows = [
     { collection: 'activities', id: 'a1', data: { id: 'a1' }, deleted: false },
     { collection: 'activities', id: 'a3', data: { id: 'a3' }, deleted: false },
@@ -66,4 +66,14 @@ test('Abgleich prüfen: Zählen und fehlende Server-Einträge erkennen', async (
   ];
   const miss = missingRows(data, { 'activities:a5': 'deleted' }, rows);
   assert.deepEqual(miss.map((r) => r.id), ['a3']);
+});
+
+test('Trainerin-Profil: nur Puls/Schwellen/FTP, keine Schlüssel oder KI-Daten', async () => {
+  const { localRecords, coachProfile } = await import('../src/lib/cloud.js');
+  const settings = { hrMax: 196, lthr: 170, lthrRun: 183, ftp: 265, timezone: 'Europe/Berlin', tpFeedUrl: 'webcal://geheim', strategy: 'privat', aiLog: [{ usd: 1 }], ai: { budget: 5 } };
+  const p = coachProfile(settings);
+  assert.deepEqual(Object.keys(p).sort(), ['ftp', 'hrMax', 'lthr', 'lthrRun', 'timezone']);
+  const recs = localRecords({ settings, connections: { polar: { access_token: 'x' } }, coach: [{ id: 'k1', question: 'privat' }] });
+  assert.deepEqual(recs['singleton:profile'].data, p);
+  assert.ok(recs['singleton:connections'] && recs['coach:k1'], 'eigene Geräte gleichen weiter alles ab');
 });

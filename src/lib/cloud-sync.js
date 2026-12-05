@@ -67,7 +67,10 @@ async function loadAsCoach(session, athleteId) {
     const { error } = await (await sb()).from('training_records').upsert(changed.map((r) => ({ owner: athleteId, collection: 'plan', ...r })), { onConflict: 'owner,collection,id' });
     if (error) setStatus({ state: 'error', error: `Plan nicht gespeichert: ${error.message}` });
   };
-  enterReadOnly(applyRows(base, rows), { athleteId, canPlan: !!link?.can_plan, writePlan });
+  // Einstellungen des Betreibers sieht die Trainerin nicht – nur das Profil (Puls, Schwellen, FTP, Zeitzone).
+  const view = applyRows(base, rows);
+  if (view.profile) view.settings = { ...view.settings, ...view.profile };
+  enterReadOnly(view, { athleteId, canPlan: !!link?.can_plan, writePlan });
   setStatus({ state: 'readonly', email: session.user.email, error: null });
 }
 

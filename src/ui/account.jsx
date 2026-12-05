@@ -100,7 +100,7 @@ function CoachAccess() {
   return (
     <div className="card" style={{ marginTop: 12 }}>
       <h3 style={{ marginTop: 0 }}>Trainer-Zugang</h3>
-      <p className="muted small">Die Trainerin sieht alles wie du (Einheiten, Pläne, Rennen, Key Sessions, Wellness, Krankheit, Verläufe). Sie kann den Trainingsplan ändern, sonst nichts. Sie muss zuerst selbst ein SkiWax-Konto haben. Gesundheitsdaten sind dabei enthalten.</p>
+      <p className="muted small">Die Trainerin sieht deine Trainingsdaten: Einheiten mit Verläufen, Plan, Rennen, Key Sessions, Kraft, Laktattests, Erholungswerte, Krankheit/Verletzungen und Material, dazu Puls, Schwellen und FTP. Sie sieht NICHT: deine KI-Coach-Fragen und -Analysen, deine Einstellungen, Ernährung und Rezepte sowie die Verbindungen zu Polar, Concept2 & Co. Sie kann den Trainingsplan ändern, sonst nichts. Sie muss zuerst selbst ein SkiWax-Konto haben. Gesundheitsdaten sind dabei enthalten.</p>
       {coaches?.map((c) => (
         <div key={c.coach} className="item" style={{ alignItems: 'center' }}>
           <div className="grow small">Freigegeben seit {fmtTime(c.created_at)}</div>

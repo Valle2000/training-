@@ -4,7 +4,13 @@
 // Gelöschte Datensätze werden als „deleted“ weitergegeben.
 
 export const COLLECTIONS = ['activities', 'strength', 'plan', 'recipes', 'coach', 'wellness', 'customExercises', 'keySessions', 'lactateTests', 'races', 'gear', 'health', 'workouts'];
-export const SINGLETONS = ['settings', 'connections', 'food'];
+export const SINGLETONS = ['settings', 'connections', 'food', 'profile'];
+// Für die Trainerin: nur die Werte, die sie für Zonen und Belastung braucht – keine Schlüssel, keine KI-Daten,
+// kein Feed-Link, keine Strategie-Texte. Die Datenbank-Regel (training-coach.sql) lässt sie nur dieses Profil lesen.
+const PROFILE_KEYS = ['hrMax', 'hrRest', 'lthr', 'lthrRun', 'ftp', 'ftpSkierg', 'ftpRow', 'thresholdPace', 'sex', 'age', 'timezone', 'loadModel', 'zoneModel'];
+export function coachProfile(settings = {}) {
+  return Object.fromEntries(PROFILE_KEYS.filter((k) => settings[k] != null && settings[k] !== '').map((k) => [k, settings[k]]));
+}
 const idOf = (c, r) => (c === 'wellness' ? r.date : r.id);
 
 export function stable(v) {
@@ -23,7 +29,9 @@ export function fingerprint(v) {
 export function localRecords(data) {
   const out = {};
   for (const c of COLLECTIONS) for (const r of data[c] || []) { const id = idOf(c, r); if (id) out[`${c}:${id}`] = { collection: c, id: String(id), data: r }; }
-  for (const k of SINGLETONS) if (data[k] != null && (typeof data[k] !== 'object' || Object.keys(data[k]).length)) out[`singleton:${k}`] = { collection: 'singleton', id: k, data: data[k] };
+  for (const k of SINGLETONS) if (k !== 'profile' && data[k] != null && (typeof data[k] !== 'object' || Object.keys(data[k]).length)) out[`singleton:${k}`] = { collection: 'singleton', id: k, data: data[k] };
+  const prof = coachProfile(data.settings);
+  if (Object.keys(prof).length) out['singleton:profile'] = { collection: 'singleton', id: 'profile', data: prof };
   return out;
 }
 
