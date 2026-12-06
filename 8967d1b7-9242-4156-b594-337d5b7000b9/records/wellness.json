@@ -880,5 +880,80 @@
    "ansCharge": 1.1,
    "sleepScore": 74
   }
+ },
+ {
+  "id": "2026-12-01",
+  "deleted": false,
+  "updated_at": "2026-12-05T17:11:44.361307+00:00",
+  "data": {
+   "hrv": 121,
+   "date": "2026-12-01",
+   "restHr": 39,
+   "sleepH": 6.6,
+   "source": "polar",
+   "recharge": 5,
+   "ansCharge": -1.9,
+   "sleepScore": 77
+  }
+ },
+ {
+  "id": "2026-12-02",
+  "deleted": false,
+  "updated_at": "2026-12-05T17:11:44.3647+00:00",
+  "data": {
+   "hrv": 136,
+   "date": "2026-12-02",
+   "restHr": 42,
+   "sleepH": 8.7,
+   "source": "polar",
+   "recharge": 2,
+   "ansCharge": -7.3,
+   "sleepScore": 72
+  }
+ },
+ {
+  "id": "2026-12-03",
+  "deleted": false,
+  "updated_at": "2026-12-05T17:11:44.364964+00:00",
+  "data": {
+   "hrv": 136,
+   "date": "2026-12-03",
+   "restHr": 42,
+   "sleepH": 8.7,
+   "source": "polar",
+   "recharge": 1,
+   "ansCharge": -7,
+   "sleepScore": 62
+  }
+ },
+ {
+  "id": "2026-12-04",
+  "deleted": false,
+  "updated_at": "2026-12-05T17:11:44.365111+00:00",
+  "data": {
+   "hrv": 149,
+   "date": "2026-12-04",
+   "restHr": 39,
+   "sleepH": 5.7,
+   "source": "polar",
+   "recharge": 3,
+   "ansCharge": 3.6,
+   "sleepScore": 52
+  }
+ },
+ {
+  "id": "2026-12-05",
+  "deleted": false,
+  "updated_at": "2026-12-05T17:11:44.365268+00:00",
+  "data": {
+   "hrv": 156,
+   "date": "2026-12-05",
+   "restHr": 41,
+   "sleepH": 6.9,
+   "source": "polar",
+   "recharge": 4,
+   "ansCharge": 1.5,
+   "sleepScore": 67
+  }
  }
 ]

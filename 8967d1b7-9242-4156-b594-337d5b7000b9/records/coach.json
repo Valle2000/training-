@@ -1826,5 +1826,160 @@
    },
    "question": "Was könnte ich nächsten Herbst bei gutem Marathonfokus für eine Zeit laufen was ist ein ambitioniertes  Zielaber bei guter Vorbereitung und top Tag möglich "
   }
+ },
+ {
+  "id": "mxaq0rf7c2bc7",
+  "deleted": false,
+  "updated_at": "2026-12-05T18:03:19.348075+00:00",
+  "data": {
+   "id": "mxaq0rf7c2bc7",
+   "key": "h2etcq",
+   "date": "2026-12-05",
+   "result": {
+    "model": "claude-opus-5-5",
+    "usage": {
+     "input": 4,
+     "output": 8663,
+     "cacheRead": 0,
+     "cacheWrite": 48031
+    },
+    "analyse": [
+     {
+      "text": "Heute 113 min Skating mit 19 min I4 und 12 min I3, RPE 8, Ø 133. Gestern 91 min mit RPE 8, aber Ø 111 und fast nur I1. Am 14.11. hast du im Laufrennen noch Ø 174 über 18 min gehalten. Mögliche Ursachen: (1) Ermüdung bzw. Overreaching: Ein Puls, der sich nicht hochbringen lässt, ist ein typisches Zeichen (Meeusen et al. 2013). (2) Höhe: In den ersten Tagen auf 1800 m liegen Maximalpuls und Leistung oft niedriger. (3) Sportart: Beim Skating auf Schnee in der Kälte liegt der Maximalpuls meist einige Schläge unter dem beim Laufen. Die Kombination mit den Erholungswerten spricht dafür, die Intensität zu senken. Wenn du hart gehst und der Puls nicht folgt, presst du nur mehr Ermüdung heraus.",
+      "titel": "Gedämpfter Puls – Ermüdung oder Höhe?",
+      "bewertung": "kritisch"
+     },
+     {
+      "text": "Die HRV ist stabil bis hoch (121–157, heute 156) und damit kein Alarmsignal. Ein hoher HRV-Wert zusammen mit gedämpftem Belastungspuls kann bei starker Ermüdung allerdings auch vorkommen (Plews et al. 2013), deshalb zählt der Gesamtblick. Ruhepuls: 42 am 2./3.12., heute 41, nach 36–38 Mitte/Ende November. Recharge am 3.12. nur 1. Schlaf: 9 von 14 Nächten unter 7 h (4,2 h am 26.11., 5,7 h am 4.12.). Schlaf ist hier dein größter Hebel.",
+      "titel": "Erholungswerte",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "Die Verteilung ist gut: Seit November liegen meist 80–89 % der Zeit in I1, I2 ist selten hoch (Woche ab 23.11.: 17,1 von 19,3 h in I1). Die lockeren Einheiten sind wirklich locker (Ø-Puls 102–120). Kleiner Punkt: In der Woche ab 2.11. lagen 12 % in I2 und 6 % in I3, das ist etwas Grauzone.",
+      "titel": "Intensitätsverteilung",
+      "bewertung": "gut"
+     },
+     {
+      "text": "Nach dem Infekt (12.–25.10.) ging es von 7,1 h über 10,9 h auf 20,2 h. Das war ein großer Sprung, und solche Sprünge gehen mit mehr Infekten einher (Svendsen et al. 2016). Seitdem schwanken die Wochen stark (17,7 / 13,1 / 19,3 / 10,5 h). Die Fitness von 84 liegt nahe deinem Saisonmaximum (87) und über allen Vorjahren. Die Form von −3,9 ist modellseitig unauffällig, deckt sich aber nicht mit deinem Pulsbild. Das Körpergefühl zählt hier mehr als das Modell.",
+      "titel": "Umfang und Belastungsverlauf",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "31.10.: 213 W bei 158 bpm, 7.11.: 227 W bei 153 bpm, 18.11.: 213 W bei 149 bpm. Die Watt stagnieren, der Puls sinkt. Das kann bessere Ökonomie sein, passt aber auch zum aktuellen Dämpfungsbild. Ein klarer Fortschritt (mehr Watt bei gleichem Puls) ist seit Anfang November nicht sichtbar. Die Einheit am 25.11. hat unvollständige Pulsdaten (nur 16 von 76 min in Zonen) und ist nicht vergleichbar.",
+      "titel": "Key Session 3×20 min SkiErg",
+      "bewertung": "info"
+     },
+     {
+      "text": "Der Plan ist grundsätzlich sinnvoll. Die Evidenz für Double Threshold stammt allerdings vor allem aus Praxisberichten und kleinen Studien, nicht aus kontrollierten Vergleichen (Casado et al. 2023). Jetzt ist der falsche Zeitpunkt: Der Puls reagiert nicht, Gastein ist in 14 Tagen, und die Saisonplanung sieht für die Woche ab 14.12. ohnehin Rennvorbereitung vor. Der Wizard-Plan (12.12.: 6×4 min I4 plus 175 min Laufen am selben Tag, am 13.12. dann 225 min) stapelt langen und harten Tag. Das solltest du so nicht machen. Double Threshold besser ab der Woche nach Gastein einbauen (1 Tag pro Woche, übrige Tage locker), gesteuert über deinen Schwellenpuls 170: Intervalle bei etwa 158–167 bpm.",
+      "titel": "Deine Strategie: Double Threshold und mehr Intensität",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "Zuletzt kaum Kraft: in den Wochen ab 16.11. und 23.11. je 1 Einheit, seit 29.11. keine. Detaillierte Kraftdaten fehlen (kraftLetzte4Wochen leer). In der Saison reicht 1 schwere Einheit pro Woche zum Erhalt (Rønnestad & Mujika 2014). Lege sie an einen lockeren Tag und nicht vor Schwelle oder Intervalle.",
+      "titel": "Krafttraining",
+      "bewertung": "achtung"
+     }
+    ],
+    "costUsd": 0.4134,
+    "quellen": [
+     "Meeusen et al. 2013, Med Sci Sports Exerc – ECSS/ACSM-Konsens Übertraining",
+     "Plews et al. 2013 – HRV-Monitoring bei Ausdauerathleten",
+     "Svendsen et al. 2016, Br J Sports Med – Training und Infekte bei Elite-Langläufern",
+     "Walther et al. 2023, Front Physiol – Junioren → Senioren, 17 Weltklasse-Langläufer",
+     "Walther, Kocbach & Sandbakk 2025, Eur J Sport Sci – Day-to-day Periodisierung",
+     "Sandbakk et al. 2025, Sports Med Open – Best Practice norwegischer Weltklasse-Trainer",
+     "Casado et al. 2023 – Das norwegische Modell (Review)",
+     "Rønnestad & Mujika 2014, Scand J Med Sci Sports – Krafttraining für Ausdauerleistung",
+     "Bosquet et al. 2007, Med Sci Sports Exerc – Metaanalyse Tapering",
+     "Mountjoy et al. 2023, Br J Sports Med – IOC-Konsens REDs",
+     "Walsh et al. 2021, Br J Sports Med – Schlaf und Athleten (Konsens)",
+     "Kettunen et al. 2023, Scand J Med Sci Sports – Höhentraining bei Langläufern"
+    ],
+    "warnungen": [
+     "Puls lässt sich trotz maximaler Anstrengung nicht hochbringen: in den nächsten 3–4 Tagen keine I4/I5-Einheiten erzwingen.",
+     "Bleibt der Puls über 1–2 Wochen gedämpft, kommen Leistungsabfall, Infektzeichen oder anhaltende Müdigkeit dazu: ärztlich abklären lassen (Blutbild, Ferritin, Schilddrüse). Gerade in der Höhe ist der Eisenstatus wichtig.",
+     "Bei Brustschmerz, Herzstolpern, Schwindel oder ungewöhnlicher Atemnot sofort abbrechen und ärztlich abklären.",
+     "Schlaf: 9 von 14 Nächten unter 7 h. Ziel ist 8 h und mehr, bei Bedarf mit Mittagsschlaf.",
+     "Genug essen, vor allem Kohlenhydrate: hoher Umfang und Höhe erhöhen den Bedarf, und Energiemangel (REDs) kann genau dieses Bild erzeugen.",
+     "Ab Fieber oder Symptomen unterhalb des Halses: kein Training."
+    ],
+    "wochenplan": [
+     {
+      "zone": "I1",
+      "datum": "2026-12-06",
+      "sport": "xc_classic",
+      "titel": "Lang locker Klassisch + kurze Sprints",
+      "minuten": 150,
+      "belastung": 80,
+      "beschreibung": "Statt 180 min Skating aus dem Trainerplan: 150 min Klassisch I1 (unter 139 bpm), viel Doppelstock, auf Gastein ausgerichtet. Gegen Ende 6×12 s Sprint mit voller Pause (2–3 min), aber nur bei gutem Gefühl. Unterwegs 60 g KH/h. Kraft am Abend streichen und auf Montag schieben."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-07",
+      "sport": "xc_skate",
+      "titel": "Locker Skating",
+      "minuten": 60,
+      "belastung": 32,
+      "beschreibung": "60 min sehr locker, unter 135 bpm, flaches Gelände. Kraft mit mindestens 4–6 h Abstand."
+     },
+     {
+      "zone": "Kraft",
+      "datum": "2026-12-07",
+      "sport": "strength",
+      "titel": "Kraft Erhalt – schwer & explosiv",
+      "minuten": 50,
+      "belastung": 40,
+      "beschreibung": "10 min Aufwärmen. Kniebeuge 3×4 bei ca. 85 % 1RM, explosiv hoch. Rumänisches Kreuzheben 3×5 schwer. Gewichtete Klimmzüge 3×4. Kabelzug Doppelstock stehend 3×5 schwer, explosive Zugphase. Box Jumps 3×5 mit voller Pause. Copenhagen Plank 2×20 s pro Seite. 2–3 min Pause zwischen den Sätzen, nicht bis zum Versagen (1–2 Wdh. Reserve)."
+     },
+     {
+      "zone": "Ruhe",
+      "datum": "2026-12-08",
+      "sport": "rest",
+      "titel": "Ruhetag",
+      "minuten": 0,
+      "belastung": 0,
+      "beschreibung": "Kompletter Ruhetag, optional 20 min Mobility. Früh schlafen. Morgens Ruhepuls und HRV prüfen. Ziel: Ruhepuls wieder bei 37–39."
+     },
+     {
+      "zone": "I3",
+      "datum": "2026-12-09",
+      "sport": "xc_classic",
+      "titel": "Schwellentest kontrolliert: 4×8 min Klassisch",
+      "minuten": 90,
+      "belastung": 95,
+      "beschreibung": "20 min ein, 4×8 min Schwelle Klassisch (Diagonal/Doppelstock gemischt), 2 min Pause, 15 min aus. Ziel 158–166 bpm bei RPE 5–6, kontrolliert, die letzte Wiederholung wie die erste. Abbruch: Erreichst du im 2. Intervall bei RPE 6 nicht mindestens ca. 152 bpm, beendest du locker. Kein Double Threshold diese Woche. Nur durchführen, wenn Ruhepuls/HRV normal und Schlaf ok sind, sonst 90 min I1."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-10",
+      "sport": "xc_skate",
+      "titel": "Locker Skating",
+      "minuten": 120,
+      "belastung": 62,
+      "beschreibung": "120 min I1, unter 139 bpm, ruhige Technik. Wenn der Puls gestern normal reagiert hat und du dich frisch fühlst, darfst du nachmittags 40 min locker laufen ergänzen."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-11",
+      "sport": "xc_classic",
+      "titel": "Lange Grundlage Klassisch mit Rennverpflegung",
+      "minuten": 190,
+      "belastung": 100,
+      "beschreibung": "190 min I1, viel Doppelstock (30 km Gastein), Rennverpflegung üben: 60–90 g KH/h, gleiche Produkte wie im Rennen. Wirklich locker, auch bergauf. Das ist der lange Tag, also keine Intensität."
+     },
+     {
+      "zone": "I4",
+      "datum": "2026-12-12",
+      "sport": "xc_classic",
+      "titel": "Rennspezifisch: 3×10 min Klassisch im Renntempo",
+      "minuten": 80,
+      "belastung": 95,
+      "beschreibung": "Nur wenn Mittwoch gut lief und Ruhepuls/HRV im Normalbereich sind. 20 min ein, 3×10 min Renntempo 30 km Klassisch (ca. 163–172 bpm, RPE 7), 3 min Pause, 15 min aus. Sonst 80 min I1 mit 4×20 s Steigerungen. Nicht mit langem Lauf am selben Tag kombinieren."
+     }
+    ],
+    "zusammenfassung": "Ein gedämpfter Puls (max. 174 trotz sehr harter Belastung, gestern RPE 8 bei Ø 111) zusammen mit leicht erhöhtem Ruhepuls (41–42 statt 37–38), schwachem Recharge (1–2 am 2./3.12.) und oft unter 7 h Schlaf spricht eher für Ermüdung als für Formhoch. Die Höhe (1800 m, Skating auf Schnee) kann den Puls zusätzlich drücken. Die nächste Woche plane ich deshalb bewusst ruhiger: kein Double Threshold, ein kontrollierter Schwellentest mit Abbruchkriterium, viel lockerer Klassisch-Umfang für Gastein (19.12.) und nur eine zweite Qualitätseinheit, wenn der Puls wieder anspricht."
+   },
+   "question": "Plane nächste Wo je Puls immer noch sehr gedämpft sehr harte Intervalle heute auf 1800m Höhe aber immer noch mur max 174 und ich bin schon sehr hart gegangen "
+  }
  }
 ]
