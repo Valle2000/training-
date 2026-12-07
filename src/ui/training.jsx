@@ -6,7 +6,7 @@ import { dayVitals } from '../lib/readiness.js';
 import { targetContext } from '../lib/run-level.js';
 import { useData, update, getData, getSeries, getLocalSeries, putSeries, uid } from '../lib/store.js';
 import { today, weeks, mondayOf, buildActivity, evaluate, estimatePlanLoad, matchPlan, compliance, sportSummary, sessionCompliance, cropActivity, localDate, reevaluate } from '../lib/activities.js';
-import { addDays, ZONES, cleanSeries } from '../lib/metrics.js';
+import { addDays, ZONES, cleanSeries, rpeLoad } from '../lib/metrics.js';
 import { detectIntervals } from '../lib/intervals.js';
 import { SPORTS, sportLabel, sportEmoji, guessSport } from '../lib/sports.js';
 import { recomputeAll } from '../lib/recompute.js';
@@ -529,6 +529,8 @@ export function ActivitySheet({ activity, onClose }) {
     const renameAll = same.length > 0 && confirm(`${same.length} weitere Einheit(en) heißen „${activity.title}“. Alle in „${next.title}“ umbenennen und künftige Importe automatisch so nennen?`);
     if (!activity.hasSeries) next = { ...next, elapsedS: next.durationS, ...evaluate({ ...next, durationS: next.durationS }, settings) };
     else if (next.sport !== activity.sport) { const s5 = await getSeries(a.id); if (s5) next = reevaluate(next, settings, s5); } // Sportart bestimmt FTP und Watt-Belastung
+    // RPE korrigiert und die Belastung kam aus der RPE: neu berechnen.
+    if (next.rpe !== activity.rpe && next.loadSource === 'rpe' && next.rpe) next = { ...next, load: rpeLoad(next.durationS, next.rpe) };
     update((d) => ({
       ...d,
       settings: renameAll ? { ...d.settings, titleRules: { ...(d.settings.titleRules || {}), [activity.title]: next.title } } : d.settings,
@@ -609,9 +611,11 @@ export function ActivitySheet({ activity, onClose }) {
         </>}
         <div><label>Titel</label><input value={a.title} onChange={(e) => setA({ ...a, title: e.target.value })} placeholder="z. B. 5×6 min Schwelle" /></div>
         <div><label>Sportart</label><select value={a.sport} onChange={(e) => setA({ ...a, sport: e.target.value })}>{SPORTS.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}</select></div>
-        <div><label>RPE (1–10)</label><input type="number" min="1" max="10" step="0.5" value={a.rpe ?? ''} onChange={(e) => setA({ ...a, rpe: e.target.value ? Number(e.target.value) : null })} /></div>
+        <div><label>RPE (1–10)</label><input type="number" min="1" max="10" step="0.5" value={a.rpe ?? ''} onChange={(e) => setA({ ...a, rpe: e.target.value ? Number(e.target.value) : null, rpeSkip: false })} /></div>
         <div><label>Laktat (mmol/l)</label><input value={a.lactate} onChange={(e) => setA({ ...a, lactate: e.target.value })} placeholder="z. B. 2,1 / 2,4 / 2,8" /></div>
       </div>
+      <label>Gefühl</label>
+      <div className="chips">{[['strong', '💪 Stark'], ['normal', '🙂 Normal'], ['weak', '😮‍💨 Schwach']].map(([k, l]) => <button key={k} className={`chip${a.feel === k ? ' on' : ''}`} onClick={() => setA({ ...a, feel: a.feel === k ? null : k })}>{l}</button>)}</div>
       {gear.some((g) => !g.retired) && <><label>Material {a.gearIds ? '' : '(automatisch nach Sportart)'}</label><div className="chips">{gear.filter((g) => !g.retired).map((g) => { const on = a.gearIds ? a.gearIds.includes(g.id) : (g.defaultSports || []).includes(a.sport); return <button key={g.id} className={`chip${on ? ' on' : ''}`} onClick={() => { const cur = a.gearIds || gear.filter((x) => (x.defaultSports || []).includes(a.sport)).map((x) => x.id); setA({ ...a, gearIds: on ? cur.filter((x) => x !== g.id) : [...cur, g.id] }); }}>{g.name}</button>; })}</div></>}
       {keySessions.length > 0 && <><label>Key Session</label><select value={a.keySessionId || ''} onChange={(e) => setA({ ...a, keySessionId: e.target.value || null })}><option value="">automatisch (über Stichwörter)</option>{keySessions.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}</select></>}
       {!(a.laps?.length) && <IntervalList series={series} sport={a.sport} />}

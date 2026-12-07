@@ -40,7 +40,7 @@ page.on('pageerror', (e) => errors.push(e.message));
 page.on('dialog', (d) => d.accept());
 
 const step = async (name, fn) => {
-  try { await fn(); console.log(`ok    ${name}`); } catch (e) { failures.push(name); console.log(`FEHLER ${name}: ${e.message.split('\n')[0]}`); }
+  try { await fn(); console.log(`ok    ${name}`); } catch (e) { failures.push(name); console.log(`FEHLER ${name}: ${e.message.split('\n').slice(0, 12).join(' | ')}`); }
 };
 const tab = (name) => page.getByRole('button', { name: new RegExp(`^${name}$`) }).first().click();
 const see = (text, opts = {}) => page.getByText(text, opts).first().waitFor({ timeout: 8000 });
@@ -73,6 +73,16 @@ await step('Kalender und Wochenliste', async () => {
   await page.getByRole('heading', { name: 'Kalender' }).waitFor();
   await see('Summe je Sportart');
   await page.locator('.ag-vit').first().waitFor();
+  // RPE und Gefühl in der Einheit nachträglich ändern
+  if (!(await page.locator('.ag-item.done').count())) await page.getByRole('button', { name: 'Vorige Woche' }).click();
+  await page.locator('.ag-item.done').first().click();
+  await see('Gefühl');
+  await page.getByLabel('RPE (1–10)').fill('4').catch(async () => { await page.locator('input[type=number][max="10"]').first().fill('4'); });
+  await page.getByRole('button', { name: /Normal/ }).last().click();
+  await page.getByRole('button', { name: 'Speichern', exact: true }).click();
+  await see(/RPE 4/);
+  const back = page.getByRole('button', { name: 'Zur aktuellen Woche' });
+  if (await back.count()) await back.click();
   if (process.env.SHOT) await page.locator('.agenda').screenshot({ path: process.env.SHOT });
   await page.getByRole('button', { name: 'Plan der Trainerin' }).click();
   await see('Plan der Trainerin übernehmen');
