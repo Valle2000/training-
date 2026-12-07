@@ -4224,21 +4224,9 @@
  },
  {
   "id": "mwuo1ysl4o0iy",
-  "deleted": false,
-  "updated_at": "2026-11-24T12:23:57.202217+00:00",
-  "data": {
-   "id": "mwuo1ysl4o0iy",
-   "date": "2026-12-10",
-   "done": false,
-   "load": 45,
-   "zone": "Kraft",
-   "phase": "build",
-   "sport": "strength",
-   "title": "Kraft A – Beine schwer + Zug",
-   "source": "wizard",
-   "minutes": 60,
-   "description": "Vorlage im Tab „Kraft“"
-  }
+  "deleted": true,
+  "updated_at": "2026-12-07T09:55:36.814669+00:00",
+  "data": null
  },
  {
   "id": "mwuo1ysl5cba4",
@@ -4344,39 +4332,15 @@
  },
  {
   "id": "mwuo1ysl9cdpv",
-  "deleted": false,
-  "updated_at": "2026-11-24T12:23:57.207869+00:00",
-  "data": {
-   "id": "mwuo1ysl9cdpv",
-   "date": "2026-12-12",
-   "done": false,
-   "load": 128,
-   "zone": "I4",
-   "phase": "build",
-   "sport": "xc_classic",
-   "title": "I4: 6×4 min",
-   "source": "wizard",
-   "minutes": 70,
-   "description": "20 min ein, 6× 4 min hart (I4), 2,5 min Pause, 15 min aus"
-  }
+  "deleted": true,
+  "updated_at": "2026-12-07T09:55:36.817152+00:00",
+  "data": null
  },
  {
   "id": "mwuo1ysla367s",
-  "deleted": false,
-  "updated_at": "2026-11-24T12:23:57.203919+00:00",
-  "data": {
-   "id": "mwuo1ysla367s",
-   "date": "2026-12-10",
-   "done": false,
-   "load": 50,
-   "zone": "I1",
-   "phase": "build",
-   "sport": "run",
-   "title": "Laufen (vor der Haustür)",
-   "source": "wizard",
-   "minutes": 60,
-   "description": "Locker, ohne Anfahrt zur Loipe. Laufumfang langsam steigern (max. ca. 10 % pro Woche)."
-  }
+  "deleted": true,
+  "updated_at": "2026-12-07T09:55:36.815034+00:00",
+  "data": null
  },
  {
   "id": "mwuo1yslay4cw",
@@ -4548,21 +4512,9 @@
  },
  {
   "id": "mwuo1yslfpi58",
-  "deleted": false,
-  "updated_at": "2026-11-24T12:23:57.207954+00:00",
-  "data": {
-   "id": "mwuo1yslfpi58",
-   "date": "2026-12-12",
-   "done": false,
-   "load": 146,
-   "zone": "I1",
-   "phase": "build",
-   "sport": "run",
-   "title": "Locker + Sprints",
-   "source": "wizard",
-   "minutes": 175,
-   "description": "Grundlage I1, gegen Ende 6–8× 10–15 s Sprint mit voller Pause"
-  }
+  "deleted": true,
+  "updated_at": "2026-12-07T09:55:36.81738+00:00",
+  "data": null
  },
  {
   "id": "mwuo1yslgcnrv",
@@ -4572,21 +4524,9 @@
  },
  {
   "id": "mwuo1yslgj5o6",
-  "deleted": false,
-  "updated_at": "2026-11-24T12:23:57.208078+00:00",
-  "data": {
-   "id": "mwuo1yslgj5o6",
-   "date": "2026-12-13",
-   "done": false,
-   "load": 188,
-   "zone": "I1",
-   "phase": "build",
-   "sport": "xc_classic",
-   "title": "Lange Grundlage",
-   "source": "wizard",
-   "minutes": 225,
-   "description": "Locker, viel Doppelstock, Verpflegung üben (60 g KH/h)"
-  }
+  "deleted": true,
+  "updated_at": "2026-12-07T09:55:36.817599+00:00",
+  "data": null
  },
  {
   "id": "mwuo1yslh8x77",
@@ -4788,21 +4728,9 @@
  },
  {
   "id": "mwuo1ysln4eb4",
-  "deleted": false,
-  "updated_at": "2026-11-24T12:23:57.201959+00:00",
-  "data": {
-   "id": "mwuo1ysln4eb4",
-   "date": "2026-12-09",
-   "done": false,
-   "load": 150,
-   "zone": "I3",
-   "phase": "build",
-   "sport": "skierg",
-   "title": "Double Threshold morgens: 3×20 min",
-   "source": "wizard",
-   "minutes": 100,
-   "description": "20 min ein, 3× 20 min Schwelle (Laktat ca. 2–3,5 mmol/l, kontrolliert), 2 min Pause, 15 min aus – eher untere Schwelle"
-  }
+  "deleted": true,
+  "updated_at": "2026-12-07T09:55:36.807551+00:00",
+  "data": null
  },
  {
   "id": "mwuo1yslnte6e",
@@ -4938,21 +4866,9 @@
  },
  {
   "id": "mwuo1yslqm9pd",
-  "deleted": false,
-  "updated_at": "2026-11-24T12:23:57.205862+00:00",
-  "data": {
-   "id": "mwuo1yslqm9pd",
-   "date": "2026-12-11",
-   "done": false,
-   "load": 50,
-   "zone": "I1",
-   "phase": "build",
-   "sport": "run",
-   "title": "Laufen (vor der Haustür)",
-   "source": "wizard",
-   "minutes": 60,
-   "description": "Locker, ohne Anfahrt zur Loipe. Laufumfang langsam steigern (max. ca. 10 % pro Woche)."
-  }
+  "deleted": true,
+  "updated_at": "2026-12-07T09:55:36.81664+00:00",
+  "data": null
  },
  {
   "id": "mwuo1yslr5tle",
@@ -5052,21 +4968,9 @@
  },
  {
   "id": "mwuo1yslsimm0",
-  "deleted": false,
-  "updated_at": "2026-11-24T12:23:57.202125+00:00",
-  "data": {
-   "id": "mwuo1yslsimm0",
-   "date": "2026-12-09",
-   "done": false,
-   "load": 98,
-   "zone": "I3",
-   "phase": "build",
-   "sport": "xc_skate",
-   "title": "Double Threshold abends: 8×4 min",
-   "source": "wizard",
-   "minutes": 65,
-   "description": "15 min ein, 8× 4 min Schwelle (Laktat ca. 2–3,5 mmol/l, kontrolliert), 1 min Pause, 10 min aus"
-  }
+  "deleted": true,
+  "updated_at": "2026-12-07T09:55:36.808792+00:00",
+  "data": null
  },
  {
   "id": "mwuo1yslsxzyy",
@@ -5148,21 +5052,9 @@
  },
  {
   "id": "mwuo1ysludibi",
-  "deleted": false,
-  "updated_at": "2026-11-24T12:23:57.207741+00:00",
-  "data": {
-   "id": "mwuo1ysludibi",
-   "date": "2026-12-11",
-   "done": false,
-   "load": 146,
-   "zone": "I1",
-   "phase": "build",
-   "sport": "xc_skate",
-   "title": "Locker + Sprints",
-   "source": "wizard",
-   "minutes": 175,
-   "description": "Grundlage I1, gegen Ende 6–8× 10–15 s Sprint mit voller Pause"
-  }
+  "deleted": true,
+  "updated_at": "2026-12-07T09:55:36.816888+00:00",
+  "data": null
  },
  {
   "id": "mwuo1yslw80jl",
@@ -5184,21 +5076,9 @@
  },
  {
   "id": "mwuo1yslwc5iv",
-  "deleted": false,
-  "updated_at": "2026-11-24T12:23:57.201036+00:00",
-  "data": {
-   "id": "mwuo1yslwc5iv",
-   "date": "2026-12-08",
-   "done": false,
-   "load": 50,
-   "zone": "I1",
-   "phase": "build",
-   "sport": "run",
-   "title": "Laufen (vor der Haustür)",
-   "source": "wizard",
-   "minutes": 60,
-   "description": "Locker, ohne Anfahrt zur Loipe. Laufumfang langsam steigern (max. ca. 10 % pro Woche)."
-  }
+  "deleted": true,
+  "updated_at": "2026-12-07T11:39:12.494699+00:00",
+  "data": null
  },
  {
   "id": "mwuo1yslwh8mk",
@@ -5827,6 +5707,224 @@
    "minutes": 90,
    "externalId": "img-2026-12-05-easy-am-nm-2--5",
    "description": "Easy am Nachmittag, 1:30:00.",
+   "minutesGuessed": false
+  }
+ },
+ {
+  "id": "mxd3gmi61asu0",
+  "deleted": true,
+  "updated_at": "2026-12-07T11:39:12.496515+00:00",
+  "data": null
+ },
+ {
+  "id": "mxd3h9wu6y7xw",
+  "deleted": true,
+  "updated_at": "2026-12-07T11:39:12.522222+00:00",
+  "data": null
+ },
+ {
+  "id": "mxd3h9wuphl0y",
+  "deleted": true,
+  "updated_at": "2026-12-07T11:39:12.501536+00:00",
+  "data": null
+ },
+ {
+  "id": "mxd3h9wuqo1xq",
+  "deleted": true,
+  "updated_at": "2026-12-07T11:39:12.496767+00:00",
+  "data": null
+ },
+ {
+  "id": "mxd3h9wuqps9y",
+  "deleted": true,
+  "updated_at": "2026-12-07T11:39:12.497019+00:00",
+  "data": null
+ },
+ {
+  "id": "mxd3h9wuwnb4w",
+  "deleted": true,
+  "updated_at": "2026-12-07T11:39:12.522495+00:00",
+  "data": null
+ },
+ {
+  "id": "mxd3h9wuyh2os",
+  "deleted": true,
+  "updated_at": "2026-12-07T11:39:12.500026+00:00",
+  "data": null
+ },
+ {
+  "id": "mxd3h9wuzm9g0",
+  "deleted": false,
+  "updated_at": "2026-12-07T09:55:36.805647+00:00",
+  "data": {
+   "id": "mxd3h9wuzm9g0",
+   "date": "2026-12-14",
+   "load": 50,
+   "zone": "I1",
+   "sport": "xc_classic",
+   "title": "Regeneration",
+   "source": "coach",
+   "minutes": 60,
+   "description": "Sehr locker, Puls unter 130, danach 15 min Mobility (Hüfte, Brustwirbelsäule, Waden). Start der Rennwoche Gastein, Gesamtumfang diese Woche ca. 12 h."
+  }
+ },
+ {
+  "id": "mxd76i044q4g2",
+  "deleted": false,
+  "updated_at": "2026-12-07T11:39:12.491223+00:00",
+  "data": {
+   "id": "mxd76i044q4g2",
+   "date": "2026-12-12",
+   "done": false,
+   "load": 50,
+   "zone": "I1",
+   "notes": "Lockerer Lauf am Nachmittag, 1:00:00.",
+   "sport": "run",
+   "title": "easy am nm",
+   "source": "trainingpeaks",
+   "minutes": 60,
+   "externalId": "img-2026-12-12-easy-am-nm-5",
+   "description": "Lockerer Lauf am Nachmittag, 1:00:00.",
+   "minutesGuessed": false
+  }
+ },
+ {
+  "id": "mxd76i04cf98c",
+  "deleted": false,
+  "updated_at": "2026-12-07T11:39:12.490728+00:00",
+  "data": {
+   "id": "mxd76i04cf98c",
+   "date": "2026-12-09",
+   "done": false,
+   "load": 180,
+   "zone": "I3",
+   "notes": "4x20min SkiErg am Nachmittag, Gesamtdauer 2:00:00. Pausen und Intensität nicht angegeben.",
+   "sport": "skierg",
+   "title": "4x20min SkiErg nm",
+   "source": "trainingpeaks",
+   "minutes": 120,
+   "externalId": "img-2026-12-09-4x20min-skierg-nm-1",
+   "description": "4x20min SkiErg am Nachmittag, Gesamtdauer 2:00:00. Pausen und Intensität nicht angegeben.",
+   "minutesGuessed": false
+  }
+ },
+ {
+  "id": "mxd76i04gfvkf",
+  "deleted": false,
+  "updated_at": "2026-12-07T11:39:12.491048+00:00",
+  "data": {
+   "id": "mxd76i04gfvkf",
+   "date": "2026-12-11",
+   "done": false,
+   "load": 100,
+   "zone": "I1",
+   "notes": "Lockere Skieinheit, 2:00:00. Technik nicht angegeben, daher Skating angenommen.",
+   "sport": "xc_skate",
+   "title": "easy",
+   "source": "trainingpeaks",
+   "minutes": 120,
+   "externalId": "img-2026-12-11-easy-3",
+   "description": "Lockere Skieinheit, 2:00:00. Technik nicht angegeben, daher Skating angenommen.",
+   "minutesGuessed": false
+  }
+ },
+ {
+  "id": "mxd76i04k2aob",
+  "deleted": false,
+  "updated_at": "2026-12-07T11:39:12.492797+00:00",
+  "data": {
+   "id": "mxd76i04k2aob",
+   "date": "2026-12-13",
+   "done": false,
+   "load": 34,
+   "zone": "Kraft",
+   "notes": "Kraft/Stabi, Titel am Bildrand abgeschnitten. Dauer nicht sichtbar.",
+   "sport": "strength",
+   "title": "Kraft/Stabi",
+   "source": "trainingpeaks",
+   "minutes": 45,
+   "externalId": "img-2026-12-13-kraft-stabi-7",
+   "description": "Kraft/Stabi, Titel am Bildrand abgeschnitten. Dauer nicht sichtbar.",
+   "minutesGuessed": true
+  }
+ },
+ {
+  "id": "mxd76i04nx15j",
+  "deleted": false,
+  "updated_at": "2026-12-07T11:39:12.491139+00:00",
+  "data": {
+   "id": "mxd76i04nx15j",
+   "date": "2026-12-12",
+   "done": false,
+   "load": 165,
+   "zone": "I4",
+   "notes": "8x4min Schub, Gesamtdauer 1:30:00. Pausen nicht angegeben.",
+   "sport": "xc_skate",
+   "title": "8x4min Schub",
+   "source": "trainingpeaks",
+   "minutes": 90,
+   "externalId": "img-2026-12-12-8x4min-schub-4",
+   "description": "8x4min Schub, Gesamtdauer 1:30:00. Pausen nicht angegeben.",
+   "minutesGuessed": false
+  }
+ },
+ {
+  "id": "mxd76i04nylhj",
+  "deleted": false,
+  "updated_at": "2026-12-07T11:39:12.484597+00:00",
+  "data": {
+   "id": "mxd76i04nylhj",
+   "date": "2026-12-08",
+   "done": false,
+   "load": 50,
+   "zone": "I1",
+   "notes": "Lauf, 1:00:00. Keine weiteren Angaben.",
+   "sport": "run",
+   "title": "Lauf",
+   "source": "trainingpeaks",
+   "minutes": 60,
+   "externalId": "img-2026-12-08-lauf-0",
+   "description": "Lauf, 1:00:00. Keine weiteren Angaben.",
+   "minutesGuessed": false
+  }
+ },
+ {
+  "id": "mxd76i04pvqdh",
+  "deleted": false,
+  "updated_at": "2026-12-07T11:39:12.492679+00:00",
+  "data": {
+   "id": "mxd76i04pvqdh",
+   "date": "2026-12-13",
+   "done": false,
+   "load": 150,
+   "zone": "I1",
+   "notes": "Schub/Skating lang, 3:00:00.",
+   "sport": "xc_skate",
+   "title": "Schub/Skating long",
+   "source": "trainingpeaks",
+   "minutes": 180,
+   "externalId": "img-2026-12-13-schub-skating-long-6",
+   "description": "Schub/Skating lang, 3:00:00.",
+   "minutesGuessed": false
+  }
+ },
+ {
+  "id": "mxd76i04yic1e",
+  "deleted": false,
+  "updated_at": "2026-12-07T11:39:12.490913+00:00",
+  "data": {
+   "id": "mxd76i04yic1e",
+   "date": "2026-12-10",
+   "done": false,
+   "load": 100,
+   "zone": "I1",
+   "notes": "Lauf mit Stöcken, 2:00:00.",
+   "sport": "run",
+   "title": "Lauf mit Stöcke",
+   "source": "trainingpeaks",
+   "minutes": 120,
+   "externalId": "img-2026-12-10-lauf-mit-stöcke-2",
+   "description": "Lauf mit Stöcken, 2:00:00.",
    "minutesGuessed": false
   }
  }

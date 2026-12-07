@@ -1981,5 +1981,190 @@
    },
    "question": "Plane nächste Wo je Puls immer noch sehr gedämpft sehr harte Intervalle heute auf 1800m Höhe aber immer noch mur max 174 und ich bin schon sehr hart gegangen "
   }
+ },
+ {
+  "id": "mxd3bxvrgckxa",
+  "deleted": false,
+  "updated_at": "2026-12-07T09:51:29.299736+00:00",
+  "data": {
+   "id": "mxd3bxvrgckxa",
+   "key": "ve9hsr",
+   "date": "2026-12-07",
+   "result": {
+    "model": "claude-opus-5-5",
+    "usage": {
+     "input": 4,
+     "output": 11414,
+     "cacheRead": 0,
+     "cacheWrite": 47363
+    },
+    "analyse": [
+     {
+      "text": "Bei RPE 8–9 (28.11., 5.12.) lag der Puls im Schnitt nur bei 132–133, heute laut dir max. 174. Bei LT-Puls 170 heißt das: Du kommst kaum über die Schwelle. Plausible Erklärungen, die sich auch kombinieren können: (1) angesammelte Ermüdung. Der Ruhepuls ist seit 29.11. meist 39–42 statt 36–38, Recharge lag am 2./3.12. bei 2 bzw. 1, und 7 von 14 Nächten hattest du unter 7 h Schlaf. (2) Höhe 1800 m: Der Maximalpuls und das Tempo sinken etwas, in den ersten Tagen steigt der Ruhepuls. (3) zu wenig Energie und Kohlenhydrate bei hohem Umfang. Deine HRV ist dagegen stabil bis hoch (148–156). Das ist kein klassisches Alarmsignal, schließt Ermüdung aber nicht aus: Bei gut Trainierten kann die HRV in Belastungsblöcken sogar steigen. Fazit: Ein gedämpfter Puls bei hoher Anstrengung heißt nicht, dass du noch härter gehen musst, sondern dass du erholen solltest.",
+      "titel": "Gedämpfter Puls – mögliche Ursachen",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "In den 5 Wochen ab 2.11. lagen ca. 69 h in I1, 8 h in I2, 3,5 h in I3 und 3 h in I4. Das sind etwa 92/4/4, also fast genau das Weltklasse-Muster (Walther et al. 2023). Die lockeren Einheiten sind wirklich locker (Ø-Puls 102–120). Hinweis: Die SkiErg-Schwelle (3×20, 4×20) erscheint nach Puls großteils als I2, weil der Oberkörper den Puls weniger hochtreibt. Die echte Schwellenzeit ist also etwas höher als angezeigt.",
+      "titel": "Intensitätsverteilung",
+      "bewertung": "gut"
+     },
+     {
+      "text": "Verlauf: 213 W/158 bpm (31.10.), 227 W/153 (7.11.), 220 W/153 (14.11.), 213 W/149 (18.11.). Bei den Watt gibt es keinen klaren Fortschritt (210–227 W). Dass der Puls bei gleichen 213 W um 9 Schläge niedriger lag, kann bessere Ökonomie sein, aber auch schon die beginnende Puls-Dämpfung. 213 W sind ca. 95 % deiner SkiErg-FTP (224 W) und damit eher obere Schwelle. Für Double Threshold wären 190–205 W kontrollierter. Ohne Laktatwerte bleibt das unsicher. Eine Messung würde viel klären.",
+      "titel": "Key Session 3×20 SkiErg",
+      "bewertung": "info"
+     },
+     {
+      "text": "Nach dem Schnupfen (12.–25.10.) bist du von 10,9 h (Belastung 427) auf 20,2 h (883) gesprungen. Das ist mehr als eine Verdopplung, also genau die Art Sprung, die mit mehr Infekten einhergeht (Svendsen et al. 2016). Seither schwanken die Wochen zwischen 13 und 19 h. Fitness 82 (Saisonmax. 87) und Form −8 sind unkritisch. Das Verhältnis der letzten 7 Tage zur Belastbarkeit (1,2) ist ok. Die Saison mit 419 h bisher liegt gut im Plan.",
+      "titel": "Belastungsverlauf",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "Deine Strategie sieht 2 Einheiten pro Woche vor. Tatsächlich waren es 1 (KW 16.11.), 1 (KW 23.11.) und 0 (KW 30.11.). Übungsdetails fehlen in den Daten. In der Rennsaison reicht 1 schwere Erhaltungseinheit pro Woche, sie sollte aber nicht ausfallen, sonst verlierst du die Maximalkraft für den Doppelstock (wichtig für Gastein klassisch).",
+      "titel": "Krafttraining",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "Der bisherige Plan sieht Double Threshold am 9.12., I4 6×4 am 12.12. und erneut Double Threshold am 16.12. vor, also 3 Tage vor dem Rennen. Bei den aktuellen Signalen ist das zu viel und für ein B-Rennen zu spät. Außerdem steht Gastein (klassisch) als xc_skate im Plan. Bitte korrigieren.",
+      "titel": "Wizard-Plan prüfen",
+      "bewertung": "kritisch"
+     },
+     {
+      "text": "Ein volles 14-Tage-Tapering (Bosquet et al. 2007) gilt für A-Rennen. Für Gastein reicht: diese Woche etwa 30 % weniger als die Zielstunden (ca. 12 statt 17,7 h), weil du ohnehin Erholung brauchst. Die Rennwoche dann bei ca. 8–9 h inkl. Rennen, mit kurzer Intensität am Mittwoch und Vorbelastung am Freitag. So startest du mit positiver Form und hast danach Substanz für den Weihnachtsblock.",
+      "titel": "Tapering für Gastein (B-Rennen)",
+      "bewertung": "gut"
+     }
+    ],
+    "costUsd": 0.4651,
+    "quellen": [
+     "Walther et al. 2023, Front Physiol – Junioren → Senioren, 17 Weltklasse-Langläufer",
+     "Walther, Kocbach & Sandbakk 2025, Eur J Sport Sci – Day-to-day Periodisierung",
+     "Sandbakk et al. 2025, Sports Med Open – Best Practice norwegischer Weltklasse-Trainer",
+     "Casado et al. 2023 – Das norwegische Modell (Review), Evidenz für Double Threshold gering",
+     "Bosquet et al. 2007, Med Sci Sports Exerc – Metaanalyse Tapering",
+     "Plews et al. 2013 – HRV-Trends im Ausdauertraining",
+     "Meeusen et al. 2013, Med Sci Sports Exerc – ECSS/ACSM-Konsens Übertraining",
+     "Svendsen et al. 2016, Br J Sports Med – Training und Infekte bei Elite-Langläufern",
+     "Mountjoy et al. 2023, Br J Sports Med – IOC-Konsens REDs",
+     "Rønnestad & Mujika 2014, Scand J Med Sci Sports – Krafttraining für Ausdauerleistung",
+     "Losnegard et al. 2011 – Krafttraining und Doppelstockleistung",
+     "Walsh et al. 2021, Br J Sports Med – Schlaf und Athleten (Konsens)"
+    ],
+    "warnungen": [
+     "Kein 'Durchbeißen' bei gedämpftem Puls: Wenn du bei RPE 6 an der Schwelle nicht über ca. 150 bpm kommst oder es sich schwer anfühlt, Intervalle abbrechen und locker auslaufen.",
+     "Ruhepuls über 3 Tage ≥ 42, HRV-Abfall unter den Normalbereich oder erneut Recharge 1–2: keine Intensität bis zum Rennen, nur I1.",
+     "Bleibt die Puls-Dämpfung auch nach der Rückkehr aus der Höhe und ein paar lockeren Tagen bestehen: ärztlich abklären lassen (Blutbild, Ferritin, Schilddrüse), besonders wichtig bei Höhenaufenthalt.",
+     "Brustschmerz, Herzstolpern, ungewöhnliche Atemnot oder Schwindel: sofort aufhören und ärztlich abklären lassen.",
+     "Höhe und großer Umfang erhöhen den Energiebedarf (REDs-Risiko). Gerade jetzt reichlich Kohlenhydrate essen (an langen Tagen 8–10 g/kg) und viel trinken.",
+     "Schlaf: 7 von 14 Nächten unter 7 h. Ziel sind 8 h, vor allem vor dem Schwellentag und in der Rennwoche.",
+     "Nach Gastein nicht sprunghaft auf 19 h gehen. Besser ca. 15–16 h (KW 21.12.), dann bis ca. 18 h, sonst wiederholst du den Sprung von Anfang November.",
+     "Rennwoche (Vorschlag): Di 15.12. 60 min I1 oder Ruhe, Mi 16.12. klassisch 3×8 min I3 (160–166 bpm) statt Double Threshold, Do 17.12. 75 min I1, Fr 18.12. Vorbelastung 40 min mit 4×1 min, Sa 19.12. Rennen (klassisch!), So 20.12. 90–120 min I1 statt 210 min."
+    ],
+    "wochenplan": [
+     {
+      "zone": "Ruhe",
+      "datum": "2026-12-08",
+      "sport": "rest",
+      "titel": "Ruhetag nach harten Intervallen",
+      "minuten": 0,
+      "belastung": 0,
+      "beschreibung": "Kompletter Ruhetag, optional 20–30 min Spaziergang und Mobility. Viel essen (Kohlenhydrate auffüllen), viel trinken, Ziel 8+ h Schlaf. Morgen-Check: Ruhepuls und HRV notieren."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-09",
+      "sport": "xc_skate",
+      "titel": "Locker Skating",
+      "minuten": 110,
+      "belastung": 90,
+      "beschreibung": "Ruhig auf flacher bis welliger Loipe, Puls unter 139 (I1), bergauf bewusst langsam (Höhe!). Technikfokus: ruhiger 1-2-Schritt. Bei Ruhepuls ≥ 42 und schlechtem Gefühl auf 75 min kürzen."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-10",
+      "sport": "xc_classic",
+      "titel": "Lange Grundlage klassisch",
+      "minuten": 150,
+      "belastung": 125,
+      "beschreibung": "Längster Tag vor dem Schwellentag. I1 (<139 bpm), ca. 40 % Doppelstock, Diagonal am Berg locker. Verpflegung wie im Rennen üben: 60 g KH/h (Gastein: 30 km klassisch)."
+     },
+     {
+      "zone": "I3",
+      "datum": "2026-12-11",
+      "sport": "xc_classic",
+      "titel": "Schwelle klassisch 5×6 min (Puls-Check)",
+      "minuten": 80,
+      "belastung": 90,
+      "beschreibung": "25 min ein mit 3 Steigerungen, dann 5×6 min kontrollierte Schwelle, Ziel 158–166 bpm (unter deinem LT-Puls 170), RPE 5–6, 2 min Pause, 20 min aus. Wechsel Diagonal bergauf / Doppelstock. In der Höhe nach Gefühl steuern, nicht auf Tempo. Puls dient als Test: Kommst du bei RPE 6 nicht über ca. 150 bpm, nach 3 Intervallen locker beenden. Letztes Intervall soll sich anfühlen wie das erste. Falls möglich Laktat messen (Ziel 2–3,5 mmol/l)."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-12",
+      "sport": "xc_skate",
+      "titel": "Locker Skating",
+      "minuten": 100,
+      "belastung": 85,
+      "beschreibung": "I1 (<139 bpm), ruhig. Krafteinheit erst am Nachmittag mit mind. 6 h Abstand."
+     },
+     {
+      "zone": "Kraft",
+      "datum": "2026-12-12",
+      "sport": "strength",
+      "titel": "Kraft Erhalt – schwer & explosiv",
+      "minuten": 45,
+      "belastung": 35,
+      "beschreibung": "10 min Aufwärmen. Kniebeuge 3×4 @ ca. 85 % 1RM (RIR 2), explosiv hoch. Rumänisches Kreuzheben 3×5 @ ca. 80 %. Klimmzug mit Zusatzgewicht 3×5. Doppelstockzug am Kabel/Latzug stehend 3×6, explosiv. Box Jumps 3×5 mit voller Pause. Copenhagen Plank 2×20 s je Seite. Pausen 2–3 min, nicht bis zum Versagen."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-13",
+      "sport": "xc_classic",
+      "titel": "Lange Grundlage klassisch + Sprints",
+      "minuten": 170,
+      "belastung": 145,
+      "beschreibung": "I1 (<139 bpm), viel Doppelstock. Gegen Ende 6× 12 s Sprint (Doppelstock/Diagonal bergauf) mit voller Pause (2 min). Verpflegung 60–80 g KH/h üben. Bei schwerem Gefühl die Sprints weglassen."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-14",
+      "sport": "xc_classic",
+      "titel": "Regeneration",
+      "minuten": 60,
+      "belastung": 50,
+      "beschreibung": "Sehr locker, Puls unter 130, danach 15 min Mobility (Hüfte, Brustwirbelsäule, Waden). Start der Rennwoche Gastein, Gesamtumfang diese Woche ca. 12 h."
+     }
+    ],
+    "zusammenfassung": "Dein Tapering-Gedanke ist sinnvoll. Der gedämpfte Puls (max. 174 bei sehr harter Anstrengung, HFmax 193) zusammen mit dem gestiegenen Ruhepuls (40–42 statt 36–38), zwei sehr schwachen Recharge-Nächten (2.–3.12.) und mehreren Nächten unter 7 h spricht für angesammelte Ermüdung, die durch die Höhe verstärkt wird. Plane diese Woche deshalb ca. 12 h mit nur einer kontrollierten Schwelleneinheit als Puls-Check. Die Rennwoche vor Gastein wird kurz und knackig, Double Threshold folgt erst im Weihnachtsblock. Danach den Umfang stufenweise steigern und nicht von ~9 h direkt auf 19 h springen."
+   },
+   "question": "Plane nächste Wo je Puls immer noch sehr gedämpft sehr harte Intervalle heute auf 1800m Höhe aber immer noch mur max 174 und ich bin schon sehr hart gegangen Idee vllt jetzt etwas tapern Richtung Gastein und danach wieder viel über Weihnachten "
+  }
+ },
+ {
+  "id": "mxd9kes1192yb",
+  "deleted": false,
+  "updated_at": "2026-12-07T12:46:00.942691+00:00",
+  "data": {
+   "id": "mxd9kes1192yb",
+   "date": "2026-12-07",
+   "mode": "frage",
+   "result": {
+    "model": "claude-sonnet-5-5",
+    "usage": {
+     "input": 4,
+     "output": 1259,
+     "cacheRead": 0,
+     "cacheWrite": 47375
+    },
+    "antwort": "Der Screenshot zeigt die Woche 8.–13.12. (Di–So; der Montag ist leer). Insgesamt wirkt der Plan solide, mit ein paar Punkten zum Nachschärfen.\n\nWas passt:\n- Rund 12–13 h, das passt zur Saison-Zielstundenzahl (13,3 h) und liegt unter deinen letzten Wochen (13,8–19,3 h). Das ist sinnvoll, weil Gastein am 19.12. (B-Rennen) näher rückt.\n- 2 Schlüsseltage (Mi: 4×20 min SkiErg, Sa: 8×4 min Schub) mit leichtem Tag dazwischen. Das passt zu 2–3 Schlüsseltagen pro Woche und harten Tagen alle 3–4 Tage.\n- Die langen Tage (Do 2 h, So 3 h) sind locker und nicht mit Intensität kombiniert. Das entspricht dem Prinzip „lang oder intensiv“.\n- Mit nur 1–2 harten Einheiten pro Woche ist die Intensität gut dosiert. Deine Form (−8) und HRV (148, Ruhepuls 40) sehen unauffällig aus.\n\nWas ich kritisch sehe:\n- Der Sonntag mit 3 h Skating plus Kraft/Stabi ist hart, wenn das schwere Kraft sein soll. Besser: Stabi/Rumpf leicht halten. Schwere Kraft nicht vor den Schlüsseltagen legen. Dienstag nach dem Sonntag ist ok, Mittwoch (Intervalle) nicht.\n- Die 4×20 min SkiErg ähneln deinen Einheiten vom 18.11. und 2.12. Bei einer FTP von 224 W auf dem SkiErg und Pulswerten um 138 lagen sie weitgehend in I2 (I1 43 min, I2 61 min, I3 6 min beim 2.12.). Das ist eher Grauzone als kontrollierte Schwelle. Gib Watt oder Puls vor: Schwellenpuls laut Test ca. 170 bpm, also grob 160–168 bpm bzw. Laktat 2–3,5 mmol/l.\n- „8×4 min Schub“ ohne Angaben zu Pausen und Intensität. Wenn I4 gemeint ist, ist das hart. Eine Woche vor dem Rennen ist es ok. Dafür sollte der Rest der Woche wirklich locker bleiben (der Dienstag/Samstag-Lauf muss I1 sein).\n- Doppeltage Sa (Ski + Lauf) und viele Läufe: Der Laufanteil steigt kaum, aber achte auf die Stoßbelastung.\n- Ein wirklich freier Tag fehlt abgesehen vom Montag. Der Montag sollte als Ruhetag bleiben.\n\nFazit: Gute Struktur, Umfang passt zur Rennvorbereitung. Konkretisiere Intensität und Pausen der Schlüsseleinheiten (Puls/Laktat), verlege oder entschärfe die Kraft am Sonntag und halte alle anderen Einheiten strikt in I1.",
+    "costUsd": 0.131,
+    "quellen": [
+     "Walther, Kocbach & Sandbakk 2025, Eur J Sport Sci",
+     "Sandbakk et al. 2025, Sports Med Open",
+     "Casado et al. 2023 – Das norwegische Modell (Review)",
+     "Seiler & Kjerland 2006, Scand J Med Sci Sports"
+    ]
+   },
+   "question": "Wie ist Plan von Trainerin deiner Meinung nach? "
+  }
  }
 ]

@@ -955,5 +955,35 @@
    "ansCharge": 1.5,
    "sleepScore": 67
   }
+ },
+ {
+  "id": "2026-12-06",
+  "deleted": false,
+  "updated_at": "2026-12-06T16:00:56.849358+00:00",
+  "data": {
+   "hrv": 156,
+   "date": "2026-12-06",
+   "restHr": 40,
+   "sleepH": 7.2,
+   "source": "polar",
+   "recharge": 5,
+   "ansCharge": 1.9,
+   "sleepScore": 81
+  }
+ },
+ {
+  "id": "2026-12-07",
+  "deleted": false,
+  "updated_at": "2026-12-07T08:45:32.122043+00:00",
+  "data": {
+   "hrv": 148,
+   "date": "2026-12-07",
+   "restHr": 40,
+   "sleepH": 6.7,
+   "source": "polar",
+   "recharge": 4,
+   "ansCharge": 1.8,
+   "sleepScore": 68
+  }
  }
 ]
