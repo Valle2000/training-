@@ -5,7 +5,8 @@ import { kiPost } from '../lib/ai.js';
 import { aiToPlan, shrinkImage } from '../lib/plan-import.js';
 import { mergeFeedPlan, samePlanned } from '../lib/ical.js';
 import { today } from '../lib/activities.js';
-import { SPORTS, sportEmoji } from '../lib/sports.js';
+import { SPORTS } from '../lib/sports.js';
+import { SessionTile } from './icons.jsx';
 import { Sheet, fmtDate, toast } from './common.jsx';
 import { aiChoice, logAiCost, budgetOk, AiQuality } from './ai-quality.jsx';
 
@@ -63,7 +64,7 @@ export function PlanImportSheet({ onClose }) {
         {items.map((x, i) => (
           <div key={i} className="card" style={{ padding: 12, borderLeft: x.minutesGuessed ? '4px solid var(--warn)' : undefined }}>
             <div className="row" style={{ flexWrap: 'nowrap', gap: 8 }}>
-              <span className="ico-badge" style={{ flex: 'none' }}>{sportEmoji(x.sport)}</span>
+              <SessionTile item={x} size={40} />
               <input value={x.title} onChange={(e) => edit(i, 'title', e.target.value)} style={{ flex: 1 }} />
               <button className="ghost" style={{ flex: 'none' }} aria-label="Entfernen" onClick={() => setItems((xs) => xs.filter((_, j) => j !== i))}><Trash2 size={16} /></button>
             </div>

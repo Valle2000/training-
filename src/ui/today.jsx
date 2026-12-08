@@ -2,11 +2,12 @@ import React, { useMemo, useState } from 'react';
 import { RefreshCw, Plus, Moon, Lightbulb, Sun, HeartPulse, Activity as Pulse } from 'lucide-react';
 import { useData, update } from '../lib/store.js';
 import { BIKE_SWAP, swapPlanItem } from '../lib/weather-swap.js';
-import { curve, today, weeks } from '../lib/activities.js';
+import { curve, today, weeks, mondayOf, matchPlan } from '../lib/activities.js';
 import { planTargets } from '../lib/targets.js';
 import { targetContext } from '../lib/run-level.js';
 import { addDays, rpeLoad } from '../lib/metrics.js';
-import { sportLabel, sportEmoji } from '../lib/sports.js';
+import { sportLabel } from '../lib/sports.js';
+import { SportIcon, SessionTile } from './icons.jsx';
 import { syncAll } from '../lib/sync.js';
 import { dayTargets } from '../lib/nutrition.js';
 import { tipsFor } from '../lib/food-day.js';
@@ -55,15 +56,20 @@ export function Today({ go, openActivity, openAdd }) {
   const now = days.find((d) => d.day === t);
   const shown = days.filter((d) => d.day >= addDays(t, -90));
   const week = weeks(activities, 1, t)[0];
-  const todays = activities.filter((a) => a.date === t);
-  const planned = plan.filter((p) => p.date === t && !p.done);
+  // Gewählter Tag in der Datumsleiste (Standard heute); geplante und erledigte Einheiten dieses Tages.
+  const [sel, setSel] = useState(t);
+  const todays = activities.filter((a) => a.date === sel);
+  const planned = plan.filter((p) => p.date === sel && !p.done && !(sel < t && matchPlan(p, activities)));
+  const isToday = sel === t;
+  // Ernährungsziele gelten immer für heute, unabhängig vom gewählten Tag.
+  const tActs = activities.filter((a) => a.date === t), tPlan = plan.filter((p) => p.date === t && !p.done);
   const [checking, setChecking] = useState(false);
   // Morgen-Check auch für vergangene Tage nachtragen (Standard: heute).
   const [checkDay, setCheckDay] = useState(t);
-  const minutes = [...todays.map((a) => (a.durationS || 0) / 60), ...planned.map((p) => p.minutes || 0)].reduce((a, b) => a + b, 0);
-  const hard = [...todays.map((a) => ((a.zones?.I3 || 0) + (a.zones?.I4 || 0) + (a.zones?.I5 || 0)) / 60), ...planned.filter((p) => ['I3', 'I4', 'I5'].includes(p.zone)).map((p) => p.minutes || 0)].reduce((a, b) => a + b, 0);
-  const longest = Math.max(0, ...todays.filter((a) => a.sport !== 'strength').map((a) => (a.durationS || 0) / 60), ...planned.filter((p) => p.sport !== 'strength').map((p) => p.minutes || 0));
-  const food = dayTargets({ weightKg: Number(settings.weightKg), minutes, hardMinutes: hard, strength: [...todays, ...planned].some((x) => x.sport === 'strength'), longestMinutes: longest });
+  const minutes = [...tActs.map((a) => (a.durationS || 0) / 60), ...tPlan.map((p) => p.minutes || 0)].reduce((a, b) => a + b, 0);
+  const hard = [...tActs.map((a) => ((a.zones?.I3 || 0) + (a.zones?.I4 || 0) + (a.zones?.I5 || 0)) / 60), ...tPlan.filter((p) => ['I3', 'I4', 'I5'].includes(p.zone)).map((p) => p.minutes || 0)].reduce((a, b) => a + b, 0);
+  const longest = Math.max(0, ...tActs.filter((a) => a.sport !== 'strength').map((a) => (a.durationS || 0) / 60), ...tPlan.filter((p) => p.sport !== 'strength').map((p) => p.minutes || 0));
+  const food = dayTargets({ weightKg: Number(settings.weightKg), minutes, hardMinutes: hard, strength: [...tActs, ...tPlan].some((x) => x.sport === 'strength'), longestMinutes: longest });
   const lastW = wellness.at(-1);
   const tip = useMemo(() => tipsFor(data, t)[0], [data, t]);
   const connected = Object.keys(data.connections).length > 0 || !!data.settings.tpFeedUrl;
@@ -145,25 +151,27 @@ export function Today({ go, openActivity, openAdd }) {
       </div>
 
       <HealthBanner go={go} />
-      {(planned.length > 0 || todays.length > 0) && <h2>Heute</h2>}
+      <DateStrip t={t} sel={sel} setSel={setSel} plan={plan} activities={activities} />
+      <h2 style={{ marginTop: 6 }}>{isToday ? 'Heute' : new Date(`${sel}T12:00:00`).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })}</h2>
+      {!planned.length && !todays.length && <div className="scard"><span className="tile tile-neutral" style={{ width: 44, height: 44, borderRadius: 13 }}><SportIcon sport="rest" /></span><div className="grow"><b>{sel > t ? 'Nichts geplant' : 'Ruhetag'}</b><small>{sel > t ? 'Tippe im Kalender auf den Tag, um etwas zu planen.' : 'Erholung ist Teil des Trainings.'}</small></div></div>}
       {planned.map((p) => (
-        <div key={p.id} className="item" style={{ borderStyle: 'dashed', flexDirection: 'column', alignItems: 'stretch' }}>
-          <div className="row" style={{ flexWrap: 'nowrap', alignItems: 'flex-start' }}>
-            <span className="ico-badge">{sportEmoji(p.sport)}</span><div className="grow"><b>{p.title}</b><p>{sportLabel(p.sport)} · {p.minutes} min · {p.zone}</p>{planTargets(p, settings, tctx) && <p><b>Ziel:</b> {planTargets(p, settings, tctx)}</p>}{p.description && <p className={openDesc[p.id] ? '' : 'clamp3'} onClick={() => setOpenDesc({ ...openDesc, [p.id]: !openDesc[p.id] })}>{p.description}</p>}{p.description?.length > 140 && <button className="link-btn" onClick={() => setOpenDesc({ ...openDesc, [p.id]: !openDesc[p.id] })}>{openDesc[p.id] ? 'weniger' : 'mehr anzeigen'}</button>}</div>
+        <div key={p.id} className="scard" style={{ flexDirection: 'column', alignItems: 'stretch' }}>
+          <div className="row" style={{ flexWrap: 'nowrap', alignItems: 'flex-start', gap: 14 }}>
+            <SessionTile item={p} /><div className="grow"><b>{p.title || sportLabel(p.sport)}</b><small>{sportLabel(p.sport)} · {p.minutes} min{p.zone ? ` · ${p.zone}` : ''}</small>{planTargets(p, settings, tctx) && <p><b>Ziel:</b> {planTargets(p, settings, tctx)}</p>}{p.description && <p className={openDesc[p.id] ? '' : 'clamp3'} onClick={() => setOpenDesc({ ...openDesc, [p.id]: !openDesc[p.id] })}>{p.description}</p>}{p.description?.length > 140 && <button className="link-btn" onClick={() => setOpenDesc({ ...openDesc, [p.id]: !openDesc[p.id] })}>{openDesc[p.id] ? 'weniger' : 'mehr anzeigen'}</button>}</div>
             <span className="badge b-info" style={{ flex: 'none' }}>geplant</span>
           </div>
-          <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
+          {isToday && <div className="row" style={{ gap: 6, flexWrap: 'wrap', marginTop: 6 }}>
             <button className="secondary" onClick={() => markDone(p)}>Erledigt</button>
             <button className="ghost" onClick={() => toTomorrow(p)}>Morgen</button>
             {p.sport === 'bike' && <button className="ghost" onClick={() => setSwapFor(swapFor === p.id ? null : p.id)}>Wetter: tauschen</button>}
-          </div>
+          </div>}
           {swapFor === p.id && <div className="chips" style={{ marginTop: 6 }}>{BIKE_SWAP.map(([to, label]) => <button key={to} className="chip" onClick={() => swap(p, to)}>{label}</button>)}</div>}
         </div>
       ))}
       {todays.map((a) => (
-        <button key={a.id} className="item" onClick={() => openActivity(a)}>
-          <span className="ico-badge">{sportEmoji(a.sport)}</span><div className="grow"><b>{a.title || sportLabel(a.sport)}</b><p>{fmtDuration(a.durationS)} h{a.avgHr ? ` · Ø ${a.avgHr} bpm` : ''}</p><ZoneBar zones={a.zones} /></div>
-          <span className="num">{fmtNum(a.load)}</span>
+        <button key={a.id} className="scard done" onClick={() => openActivity(a)}>
+          <SessionTile item={{ ...a, zone: mainZone(a) }} done /><div className="grow"><b>{a.title || sportLabel(a.sport)}</b><small>{fmtDuration(a.durationS)} h{a.distanceM ? ` · ${fmtNum(a.distanceM / 1000, 1)} km` : ''}{a.avgHr ? ` · Ø ${a.avgHr} bpm` : ''}</small><ZoneBar zones={a.zones} /></div>
+          <span className="meta">{fmtNum(a.load)}<small>Belastung</small></span>
         </button>
       ))}
 
@@ -231,5 +239,31 @@ export function Today({ go, openActivity, openAdd }) {
       {!settings.hrMax && <div className="notice">Trag unter „Mehr → Einstellungen → Athlet“ Maximalpuls, Ruhepuls und Schwellenpuls ein (und FTP, falls du mit Watt trainierst), sonst kann keine Belastung berechnet werden.</div>}
       {checking && <MorningSheet date={checkDay || t} onClose={() => setChecking(false)} />}
     </>
+  );
+}
+
+// Hauptzone einer erledigten Einheit (für die Farbe der Kachel).
+const mainZone = (a) => { const z = a.zones || {}; return ['I5', 'I4', 'I3'].find((k) => (z[k] || 0) >= 600) || Object.entries(z).filter(([k]) => /^I[1-5]$/.test(k)).sort((x, y) => y[1] - x[1])[0]?.[0] || null; };
+
+// Datumsleiste: Woche mit Tagen zum Antippen, Punkte = Einheiten (gefüllt erledigt, hell geplant). Wischen = andere Woche.
+function DateStrip({ t, sel, setSel, plan, activities }) {
+  const [mon, setMon] = useState(mondayOf(sel));
+  const [x0, setX0] = useState(null);
+  const days = Array.from({ length: 7 }, (_, i) => addDays(mon, i));
+  return (
+    <div className="dstrip" onTouchStart={(e) => setX0(e.touches[0].clientX)} onTouchEnd={(e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; setX0(null); if (Math.abs(dx) > 60) { const m = addDays(mon, dx < 0 ? 7 : -7); setMon(m); setSel(m <= t && addDays(m, 6) >= t ? t : m); } }}>
+      {days.map((d) => {
+        const done = activities.filter((a) => a.date === d).length;
+        const open = plan.filter((p) => p.date === d && !p.done).length;
+        const dots = [...Array(Math.min(3, done)).fill('done'), ...Array(Math.min(3 - Math.min(3, done), Math.max(0, open - done))).fill('open')];
+        return (
+          <button key={d} className={`${d === sel ? 'sel' : ''} ${d === t ? 'today' : ''}`} onClick={() => setSel(d)} aria-label={d}>
+            <span className="dw">{new Date(`${d}T12:00:00`).toLocaleDateString('de-DE', { weekday: 'short' }).replace('.', '')}</span>
+            <span className="dn">{Number(d.slice(8))}</span>
+            <span className="dots">{dots.map((k, i) => <i key={i} className={k} />)}</span>
+          </button>
+        );
+      })}
+    </div>
   );
 }

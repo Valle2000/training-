@@ -254,3 +254,80 @@ body::before { content: ; position: fixed; inset: 0 0 auto 0; height: 460px; poi
 .empty span { font-size: 34px; display: block } .empty b { display: block; margin-top: 6px; font-size: 15px } .empty p { margin: 4px 0 0; color: var(--muted); font-size: 13px }
 /* Karten-Überschriften etwas kräftiger */
 .card > h3:first-child { font-size: 16px; letter-spacing: -.2px; display: flex; align-items: center; gap: 6px }
+
+/* ——— Feinschliff 2026-12: ruhiger, hochwertiger – weiße Karten, kräftige Typo, schwarze Hauptknöpfe ——— */
+:root { --bg: #f2f4f7; --line: #e6eaef; --ink: #0f1a22; --muted: #6a7682; --r: 22px; --pill: #0f1a22; --pill-ink: #fff;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 8px 24px rgba(16, 24, 40, .06); }
+@media (prefers-color-scheme: dark) { :root { --bg: #0b1116; --card: #141c23; --line: #222d36; --ink: #eef2f5; --muted: #8e9aa5; --pill: #f2f5f7; --pill-ink: #0b1116; } }
+.card { border-color: transparent; border-radius: var(--r) }
+h1 { font-weight: 800; letter-spacing: -1px }
+h2 { font-weight: 800; letter-spacing: -.5px }
+.primary { background: var(--pill); color: var(--pill-ink); border-radius: 999px; box-shadow: 0 6px 18px rgba(15, 26, 34, .18) }
+.secondary { border-radius: 999px }
+.danger { border-radius: 999px }
+.seg { border-radius: 999px; border-color: transparent; background: var(--card); box-shadow: var(--shadow-sm) }
+.seg button { border-radius: 999px }
+
+/* Kacheln: Farbe je Art der Einheit (Verlauf), weißes Symbol */
+.tile { flex: none; display: inline-grid; place-items: center; color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 2px 6px rgba(16, 24, 40, .12) }
+.tile-i1 { background: linear-gradient(140deg, #8fd14f, #c9d94b) }
+.tile-i2 { background: linear-gradient(140deg, #2bb3a3, #8fd14f) }
+.tile-i3 { background: linear-gradient(140deg, #e9a23b, #f2cf4a) }
+.tile-i4 { background: linear-gradient(140deg, #d9472e, #ec8a3b) }
+.tile-i5 { background: linear-gradient(140deg, #b3245a, #e0463c) }
+.tile-long { background: linear-gradient(140deg, #6d3fc4, #a06ee8) }
+.tile-strength { background: linear-gradient(140deg, #2f4f7f, #5f86c4) }
+.tile-race { background: linear-gradient(140deg, #111a22, #3a4652) }
+.tile-done { opacity: 1 }
+.ico-badge { background: transparent; box-shadow: none; width: auto; height: auto }
+
+/* Datumsleiste (Heute) */
+.dstrip { display: grid; grid-template-columns: repeat(7, 1fr); background: var(--card); border-radius: var(--r); padding: 12px 6px 10px; margin: 12px 0; box-shadow: var(--shadow) }
+.dstrip button { background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 2px 0; color: var(--muted) }
+.dstrip .dw { font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase }
+.dstrip .dn { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; font-weight: 700; color: var(--ink) }
+.dstrip .today .dn { box-shadow: inset 0 0 0 2px var(--line) }
+.dstrip .sel .dn { background: var(--pill); color: var(--pill-ink); box-shadow: none }
+.dstrip .dots { display: flex; gap: 3px; height: 6px }
+.dstrip .dots i { width: 6px; height: 6px; border-radius: 2px }
+.dstrip .dots i.done { background: var(--ink) }
+.dstrip .dots i.open { background: var(--line) }
+
+/* Einheiten-Karten (Heute, gewählter Tag) */
+.scard { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; background: var(--card); border: 0; border-radius: var(--r); padding: 14px 16px; margin: 10px 0; box-shadow: var(--shadow) }
+.scard .grow b { display: block; font-size: 16px; letter-spacing: -.2px }
+.scard .grow small { color: var(--muted); font-size: 13px }
+.scard .meta { text-align: right; font-weight: 750; font-size: 15px; white-space: nowrap }
+.scard .meta small { display: block; color: var(--muted); font-weight: 600; font-size: 12px }
+.scard.done { opacity: .9 }
+
+/* Wochenkarten (Kalender → Plan) */
+.wcard { background: var(--card); border-radius: var(--r); padding: 18px 18px 6px; margin: 14px 0; box-shadow: var(--shadow) }
+.wcard .wdates { color: var(--muted); font-size: 14px }
+.wcard .wtitle { font-size: 26px; font-weight: 800; letter-spacing: -.8px; margin: 2px 0 12px }
+.wcard.current .wtitle::after { content: "  •  diese Woche"; font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0; vertical-align: middle }
+.wsegs { display: flex; gap: 6px; margin-bottom: 10px }
+.wsegs i { flex: 1; height: 6px; border-radius: 3px; background: var(--soft) }
+.wsegs i.done { background: #8fd14f }
+.wsegs i.miss { background: #f0b4a8 }
+.wsum { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line) }
+.wsum b { color: var(--ink) }
+.wrow { display: flex; align-items: center; gap: 14px; width: 100%; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 12px 0; text-align: left }
+.wrow:last-child { border-bottom: 0 }
+.wrow .wd { width: 30px; color: var(--muted); font-weight: 600 }
+.wrow .grow { font-size: 16px; font-weight: 600; letter-spacing: -.2px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.wrow .wm { color: var(--ink); font-weight: 600; white-space: nowrap }
+.wrow .chev { color: var(--muted) }
+.wrow.done .grow { color: var(--muted) }
+.ag-ico { display: inline-grid }
+.tile-neutral { background: var(--soft); color: var(--ink); box-shadow: none }
+.seg button.on { background: var(--pill); color: var(--pill-ink); box-shadow: 0 3px 10px rgba(15, 26, 34, .16) }
+
+/* Heller Kopf (statt dunklem Balken), Navigation mit schwarzer Markierung */
+header { background: rgba(242, 244, 247, .86); color: var(--ink); border-bottom: 1px solid transparent }
+.brand small { color: var(--muted) }
+header .pill { border-color: var(--line); color: var(--ink); background: var(--card); box-shadow: var(--shadow-sm) }
+header .pill.on { background: var(--pill); border-color: var(--pill); color: var(--pill-ink) }
+.nav.active { color: var(--ink); background: var(--soft) }
+@media (prefers-color-scheme: dark) { header { background: rgba(11, 17, 22, .86) } }
+.logo { width: 34px; height: 34px; border-radius: 10px; background: #0f1a22; display: grid; place-items: center; box-shadow: 0 3px 10px rgba(15, 26, 34, .2) }

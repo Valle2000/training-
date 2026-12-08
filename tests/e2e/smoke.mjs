@@ -55,6 +55,7 @@ await step('Heute: geplante Einheiten mit Ziel und Knöpfen', async () => {
   await tab('Heute');
   await see('Laufen Tempo: 4×8 min');
   await see(/Ziel:.*min\/km/);
+  if (process.env.SHOTDIR) { await page.locator('.dstrip').scrollIntoViewIfNeeded(); await page.mouse.wheel(0, -120); await page.waitForTimeout(500); await page.screenshot({ path: process.env.SHOTDIR + '/heute.png' }); }
   await page.getByRole('button', { name: 'Erledigt' }).first().waitFor();
 });
 await step('Heute: Rad wegen Wetter tauschen', async () => {
@@ -87,6 +88,9 @@ await step('Kalender und Wochenliste', async () => {
   await page.getByRole('button', { name: 'Plan der Trainerin' }).click();
   await see('Plan der Trainerin übernehmen');
   await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Plan', exact: true }).click();
+  await see(/Einheiten:/);
+  if (process.env.SHOTDIR) { await page.waitForTimeout(700); await page.screenshot({ path: process.env.SHOTDIR + '/plan.png' }); }
   await page.getByRole('button', { name: 'Wochenliste' }).click();
   await see(/Ziel:/);
 });

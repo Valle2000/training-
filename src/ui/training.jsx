@@ -8,7 +8,8 @@ import { useData, update, getData, getSeries, getLocalSeries, putSeries, uid } f
 import { today, weeks, mondayOf, buildActivity, evaluate, estimatePlanLoad, matchPlan, compliance, sportSummary, sessionCompliance, cropActivity, localDate, reevaluate } from '../lib/activities.js';
 import { addDays, ZONES, cleanSeries, rpeLoad } from '../lib/metrics.js';
 import { detectIntervals } from '../lib/intervals.js';
-import { SPORTS, sportLabel, sportEmoji, guessSport } from '../lib/sports.js';
+import { SPORTS, sportLabel, guessSport } from '../lib/sports.js';
+import { SportIcon, SessionTile } from './icons.jsx';
 import { recomputeAll } from '../lib/recompute.js';
 import { importFiles, deleteActivities, mapPolarSport, askTempoGroups, reloadPolarActivity } from '../lib/sync.js';
 import { deleteRemoteSeries } from '../lib/cloud-sync.js';
@@ -66,7 +67,7 @@ export function Training({ openActivity, openAdd }) {
   return (
     <>
       <PageHead eyebrow="Planung · Einheiten · Saison" title="Kalender" action={<button className="primary" style={{ flex: 'none' }} onClick={openAdd}><Plus size={18} />Einheit</button>} />
-      <Seg value={view} onChange={setView} options={[['week', 'Woche'], ['weeklist', 'Wochenliste'], ['list', 'Liste'], ['season', 'Saison'], ['races', 'Rennen'], ['workouts', 'Workouts'], ['zones', 'Zonen']]} />
+      <Seg value={view} onChange={setView} options={[['week', 'Woche'], ['plan', 'Plan'], ['weeklist', 'Wochenliste'], ['list', 'Liste'], ['season', 'Saison'], ['races', 'Rennen'], ['workouts', 'Workouts'], ['zones', 'Zonen']]} />
 
       {view === 'week' && (
         <>
@@ -142,14 +143,14 @@ export function Training({ openActivity, openAdd }) {
                     {race && <div className="ag-race">🏁 <b>{String(race.name || 'Rennen').trim()}</b>{race.distanceKm ? ` · ${race.distanceKm} km` : ''}{race.technique ? ` · ${race.technique}` : ''} <span className={`badge ${race.priority === 'A' ? 'b-kritisch' : race.priority === 'B' ? 'b-achtung' : 'b-info'}`}>{race.priority}</span></div>}
                     {done.map((a) => (
                       <button key={a.id} className="ag-item done" style={{ borderLeft: `5px solid ${ZONE_COLORS[actZone(a)] || 'var(--line)'}` }} onClick={() => openActivity(a)}>
-                        <span className="ag-ico">{sportEmoji(a.sport)}</span>
+                        <span className="ag-ico"><SessionTile item={{ ...a, zone: actZone(a) }} size={30} /></span>
                         <span className="ag-txt"><b>{fmtMin(a.durationS / 60)}</b> {a.title || sportLabel(a.sport)}{a.feel ? <em> · {FEEL_ICON[a.feel]}</em> : null}{a.rpe ? <em> · RPE {a.rpe}</em> : null}{(() => { const c = sessionCompliance(a, plan); return c ? <em className="ag-comp" title={`Plan: ${c.title || ''} ${c.planned} min · ${c.pct} %`}><i style={{ background: COMP_COLOR[c.level] }} />Soll {fmtMin(c.planned)}</em> : null; })()}</span>
                         <Check size={15} className="ag-check" />
                       </button>
                     ))}
                     {open.map((p) => (
                       <button key={p.id} className={`ag-item plan${d < t ? ' missed' : ''}`} style={{ ...(slot?.overflow.includes(p.id) && d >= t ? { borderColor: 'var(--bad)' } : {}), borderLeft: `5px solid ${ZONE_COLORS[p.zone] || 'var(--line)'}` }} onClick={() => setPlanItem(p)}>
-                        <span className="ag-ico">{sportEmoji(p.sport)}</span>
+                        <span className="ag-ico"><SessionTile item={p} size={30} /></span>
                         <span className="ag-txt"><b>{fmtMin(p.minutes)}</b> {p.title || sportLabel(p.sport)}{p.source === 'trainingpeaks' ? <em> · TP</em> : null}{slot?.slots[p.id] && d >= t ? <em> · {fmtTime(slot.slots[p.id].from)}</em> : null}</span>
                         {ZONE_COLORS[p.zone] && <span className="ag-zone">{p.zone}</span>}
                       </button>
@@ -195,7 +196,7 @@ export function Training({ openActivity, openAdd }) {
           {!sorted.length && <p className="muted">Noch keine Einheiten.</p>}
           {sorted.map((a) => (
             <button key={a.id} className="item" onClick={() => openActivity(a)}>
-              <span className="ico-badge">{sportEmoji(a.sport)}</span>
+              <span className="ico-badge"><SessionTile item={{ ...a, zone: actZone(a) }} size={40} /></span>
               <div className="grow">
                 <b>{otherNo && <span className="muted">#{otherNo.get(a.id)} </span>}{a.title || sportLabel(a.sport)}</b>
                 <p>{fmtDate(a.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })} · {fmtDuration(a.durationS)} h {fmtKm(a.distanceM) && '· ' + fmtKm(a.distanceM)}{a.avgHr ? ` · Ø ${a.avgHr}` : ''} · {a.source}</p>
@@ -207,6 +208,7 @@ export function Training({ openActivity, openAdd }) {
         </>
       )}
 
+      {view === 'plan' && <PlanWeeks t={t} onPlan={setPlanItem} onActivity={openActivity} />}
       {view === 'weeklist' && <WeekList monday={monday} onEdit={setPlanItem} />}
       {view === 'zones' && (
         <div className="card">
@@ -822,7 +824,7 @@ function SportWeek({ rows }) {
         return (
           <div key={r.group} style={{ margin: "10px 0" }}>
             <div className="row" style={{ flexWrap: "nowrap", gap: 8 }}>
-              <span className="ico-badge" style={{ flex: "none" }}>{sportEmoji(r.sport)}</span>
+              <span className="tile tile-neutral" style={{ width: 40, height: 40, borderRadius: 12 }}><SportIcon sport={r.sport} size={22} /></span>
               <b className="grow">{r.group === "ski" ? "Langlauf / Ski" : sportLabel(r.sport)}</b>
               <span className="num" style={{ flex: "none", whiteSpace: "nowrap" }}>{fmtMin(r.doneMin) || "0"}<small className="muted">{r.planMin ? ` / ${fmtMin(r.planMin)}` : ""}</small></span>
             </div>
@@ -833,5 +835,55 @@ function SportWeek({ rows }) {
       })}
       <p className="muted small" style={{ marginBottom: 0 }}>Balken = erledigt im Verhältnis zum Plan: grün 80–120 %, gelb deutlich darunter oder darüber, rot stark abweichend.</p>
     </div>
+  );
+}
+
+// Plan-Übersicht: Wochenkarten (letzte Woche bis 8 Wochen voraus) mit Fortschritt je Einheit, Summen und Einheitenliste.
+const isoWeek = (d) => { const x = new Date(`${d}T12:00:00Z`); const day = (x.getUTCDay() + 6) % 7; x.setUTCDate(x.getUTCDate() - day + 3); const first = new Date(Date.UTC(x.getUTCFullYear(), 0, 4)); return 1 + Math.round(((x - first) / 864e5 - 3 + ((first.getUTCDay() + 6) % 7)) / 7); };
+function PlanWeeks({ t, onPlan, onActivity }) {
+  const { plan, activities, settings } = useData();
+  const start = settings.season?.wizard?.start;
+  const weeksList = Array.from({ length: 10 }, (_, i) => addDays(mondayOf(t), (i - 1) * 7));
+  const cards = weeksList.map((mon) => {
+    const sun = addDays(mon, 6);
+    const items = plan.filter((p) => p.date >= mon && p.date <= sun).sort((a, b) => a.date.localeCompare(b.date));
+    const acts = activities.filter((a) => a.date >= mon && a.date <= sun);
+    const matched = new Set();
+    const rows = items.map((p) => { const a = p.date <= t ? acts.find((x) => !matched.has(x.id) && matchPlan(p, [x])) : null; if (a) matched.add(a.id); return { p, a }; });
+    for (const a of acts) if (!matched.has(a.id)) rows.push({ a });
+    rows.sort((x, y) => (x.p?.date || x.a.date).localeCompare(y.p?.date || y.a.date));
+    const segs = items.map((p) => (p.done || rows.find((r) => r.p === p)?.a ? 'done' : p.date < t ? 'miss' : ''));
+    const planMin = items.reduce((x, p) => x + (Number(p.minutes) || 0), 0);
+    const doneMin = acts.reduce((x, a) => x + (a.durationS || 0) / 60, 0);
+    const km = acts.reduce((x, a) => x + (a.distanceM || 0) / 1000, 0);
+    const n = start && mon >= mondayOf(start) ? Math.floor((Date.parse(mon) - Date.parse(mondayOf(start))) / (7 * 864e5)) + 1 : null;
+    return { mon, sun, rows, segs, planMin, doneMin, km, n, items };
+  }).filter((c) => c.rows.length);
+  if (!cards.length) return <div className="empty"><p>Noch nichts geplant. Erstelle mit dem Saisonplan-Assistenten (Reiter „Saison“) oder dem KI-Coach einen Plan.</p></div>;
+  const fmtD = (d, o) => new Date(`${d}T12:00:00`).toLocaleDateString('de-DE', o);
+  return (
+    <>
+      {cards.map((c) => (
+        <div key={c.mon} className={`wcard${c.mon === mondayOf(t) ? ' current' : ''}`}>
+          <div className="wdates">{fmtD(c.mon, { day: 'numeric', month: 'long' })} – {fmtD(c.sun, { day: 'numeric', month: 'long' })}</div>
+          <div className="wtitle">{c.n ? `Woche ${c.n}` : `KW ${isoWeek(c.mon)}`}</div>
+          {c.segs.length > 0 && <div className="wsegs">{c.segs.map((k, i) => <i key={i} className={k} />)}</div>}
+          <div className="wsum"><span>Einheiten: <b>{c.items.length || c.rows.length}</b></span><span>{c.doneMin > 0 ? <>Ist <b>{fmtMin(c.doneMin)}</b>{c.planMin ? <> / {fmtMin(c.planMin)}</> : null}</> : <>Geplant <b>{fmtMin(c.planMin)}</b></>}{c.km >= 1 ? <> · <b>{fmtNum(c.km, 0)} km</b></> : null}</span></div>
+          {c.rows.map(({ p, a }, i) => {
+            const item = p || { ...a, zone: actZone(a) };
+            const done = !!a || p?.done;
+            return (
+              <button key={(p?.id || a.id) + i} className={`wrow${done ? ' done' : ''}`} onClick={() => (a && !p ? onActivity(a) : a ? onActivity(a) : onPlan(p))}>
+                <span className="wd">{fmtD(p?.date || a.date, { weekday: 'short' })}</span>
+                <SessionTile item={item} size={34} />
+                <span className="grow">{(p?.title || a?.title || sportLabel(item.sport)).replace(/ \((vor|nach)mittags\)$/, '')}</span>
+                <span className="wm">{a ? (a.distanceM >= 1000 && ['run', 'hike'].includes(a.sport) ? `${fmtNum(a.distanceM / 1000, 1)} km` : fmtMin(a.durationS / 60)) : fmtMin(p.minutes)}</span>
+                {done ? <Check size={16} className="chev" /> : <ChevronRight size={18} className="chev" />}
+              </button>
+            );
+          })}
+        </div>
+      ))}
+    </>
   );
 }

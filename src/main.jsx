@@ -63,7 +63,7 @@ function App() {
     <>
       <PolarAsk />
       <header>
-        <div className="brand"><Activity size={24} color="#c7f36b" /><div><b>Training</b><small>LANGLAUF · KI-COACH</small></div></div>
+        <div className="brand"><span className="logo"><Activity size={20} color="#c7f36b" strokeWidth={2.4} /></span><div><b>Training</b><small>LANGLAUF · KI-COACH</small></div></div>
         <div className="row" style={{ flex: 'none', gap: 6 }}>
           <SyncBadge onClick={() => setTab('more')} />
           <button className={`pill${tab === 'more' ? ' on' : ''}`} onClick={() => setTab('more')} aria-label="Mehr: Einstellungen, Material, Gesundheit"><Gear size={16} />Mehr</button>
