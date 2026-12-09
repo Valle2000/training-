@@ -342,3 +342,13 @@ header .pill.on { background: var(--pill); border-color: var(--pill); color: var
 .wday .wrow { border-bottom: 0; padding: 9px 0 }
 .wday .wrow + .wrow { border-top: 1px dashed var(--line) }
 .wday.rest .grow { color: var(--muted); font-weight: 500 }
+/* Tage deutlicher trennen: jeder Tag als eigene, leicht getönte Fläche mit Abstand; Ruhetage zurückhaltend; heute umrandet */
+.wcard { padding-bottom: 12px }
+.wsum { border-bottom: 0; padding-bottom: 8px }
+.wday { background: var(--soft); border: 0; border-radius: 16px; padding: 2px 12px; margin: 8px 0 }
+.wday:last-child { border-bottom: 0 }
+.wday.rest { background: transparent; box-shadow: inset 0 0 0 1px var(--line) }
+.wday.today { box-shadow: inset 0 0 0 2px var(--ink) }
+.wday .wd { width: 38px; padding-top: 13px }
+.wday .wrow + .wrow { border-top: 1px solid var(--line) }
+.wday .wrow .grow { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; font-size: 15px }
