@@ -869,17 +869,29 @@ function PlanWeeks({ t, onPlan, onActivity }) {
           <div className="wtitle">{c.n ? `Woche ${c.n}` : `KW ${isoWeek(c.mon)}`}</div>
           {c.segs.length > 0 && <div className="wsegs">{c.segs.map((k, i) => <i key={i} className={k} />)}</div>}
           <div className="wsum"><span>Einheiten: <b>{c.items.length || c.rows.length}</b></span><span>{c.doneMin > 0 ? <>Ist <b>{fmtMin(c.doneMin)}</b>{c.planMin ? <> / {fmtMin(c.planMin)}</> : null}</> : <>Geplant <b>{fmtMin(c.planMin)}</b></>}{c.km >= 1 ? <> · <b>{fmtNum(c.km, 0)} km</b></> : null}</span></div>
-          {c.rows.map(({ p, a }, i) => {
-            const item = p || { ...a, zone: actZone(a) };
-            const done = !!a || p?.done;
+          {Array.from({ length: 7 }, (_, k) => addDays(c.mon, k)).map((d) => {
+            // Ein Block pro Tag: Wochentag einmal links, alle Einheiten des Tages darunter; leere Tage = Ruhetag.
+            const dayRows = c.rows.filter((r) => (r.p?.date || r.a.date) === d);
+            const dayMin = dayRows.reduce((x, { p, a }) => x + (a ? (a.durationS || 0) / 60 : Number(p.minutes) || 0), 0);
             return (
-              <button key={(p?.id || a.id) + i} className={`wrow${done ? ' done' : ''}`} onClick={() => (a && !p ? onActivity(a) : a ? onActivity(a) : onPlan(p))}>
-                <span className="wd">{fmtD(p?.date || a.date, { weekday: 'short' })}</span>
-                <SessionTile item={item} size={34} />
-                <span className="grow">{(p?.title || a?.title || sportLabel(item.sport)).replace(/ \((vor|nach)mittags\)$/, '')}</span>
-                <span className="wm">{a ? (a.distanceM >= 1000 && ['run', 'hike'].includes(a.sport) ? `${fmtNum(a.distanceM / 1000, 1)} km` : fmtMin(a.durationS / 60)) : fmtMin(p.minutes)}</span>
-                {done ? <Check size={16} className="chev" /> : <ChevronRight size={18} className="chev" />}
-              </button>
+              <div key={d} className={`wday${d === t ? ' today' : ''}${dayRows.length ? '' : ' rest'}`}>
+                <span className="wd">{fmtD(d, { weekday: 'short' }).replace('.', '')}<small>{Number(d.slice(8))}.</small>{dayRows.length > 1 && <em>{fmtMin(dayMin)}</em>}</span>
+                <div className="witems">
+                  {!dayRows.length && <div className="wrow restrow"><span className="tile tile-neutral" style={{ width: 34, height: 34, borderRadius: 10 }}><SportIcon sport="rest" size={18} /></span><span className="grow">Ruhetag</span></div>}
+                  {dayRows.map(({ p, a }, i) => {
+                    const item = p || { ...a, zone: actZone(a) };
+                    const done = !!a || p?.done;
+                    return (
+                      <button key={(p?.id || a.id) + i} className={`wrow${done ? ' done' : ''}`} onClick={() => (a ? onActivity(a) : onPlan(p))}>
+                        <SessionTile item={item} size={34} />
+                        <span className="grow">{(p?.title || a?.title || sportLabel(item.sport)).replace(/ \((vor|nach)mittags\)$/, '')}</span>
+                        <span className="wm">{a ? (a.distanceM >= 1000 && ['run', 'hike'].includes(a.sport) ? `${fmtNum(a.distanceM / 1000, 1)} km` : fmtMin(a.durationS / 60)) : fmtMin(p.minutes)}</span>
+                        {done ? <Check size={16} className="chev" /> : <ChevronRight size={18} className="chev" />}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             );
           })}
         </div>

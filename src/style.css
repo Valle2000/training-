@@ -331,3 +331,14 @@ header .pill.on { background: var(--pill); border-color: var(--pill); color: var
 .nav.active { color: var(--ink); background: var(--soft) }
 @media (prefers-color-scheme: dark) { header { background: rgba(11, 17, 22, .86) } }
 .logo { width: 34px; height: 34px; border-radius: 10px; background: #0f1a22; display: grid; place-items: center; box-shadow: 0 3px 10px rgba(15, 26, 34, .2) }
+/* Wochenkarte: ein Block pro Tag, Ruhetage sichtbar */
+.wday { display: flex; gap: 12px; border-bottom: 1px solid var(--line); padding: 4px 0 }
+.wday:last-child { border-bottom: 0 }
+.wday .wd { width: 34px; flex: none; padding-top: 14px; color: var(--muted); font-weight: 700; display: flex; flex-direction: column; line-height: 1.15 }
+.wday .wd small { font-weight: 600; font-size: 12px; opacity: .8 }
+.wday .wd em { font-style: normal; font-size: 11px; margin-top: 4px; color: var(--ink); font-weight: 700 }
+.wday.today .wd { color: var(--ink) }
+.wday .witems { flex: 1; min-width: 0 }
+.wday .wrow { border-bottom: 0; padding: 9px 0 }
+.wday .wrow + .wrow { border-top: 1px dashed var(--line) }
+.wday.rest .grow { color: var(--muted); font-weight: 500 }
