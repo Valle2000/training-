@@ -5811,11 +5811,11 @@
  {
   "id": "mxd76i04gfvkf",
   "deleted": false,
-  "updated_at": "2026-12-07T11:39:12.491048+00:00",
+  "updated_at": "2026-12-11T12:02:57.675401+00:00",
   "data": {
    "id": "mxd76i04gfvkf",
    "date": "2026-12-11",
-   "done": false,
+   "done": true,
    "load": 100,
    "zone": "I1",
    "notes": "Lockere Skieinheit, 2:00:00. Technik nicht angegeben, daher Skating angenommen.",
