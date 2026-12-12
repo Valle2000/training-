@@ -1000,5 +1000,20 @@
    "ansCharge": 4.5,
    "sleepScore": 78
   }
+ },
+ {
+  "id": "2026-12-12",
+  "deleted": false,
+  "updated_at": "2026-12-12T13:04:15.859526+00:00",
+  "data": {
+   "hrv": 143,
+   "date": "2026-12-12",
+   "restHr": 37,
+   "sleepH": 6.8,
+   "source": "polar",
+   "recharge": 5,
+   "ansCharge": 4.7,
+   "sleepScore": 69
+  }
  }
 ]

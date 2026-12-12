@@ -5851,11 +5851,11 @@
  {
   "id": "mxd76i04nx15j",
   "deleted": false,
-  "updated_at": "2026-12-07T11:39:12.491139+00:00",
+  "updated_at": "2026-12-12T13:04:15.858873+00:00",
   "data": {
    "id": "mxd76i04nx15j",
    "date": "2026-12-12",
-   "done": false,
+   "done": true,
    "load": 165,
    "zone": "I4",
    "notes": "8x4min Schub, Gesamtdauer 1:30:00. Pausen nicht angegeben.",
