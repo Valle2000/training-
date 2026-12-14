@@ -129,6 +129,18 @@
     "date": "2026-12-07",
     "kind": "ask",
     "model": "claude-sonnet-5-5"
+   },
+   {
+    "usd": 0.4447,
+    "date": "2026-12-13",
+    "kind": "coach",
+    "model": "claude-opus-5-5"
+   },
+   {
+    "usd": 0.0145,
+    "date": "2026-12-14",
+    "kind": "planImport",
+    "model": "claude-sonnet-5-5"
    }
   ],
   "hrMax": "193",
@@ -221,7 +233,7 @@
    "peakHours": "19",
    "winterRunHours": "5"
   },
-  "lastSync": "2026-12-13T16:08:28.042Z",
+  "lastSync": "2026-12-14T08:54:03.138Z",
   "strategy": "Aktuell ca. 15 h Ausdauer pro Woche plus 2 Krafteinheiten (zusammen ca. 2 h). Bald möchte ich Double-Threshold-Tage einbauen und später auch etwas mehr Intensität.",
   "weightKg": "80",
   "ftpSkierg": "224",
@@ -976846,6 +976858,1129 @@
     98
    ],
    "deviceAutoLaps": null
+  },
+  {
+   "ef": null,
+   "id": "mxmaeytyic95",
+   "kj": null,
+   "np": null,
+   "vi": null,
+   "rpe": 2,
+   "spm": null,
+   "date": "2026-12-13",
+   "feel": "weak",
+   "laps": null,
+   "load": 63.4,
+   "pace": null,
+   "zone": null,
+   "avgHr": 101,
+   "maxHr": 132,
+   "notes": "",
+   "sport": "rollerski_classic",
+   "start": "2026-12-13T09:28:51.000Z",
+   "title": "",
+   "trimp": 106,
+   "workS": null,
+   "zones": {
+    "I1": 10848,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0
+   },
+   "hrHist": {
+    "45": 32,
+    "50": 18,
+    "55": 57,
+    "60": 128,
+    "65": 184,
+    "70": 194,
+    "75": 298,
+    "80": 355,
+    "85": 574,
+    "90": 841,
+    "95": 1486,
+    "100": 2018,
+    "105": 2038,
+    "110": 1439,
+    "115": 614,
+    "120": 352,
+    "125": 153,
+    "130": 67
+   },
+   "source": "polar",
+   "timerS": 10712,
+   "ascentM": 352,
+   "hrCurve": {
+    "5": 132,
+    "10": 132,
+    "15": 132,
+    "30": 131,
+    "60": 128,
+    "120": 125,
+    "180": 123,
+    "240": 122,
+    "300": 121,
+    "360": 120,
+    "480": 118,
+    "600": 117,
+    "720": 116,
+    "900": 114,
+    "1200": 112,
+    "1800": 108,
+    "2700": 106,
+    "3600": 103,
+    "5400": 103,
+    "7200": 102,
+    "10800": 101
+   },
+   "lactate": "",
+   "powerHr": null,
+   "rollRes": {
+    "rear": 3,
+    "front": 3
+   },
+   "autoLaps": [
+    {
+     "n": 1,
+     "spm": null,
+     "pace": 247,
+     "avgHr": 95.53036437246963,
+     "maxHr": 106,
+     "restS": null,
+     "startS": 0,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 247
+    },
+    {
+     "n": 2,
+     "spm": null,
+     "pace": 200,
+     "avgHr": 96.17,
+     "maxHr": 104,
+     "restS": null,
+     "startS": 247,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 200
+    },
+    {
+     "n": 3,
+     "spm": null,
+     "pace": 219,
+     "avgHr": 100.54794520547945,
+     "maxHr": 109,
+     "restS": null,
+     "startS": 447,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 219
+    },
+    {
+     "n": 4,
+     "spm": null,
+     "pace": 247,
+     "avgHr": 94,
+     "maxHr": 103,
+     "restS": null,
+     "startS": 666,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 247
+    },
+    {
+     "n": 5,
+     "spm": null,
+     "pace": 220,
+     "avgHr": 97.12727272727273,
+     "maxHr": 105,
+     "restS": null,
+     "startS": 913,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 220
+    },
+    {
+     "n": 6,
+     "spm": null,
+     "pace": 257,
+     "avgHr": 104.22178988326849,
+     "maxHr": 117,
+     "restS": null,
+     "startS": 1133,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 257
+    },
+    {
+     "n": 7,
+     "spm": null,
+     "pace": 310,
+     "avgHr": 113.28709677419354,
+     "maxHr": 121,
+     "restS": null,
+     "startS": 1390,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 310
+    },
+    {
+     "n": 8,
+     "spm": null,
+     "pace": 168,
+     "avgHr": 76.91071428571429,
+     "maxHr": 89,
+     "restS": null,
+     "startS": 1700,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 168
+    },
+    {
+     "n": 9,
+     "spm": null,
+     "pace": 209,
+     "avgHr": 92.32057416267942,
+     "maxHr": 115,
+     "restS": null,
+     "startS": 1868,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 209
+    },
+    {
+     "n": 10,
+     "spm": null,
+     "pace": 235,
+     "avgHr": 102.34893617021277,
+     "maxHr": 111,
+     "restS": null,
+     "startS": 2077,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 235
+    },
+    {
+     "n": 11,
+     "spm": null,
+     "pace": 248,
+     "avgHr": 101.91129032258064,
+     "maxHr": 110,
+     "restS": null,
+     "startS": 2312,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 248
+    },
+    {
+     "n": 12,
+     "spm": null,
+     "pace": 259,
+     "avgHr": 97.29343629343629,
+     "maxHr": 104,
+     "restS": null,
+     "startS": 2560,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 259
+    },
+    {
+     "n": 13,
+     "spm": null,
+     "pace": 326,
+     "avgHr": 92.34049079754601,
+     "maxHr": 111,
+     "restS": null,
+     "startS": 2819,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 326
+    },
+    {
+     "n": 14,
+     "spm": null,
+     "pace": 250,
+     "avgHr": 105.288,
+     "maxHr": 117,
+     "restS": null,
+     "startS": 3145,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 250
+    },
+    {
+     "n": 15,
+     "spm": null,
+     "pace": 250,
+     "avgHr": 105.436,
+     "maxHr": 119,
+     "restS": null,
+     "startS": 3395,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 250
+    },
+    {
+     "n": 16,
+     "spm": null,
+     "pace": 255,
+     "avgHr": 108.37647058823529,
+     "maxHr": 114,
+     "restS": null,
+     "startS": 3645,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 255
+    },
+    {
+     "n": 17,
+     "spm": null,
+     "pace": 272,
+     "avgHr": 109.38602941176471,
+     "maxHr": 122,
+     "restS": null,
+     "startS": 3900,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 272
+    },
+    {
+     "n": 18,
+     "spm": null,
+     "pace": 260,
+     "avgHr": 107.30384615384615,
+     "maxHr": 126,
+     "restS": null,
+     "startS": 4172,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 260
+    },
+    {
+     "n": 19,
+     "spm": null,
+     "pace": 216,
+     "avgHr": 90.33333333333333,
+     "maxHr": 105,
+     "restS": null,
+     "startS": 4432,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 216
+    },
+    {
+     "n": 20,
+     "spm": null,
+     "pace": 232,
+     "avgHr": 90.5603448275862,
+     "maxHr": 107,
+     "restS": null,
+     "startS": 4648,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 232
+    },
+    {
+     "n": 21,
+     "spm": null,
+     "pace": 296,
+     "avgHr": 96.94932432432432,
+     "maxHr": 111,
+     "restS": null,
+     "startS": 4880,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 296
+    },
+    {
+     "n": 22,
+     "spm": null,
+     "pace": 316,
+     "avgHr": 100.59810126582279,
+     "maxHr": 117,
+     "restS": null,
+     "startS": 5176,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 316
+    },
+    {
+     "n": 23,
+     "spm": null,
+     "pace": 295,
+     "avgHr": 110.30169491525423,
+     "maxHr": 125,
+     "restS": null,
+     "startS": 5492,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 295
+    },
+    {
+     "n": 24,
+     "spm": null,
+     "pace": 239,
+     "avgHr": 100.39748953974896,
+     "maxHr": 125,
+     "restS": null,
+     "startS": 5787,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 239
+    },
+    {
+     "n": 25,
+     "spm": null,
+     "pace": 218,
+     "avgHr": 92.68807339449542,
+     "maxHr": 106,
+     "restS": null,
+     "startS": 6026,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 218
+    },
+    {
+     "n": 26,
+     "spm": null,
+     "pace": 211,
+     "avgHr": 92.79620853080569,
+     "maxHr": 105,
+     "restS": null,
+     "startS": 6244,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 211
+    },
+    {
+     "n": 27,
+     "spm": null,
+     "pace": 242,
+     "avgHr": 101.55785123966942,
+     "maxHr": 123,
+     "restS": null,
+     "startS": 6455,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 242
+    },
+    {
+     "n": 28,
+     "spm": null,
+     "pace": 246,
+     "avgHr": 105.72764227642277,
+     "maxHr": 116,
+     "restS": null,
+     "startS": 6697,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 246
+    },
+    {
+     "n": 29,
+     "spm": null,
+     "pace": 253,
+     "avgHr": 106.59288537549408,
+     "maxHr": 111,
+     "restS": null,
+     "startS": 6943,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 253
+    },
+    {
+     "n": 30,
+     "spm": null,
+     "pace": 317,
+     "avgHr": 110.86119873817034,
+     "maxHr": 128,
+     "restS": null,
+     "startS": 7196,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 317
+    },
+    {
+     "n": 31,
+     "spm": null,
+     "pace": 301,
+     "avgHr": 118.29568106312293,
+     "maxHr": 132,
+     "restS": null,
+     "startS": 7513,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 301
+    },
+    {
+     "n": 32,
+     "spm": null,
+     "pace": 237,
+     "avgHr": 109.48523206751055,
+     "maxHr": 132,
+     "restS": null,
+     "startS": 7814,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 237
+    },
+    {
+     "n": 33,
+     "spm": null,
+     "pace": 165,
+     "avgHr": 80.98787878787878,
+     "maxHr": 101,
+     "restS": null,
+     "startS": 8051,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 165
+    },
+    {
+     "n": 34,
+     "spm": null,
+     "pace": 162,
+     "avgHr": 89.9753086419753,
+     "maxHr": 101,
+     "restS": null,
+     "startS": 8216,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 162
+    },
+    {
+     "n": 35,
+     "spm": null,
+     "pace": 473,
+     "avgHr": 79.86892177589851,
+     "maxHr": 105,
+     "restS": null,
+     "startS": 8378,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 473
+    },
+    {
+     "n": 36,
+     "spm": null,
+     "pace": 193,
+     "avgHr": 93.60103626943005,
+     "maxHr": 106,
+     "restS": null,
+     "startS": 8851,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 193
+    },
+    {
+     "n": 37,
+     "spm": null,
+     "pace": 220,
+     "avgHr": 111.3,
+     "maxHr": 127,
+     "restS": null,
+     "startS": 9044,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 220
+    },
+    {
+     "n": 38,
+     "spm": null,
+     "pace": 228,
+     "avgHr": 100.34649122807018,
+     "maxHr": 115,
+     "restS": null,
+     "startS": 9264,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 228
+    },
+    {
+     "n": 39,
+     "spm": null,
+     "pace": 212,
+     "avgHr": 102.78301886792453,
+     "maxHr": 123,
+     "restS": null,
+     "startS": 9492,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 212
+    },
+    {
+     "n": 40,
+     "spm": null,
+     "pace": 194,
+     "avgHr": 93.70618556701031,
+     "maxHr": 114,
+     "restS": null,
+     "startS": 9704,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 194
+    },
+    {
+     "n": 41,
+     "spm": null,
+     "pace": 241,
+     "avgHr": 111.77178423236515,
+     "maxHr": 125,
+     "restS": null,
+     "startS": 9898,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 241
+    },
+    {
+     "n": 42,
+     "spm": null,
+     "pace": 199,
+     "avgHr": 100.74874371859296,
+     "maxHr": 113,
+     "restS": null,
+     "startS": 10139,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 199
+    },
+    {
+     "n": 43,
+     "spm": null,
+     "pace": 229,
+     "avgHr": 107.14410480349345,
+     "maxHr": 114,
+     "restS": null,
+     "startS": 10338,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 229
+    },
+    {
+     "n": 44,
+     "spm": null,
+     "pace": 244,
+     "avgHr": 110.95081967213115,
+     "maxHr": 124,
+     "restS": null,
+     "startS": 10567,
+     "avgPower": null,
+     "distanceM": 1000,
+     "durationS": 244
+    }
+   ],
+   "avgPower": null,
+   "calories": 1734,
+   "elapsedS": 11823,
+   "distanceM": 43951.3,
+   "durationS": 10712,
+   "hasSeries": true,
+   "intensity": null,
+   "intervals": [
+    {
+     "hr": 97,
+     "avg": 5,
+     "endS": 495,
+     "watts": false,
+     "startS": 230,
+     "durationS": 266
+    },
+    {
+     "hr": 89,
+     "avg": 5,
+     "endS": 1136,
+     "watts": false,
+     "startS": 1077,
+     "durationS": 60
+    },
+    {
+     "hr": 79,
+     "avg": 6,
+     "endS": 1975,
+     "watts": false,
+     "startS": 1694,
+     "durationS": 282
+    },
+    {
+     "hr": 84,
+     "avg": 6,
+     "endS": 4754,
+     "watts": false,
+     "startS": 4542,
+     "durationS": 213
+    },
+    {
+     "hr": 91,
+     "avg": 5,
+     "endS": 6198,
+     "watts": false,
+     "startS": 6087,
+     "durationS": 112
+    },
+    {
+     "hr": 90,
+     "avg": 5,
+     "endS": 6439,
+     "watts": false,
+     "startS": 6304,
+     "durationS": 136
+    },
+    {
+     "hr": 89,
+     "avg": 6,
+     "endS": 8478,
+     "watts": false,
+     "startS": 7973,
+     "durationS": 506
+    },
+    {
+     "hr": 95,
+     "avg": 5,
+     "endS": 9053,
+     "watts": false,
+     "startS": 8807,
+     "durationS": 247
+    },
+    {
+     "hr": 101,
+     "avg": 5,
+     "endS": 9624,
+     "watts": false,
+     "startS": 9495,
+     "durationS": 130
+    },
+    {
+     "hr": 92,
+     "avg": 5,
+     "endS": 9876,
+     "watts": false,
+     "startS": 9702,
+     "durationS": 175
+    },
+    {
+     "hr": 100,
+     "avg": 5,
+     "endS": 10373,
+     "watts": false,
+     "startS": 10205,
+     "durationS": 169
+    }
+   ],
+   "lapGrades": null,
+   "powerHist": null,
+   "rollPower": 86,
+   "decoupling": -2.4,
+   "externalId": "PWERQzDR",
+   "loadSource": "hr",
+   "powerCurve": null,
+   "powerZones": null,
+   "strengthId": null,
+   "externalLoad": null,
+   "rollPowerLaps": null,
+   "deviceAutoLaps": null
+  },
+  {
+   "ef": 2.3,
+   "id": "mxmaezlkt1ya",
+   "kj": 1005,
+   "np": 284,
+   "vi": 1.04,
+   "rpe": 2,
+   "spm": null,
+   "date": "2026-12-12",
+   "feel": "normal",
+   "laps": [
+    {
+     "n": 1,
+     "spm": 84,
+     "pace": 360.84529505582134,
+     "avgHr": 122,
+     "maxHr": 138,
+     "startS": 0,
+     "avgPower": 304,
+     "distanceM": 501.6,
+     "durationS": 181
+    },
+    {
+     "n": 2,
+     "spm": 82,
+     "pace": 390.6624375328024,
+     "avgHr": 124,
+     "maxHr": 142,
+     "startS": 182,
+     "avgPower": 275,
+     "distanceM": 8764.6,
+     "durationS": 3424
+    }
+   ],
+   "load": 37.4,
+   "pace": null,
+   "zone": null,
+   "avgHr": 124,
+   "maxHr": 142,
+   "notes": "",
+   "sport": "run",
+   "start": "2026-12-12T16:01:58.000Z",
+   "title": "",
+   "trimp": 63,
+   "workS": null,
+   "zones": {
+    "I1": 3624,
+    "I2": 51,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0
+   },
+   "hrHist": {
+    "55": 5,
+    "60": 2,
+    "65": 2,
+    "70": 1,
+    "75": 1,
+    "80": 2,
+    "85": 2,
+    "90": 5,
+    "95": 6,
+    "100": 31,
+    "105": 71,
+    "110": 173,
+    "115": 720,
+    "120": 984,
+    "125": 993,
+    "130": 520,
+    "135": 126,
+    "140": 31
+   },
+   "source": "polar",
+   "timerS": 3605,
+   "ascentM": 200,
+   "hrCurve": {
+    "5": 142,
+    "10": 142,
+    "15": 142,
+    "30": 141,
+    "60": 137,
+    "120": 135,
+    "180": 133,
+    "240": 132,
+    "300": 130,
+    "360": 129,
+    "480": 129,
+    "600": 128,
+    "720": 127,
+    "900": 125,
+    "1200": 124,
+    "1800": 124,
+    "2700": 124,
+    "3600": 124
+   },
+   "lactate": "",
+   "powerHr": null,
+   "autoLaps": [
+    {
+     "n": 1,
+     "spm": null,
+     "pace": 384,
+     "avgHr": 125.0859375,
+     "maxHr": 142,
+     "restS": null,
+     "startS": 0,
+     "avgPower": 296.9583333333333,
+     "distanceM": 1000,
+     "durationS": 384
+    },
+    {
+     "n": 2,
+     "spm": null,
+     "pace": 480,
+     "avgHr": 123.74791666666667,
+     "maxHr": 132,
+     "restS": null,
+     "startS": 384,
+     "avgPower": 275.6166666666667,
+     "distanceM": 1000,
+     "durationS": 480
+    },
+    {
+     "n": 3,
+     "spm": null,
+     "pace": 356,
+     "avgHr": 117.26404494382022,
+     "maxHr": 124,
+     "restS": null,
+     "startS": 864,
+     "avgPower": 241.87640449438203,
+     "distanceM": 1000,
+     "durationS": 356
+    },
+    {
+     "n": 4,
+     "spm": null,
+     "pace": 454,
+     "avgHr": 128.87004405286345,
+     "maxHr": 140,
+     "restS": null,
+     "startS": 1220,
+     "avgPower": 306.24229074889865,
+     "distanceM": 1000,
+     "durationS": 454
+    },
+    {
+     "n": 5,
+     "spm": null,
+     "pace": 382,
+     "avgHr": 118.54973821989529,
+     "maxHr": 133,
+     "restS": null,
+     "startS": 1674,
+     "avgPower": 224.14933333333335,
+     "distanceM": 1000,
+     "durationS": 382
+    },
+    {
+     "n": 6,
+     "spm": null,
+     "pace": 341,
+     "avgHr": 122.85630498533725,
+     "maxHr": 131,
+     "restS": null,
+     "startS": 2056,
+     "avgPower": 269.4193548387097,
+     "distanceM": 1000,
+     "durationS": 341
+    },
+    {
+     "n": 7,
+     "spm": null,
+     "pace": 377,
+     "avgHr": 125.20424403183024,
+     "maxHr": 136,
+     "restS": null,
+     "startS": 2397,
+     "avgPower": 284.13262599469493,
+     "distanceM": 1000,
+     "durationS": 377
+    },
+    {
+     "n": 8,
+     "spm": null,
+     "pace": 364,
+     "avgHr": 122.5989010989011,
+     "maxHr": 131,
+     "restS": null,
+     "startS": 2774,
+     "avgPower": 283.2637362637363,
+     "distanceM": 1000,
+     "durationS": 364
+    },
+    {
+     "n": 9,
+     "spm": null,
+     "pace": 365,
+     "avgHr": 121.73424657534247,
+     "maxHr": 133,
+     "restS": null,
+     "startS": 3138,
+     "avgPower": 267.45205479452056,
+     "distanceM": 1000,
+     "durationS": 365
+    },
+    {
+     "n": 10,
+     "spm": null,
+     "pace": 398.14814814814815,
+     "avgHr": 127.34883720930233,
+     "maxHr": 135,
+     "restS": null,
+     "startS": 3503,
+     "avgPower": 290.98837209302326,
+     "distanceM": 432,
+     "durationS": 172
+    }
+   ],
+   "avgPower": 277,
+   "calories": 787,
+   "elapsedS": 3681,
+   "distanceM": 9266.2,
+   "durationS": 3605,
+   "hasSeries": true,
+   "intensity": null,
+   "intervals": [
+    {
+     "hr": 128,
+     "avg": 313,
+     "endS": 183,
+     "watts": true,
+     "startS": 37,
+     "durationS": 147
+    },
+    {
+     "hr": 131,
+     "avg": 317,
+     "endS": 401,
+     "watts": true,
+     "startS": 247,
+     "durationS": 155
+    },
+    {
+     "hr": 130,
+     "avg": 323,
+     "endS": 1371,
+     "watts": true,
+     "startS": 1243,
+     "durationS": 129
+    },
+    {
+     "hr": 134,
+     "avg": 315,
+     "endS": 1673,
+     "watts": true,
+     "startS": 1531,
+     "durationS": 143
+    },
+    {
+     "hr": 132,
+     "avg": 321,
+     "endS": 2490,
+     "watts": true,
+     "startS": 2388,
+     "durationS": 103
+    },
+    {
+     "hr": 129,
+     "avg": 315,
+     "endS": 3629,
+     "watts": true,
+     "startS": 3413,
+     "durationS": 217
+    }
+   ],
+   "lapGrades": [
+    143.2,
+    0.3
+   ],
+   "powerHist": null,
+   "decoupling": -0.6,
+   "externalId": "5AmnXaoM",
+   "loadSource": "hr",
+   "powerCurve": null,
+   "powerZones": null,
+   "strengthId": null,
+   "externalLoad": null,
+   "deviceAutoLaps": null
+  },
+  {
+   "ef": null,
+   "id": "mxmaf013elvk",
+   "kj": null,
+   "np": null,
+   "vi": null,
+   "rpe": null,
+   "spm": null,
+   "date": "2026-12-13",
+   "laps": [
+    {
+     "n": 1,
+     "spm": null,
+     "pace": null,
+     "avgHr": 83,
+     "maxHr": 106,
+     "startS": 0,
+     "avgPower": null,
+     "distanceM": null,
+     "durationS": 696
+    },
+    {
+     "n": 2,
+     "spm": null,
+     "pace": null,
+     "avgHr": 87,
+     "maxHr": 118,
+     "startS": 697,
+     "avgPower": null,
+     "distanceM": null,
+     "durationS": 1534
+    }
+   ],
+   "load": 8.5,
+   "pace": null,
+   "zone": null,
+   "avgHr": 86,
+   "maxHr": 118,
+   "notes": "",
+   "sport": "strength",
+   "start": "2026-12-13T18:30:18.000Z",
+   "title": "",
+   "trimp": 14,
+   "workS": null,
+   "zones": {
+    "I1": 2232,
+    "I2": 0,
+    "I3": 0,
+    "I4": 0,
+    "I5": 0
+   },
+   "hrHist": {
+    "40": 11,
+    "45": 17,
+    "50": 99,
+    "55": 75,
+    "60": 61,
+    "65": 76,
+    "70": 122,
+    "75": 130,
+    "80": 249,
+    "85": 390,
+    "90": 433,
+    "95": 219,
+    "100": 129,
+    "105": 138,
+    "110": 43,
+    "115": 40
+   },
+   "source": "polar",
+   "timerS": 2231,
+   "ascentM": null,
+   "hrCurve": {
+    "5": 118,
+    "10": 118,
+    "15": 117,
+    "30": 115,
+    "60": 113,
+    "120": 110,
+    "180": 109,
+    "240": 105,
+    "300": 102,
+    "360": 101,
+    "480": 98,
+    "600": 96,
+    "720": 92,
+    "900": 91,
+    "1200": 87,
+    "1800": 88
+   },
+   "lactate": "",
+   "powerHr": null,
+   "autoLaps": null,
+   "avgPower": null,
+   "calories": 236,
+   "elapsedS": 2235,
+   "distanceM": null,
+   "durationS": 2231,
+   "hasSeries": true,
+   "intensity": null,
+   "intervals": null,
+   "lapGrades": null,
+   "powerHist": null,
+   "decoupling": null,
+   "externalId": "0bLOWDD8",
+   "loadSource": "hr",
+   "powerCurve": null,
+   "powerZones": null,
+   "strengthId": null,
+   "externalLoad": null,
+   "deviceAutoLaps": null
   }
  ],
  "strength": [],
@@ -978270,19 +979405,6 @@
    "description": "Locker, ohne Anfahrt zur Loipe. Laufumfang langsam steigern (max. ca. 10 % pro Woche)."
   },
   {
-   "id": "mwuo1ysl5cba4",
-   "date": "2026-12-17",
-   "done": false,
-   "load": 50,
-   "zone": "I1",
-   "phase": "build",
-   "sport": "run",
-   "title": "Laufen (vor der Haustür)",
-   "source": "wizard",
-   "minutes": 60,
-   "description": "Locker, ohne Anfahrt zur Loipe. Laufumfang langsam steigern (max. ca. 10 % pro Woche)."
-  },
-  {
    "id": "mwuo1ysl7ssqd",
    "date": "2026-12-24",
    "done": false,
@@ -978478,19 +979600,6 @@
    "description": "20 min ein, 1× 25 min im Renntempo, ohne Pause, 15 min aus – Zeitfahren auf bekannter Runde – gut zum Vergleichen"
   },
   {
-   "id": "mwuo1ysljhwy1",
-   "date": "2026-12-16",
-   "done": false,
-   "load": 150,
-   "zone": "I3",
-   "phase": "build",
-   "sport": "skierg",
-   "title": "Double Threshold morgens: 3×20 min",
-   "source": "wizard",
-   "minutes": 100,
-   "description": "20 min ein, 3× 20 min Schwelle (Laktat ca. 2–3,5 mmol/l, kontrolliert), 2 min Pause, 15 min aus – eher untere Schwelle"
-  },
-  {
    "id": "mwuo1ysljw5w0",
    "date": "2027-01-01",
    "done": false,
@@ -978502,19 +979611,6 @@
    "source": "wizard",
    "minutes": 60,
    "description": "Locker, ohne Anfahrt zur Loipe. Laufumfang langsam steigern (max. ca. 10 % pro Woche)."
-  },
-  {
-   "id": "mwuo1yslkdhs0",
-   "date": "2026-12-16",
-   "done": false,
-   "load": 98,
-   "zone": "I3",
-   "phase": "build",
-   "sport": "run",
-   "title": "Double Threshold abends: 10×3 min",
-   "source": "wizard",
-   "minutes": 65,
-   "description": "15 min ein, 10× 3 min Schwelle (Laktat ca. 2–3,5 mmol/l, kontrolliert), 1 min Pause, 10 min aus"
   },
   {
    "id": "mwuo1ysll5ayp",
@@ -978580,19 +979676,6 @@
    "source": "wizard",
    "minutes": 70,
    "description": "20 min ein, 5× 5 min hart (I4), 2,5 min Pause, 15 min aus"
-  },
-  {
-   "id": "mwuo1yslmxgo3",
-   "date": "2026-12-18",
-   "done": false,
-   "load": 49,
-   "zone": "I2",
-   "phase": "build",
-   "sport": "xc_skate",
-   "title": "Vorbelastung: 30 min + 4×1 min + Sprints",
-   "source": "wizard",
-   "minutes": 45,
-   "description": "30 min locker, 4×1 min zügig, 3 kurze Sprints – 1–2 Tage vor dem Rennen"
   },
   {
    "id": "mwuo1yslog3gx",
@@ -978712,19 +979795,6 @@
    "description": "Locker, ohne Anfahrt zur Loipe. Laufumfang langsam steigern (max. ca. 10 % pro Woche)."
   },
   {
-   "id": "mwuo1yslrsyld",
-   "date": "2026-12-19",
-   "done": false,
-   "load": 249,
-   "zone": "I4",
-   "phase": "build",
-   "sport": "xc_skate",
-   "title": "Rennen: Gastein Classics ",
-   "source": "wizard",
-   "minutes": 136,
-   "description": "Inkl. Ein- und Auslaufen"
-  },
-  {
    "id": "mwuo1ysls3iue",
    "date": "2027-01-15",
    "done": false,
@@ -978749,19 +979819,6 @@
    "source": "wizard",
    "minutes": 100,
    "description": "20 min ein, 3× 20 min Schwelle (Laktat ca. 2–3,5 mmol/l, kontrolliert), 2 min Pause, 15 min aus – eher untere Schwelle"
-  },
-  {
-   "id": "mwuo1yslsxzyy",
-   "date": "2026-12-17",
-   "done": false,
-   "load": 104,
-   "zone": "I1",
-   "phase": "build",
-   "sport": "run",
-   "title": "Locker + Sprints",
-   "source": "wizard",
-   "minutes": 125,
-   "description": "Grundlage I1, gegen Ende 6–8× 10–15 s Sprint mit voller Pause"
   },
   {
    "id": "mwuo1yslt01g6",
@@ -978803,19 +979860,6 @@
    "description": "20 min ein, 3× 20 min Schwelle (Laktat ca. 2–3,5 mmol/l, kontrolliert), 2 min Pause, 15 min aus – eher untere Schwelle"
   },
   {
-   "id": "mwuo1yslw80jl",
-   "date": "2026-12-18",
-   "done": false,
-   "load": 104,
-   "zone": "I1",
-   "phase": "build",
-   "sport": "run",
-   "title": "Locker + Sprints",
-   "source": "wizard",
-   "minutes": 125,
-   "description": "Grundlage I1, gegen Ende 6–8× 10–15 s Sprint mit voller Pause"
-  },
-  {
    "id": "mwuo1yslwh8mk",
    "date": "2026-12-25",
    "done": false,
@@ -978827,19 +979871,6 @@
    "source": "wizard",
    "minutes": 105,
    "description": "Grundlage I1, gegen Ende 6–8× 10–15 s Sprint mit voller Pause"
-  },
-  {
-   "id": "mwuo1yslx3r2p",
-   "date": "2026-12-20",
-   "done": false,
-   "load": 175,
-   "zone": "I1",
-   "phase": "build",
-   "sport": "xc_classic",
-   "title": "Lange Grundlage",
-   "source": "wizard",
-   "minutes": 210,
-   "description": "Locker, viel Doppelstock, Verpflegung üben (60 g KH/h)"
   },
   {
    "id": "mwuo1yslx6dnu",
@@ -978866,19 +979897,6 @@
    "source": "wizard",
    "minutes": 170,
    "description": "Grundlage I1, gegen Ende 6–8× 10–15 s Sprint mit voller Pause"
-  },
-  {
-   "id": "mwuo1yslxjzqc",
-   "date": "2026-12-15",
-   "done": false,
-   "load": 50,
-   "zone": "I1",
-   "phase": "build",
-   "sport": "run",
-   "title": "Laufen (vor der Haustür)",
-   "source": "wizard",
-   "minutes": 60,
-   "description": "Locker, ohne Anfahrt zur Loipe. Laufumfang langsam steigern (max. ca. 10 % pro Woche)."
   },
   {
    "id": "mwuo1ysly34cr",
@@ -979190,17 +980208,6 @@
    "minutesGuessed": false
   },
   {
-   "id": "mxd3h9wuzm9g0",
-   "date": "2026-12-14",
-   "load": 50,
-   "zone": "I1",
-   "sport": "xc_classic",
-   "title": "Regeneration",
-   "source": "coach",
-   "minutes": 60,
-   "description": "Sehr locker, Puls unter 130, danach 15 min Mobility (Hüfte, Brustwirbelsäule, Waden). Start der Rennwoche Gastein, Gesamtumfang diese Woche ca. 12 h."
-  },
-  {
    "id": "mxd76i044q4g2",
    "date": "2026-12-12",
    "done": false,
@@ -979248,7 +980255,7 @@
   {
    "id": "mxd76i04k2aob",
    "date": "2026-12-13",
-   "done": false,
+   "done": true,
    "load": 34,
    "zone": "Kraft",
    "notes": "Kraft/Stabi, Titel am Bildrand abgeschnitten. Dauer nicht sichtbar.",
@@ -979293,7 +980300,7 @@
   {
    "id": "mxd76i04pvqdh",
    "date": "2026-12-13",
-   "done": false,
+   "done": true,
    "load": 150,
    "zone": "I1",
    "notes": "Schub/Skating lang, 3:00:00.",
@@ -979318,6 +980325,96 @@
    "minutes": 120,
    "externalId": "img-2026-12-10-lauf-mit-stöcke-2",
    "description": "Lauf mit Stöcken, 2:00:00.",
+   "minutesGuessed": false
+  },
+  {
+   "id": "mxn1edamyfegl",
+   "date": "2026-12-15",
+   "done": false,
+   "load": 50,
+   "zone": "I1",
+   "notes": "easy mit Anna, 1:00:00. Keine weiteren Vorgaben.",
+   "sport": "xc_skate",
+   "title": "easy mit Anna",
+   "source": "trainingpeaks",
+   "minutes": 60,
+   "externalId": "img-2026-12-15-easy-mit-anna-0",
+   "description": "easy mit Anna, 1:00:00. Keine weiteren Vorgaben.",
+   "minutesGuessed": false
+  },
+  {
+   "id": "mxn1edan14r0x",
+   "date": "2026-12-17",
+   "done": false,
+   "load": 75,
+   "zone": "I1",
+   "notes": "easy Skaten, 1:30:00.",
+   "sport": "xc_skate",
+   "title": "easy Skaten",
+   "source": "trainingpeaks",
+   "minutes": 90,
+   "externalId": "img-2026-12-17-easy-skaten-2",
+   "description": "easy Skaten, 1:30:00.",
+   "minutesGuessed": false
+  },
+  {
+   "id": "mxn1edanbp06m",
+   "date": "2026-12-16",
+   "done": false,
+   "load": 135,
+   "zone": "I3",
+   "notes": "Schub 3x15min auf Schnee, Gesamtdauer 1:30:00. Pausen und Intensität nicht angegeben.",
+   "sport": "xc_skate",
+   "title": "Schub 3x15min auf Schnee",
+   "source": "trainingpeaks",
+   "minutes": 90,
+   "externalId": "img-2026-12-16-schub-3x15min-auf-schnee-1",
+   "description": "Schub 3x15min auf Schnee, Gesamtdauer 1:30:00. Pausen und Intensität nicht angegeben.",
+   "minutesGuessed": false
+  },
+  {
+   "id": "mxn1edang7tga",
+   "date": "2026-12-18",
+   "done": false,
+   "load": 75,
+   "zone": "I1",
+   "notes": "Ski testen und easy laufen, 1:30:00.",
+   "sport": "xc_skate",
+   "title": "Ski testen und easy laufen",
+   "source": "trainingpeaks",
+   "minutes": 90,
+   "externalId": "img-2026-12-18-ski-testen-und-easy-laufen-3",
+   "description": "Ski testen und easy laufen, 1:30:00.",
+   "minutesGuessed": false
+  },
+  {
+   "id": "mxn1edanu4z05",
+   "date": "2026-12-19",
+   "done": false,
+   "load": 250,
+   "zone": "I5",
+   "notes": "Wettkampf Gastein (Pokal-Symbol). Laut Text: Rennen plus Warm-up und Cool-down, insgesamt 2h am Samstag.",
+   "sport": "xc_skate",
+   "title": "Gastein: Rennen inkl. Warm-up und Cool-down",
+   "source": "trainingpeaks",
+   "minutes": 120,
+   "externalId": "img-2026-12-19-gastein-rennen-inkl-warm-up-und-cool-dow-5",
+   "description": "Wettkampf Gastein (Pokal-Symbol). Laut Text: Rennen plus Warm-up und Cool-down, insgesamt 2h am Samstag.",
+   "minutesGuessed": false
+  },
+  {
+   "id": "mxn1edanxvpyr",
+   "date": "2026-12-20",
+   "done": false,
+   "load": 125,
+   "zone": "I1",
+   "notes": "Längere Einheit, 2:30:00. Details nicht angegeben.",
+   "sport": "xc_skate",
+   "title": "längere Einheit",
+   "source": "trainingpeaks",
+   "minutes": 150,
+   "externalId": "img-2026-12-20-längere-einheit-4",
+   "description": "Längere Einheit, 2:30:00. Details nicht angegeben.",
    "minutesGuessed": false
   }
  ],
@@ -981420,6 +982517,159 @@
     ]
    },
    "question": "Wie ist Plan von Trainerin deiner Meinung nach? "
+  },
+  {
+   "id": "mxmam7uje3n7d",
+   "key": "k3sqz",
+   "date": "2026-12-13",
+   "result": {
+    "model": "claude-opus-5-5",
+    "usage": {
+     "input": 4,
+     "output": 10294,
+     "cacheRead": 0,
+     "cacheWrite": 47752
+    },
+    "analyse": [
+     {
+      "text": "Über die letzten 12 Wochen (ca. 158 h inkl. Kraft) liegen etwa 83 % in I1, 9 % in I2, 4 % in I3 und 4 % in I4/I5. Das entspricht fast genau dem 92/4/4-Muster der Weltklasse-Senioren (Walther et al. 2023). Die lockeren Einheiten sind wirklich locker (Ø-Puls meist 101–125, also I1 unter ca. 139). Eine Grauzonen-Problematik gibt es nicht.",
+      "titel": "Intensitätsverteilung",
+      "bewertung": "gut"
+     },
+     {
+      "text": "Deine harten Tage lagen am 22.11., 25.11., 28.11., 2.12., 5.12., 9.12. und 12.12., also alle 3–4 Tage wie bei Walther, Kocbach & Sandbakk 2025. Lange Tage (z. B. 29.11. mit 181 min, 6.12. mit 196 min, 13.12. mit 179 min) sind sauber von harten getrennt. Auffällig: Die harten Rollski- und Skating-Einheiten enthalten oft viel I4 (22.11.: 41 min, 28.11.: 24 min, 12.12.: 20 min I4 + 8 min I5). Bevor Double Threshold dazukommt, muss pro Woche klar sein, welche Einheit Schwelle und welche wirklich hart ist.",
+      "titel": "Wochenstruktur und harte Tage",
+      "bewertung": "gut"
+     },
+     {
+      "text": "Nach dem Schnupfen (12.–25.10.) bist du von 10,9 h auf 20,2 h gesprungen (+85 %). Solche Sprünge gehen mit mehr Infekten einher (Svendsen et al. 2016). Seit dem 23.11. fällt der Umfang (19,3 → 13,8 → 12,4 h), die Ermüdung (81,6) ist dadurch abgebaut. Saisonvergleich: 432 h bis jetzt gegenüber 332 h in der ganzen Saison 25/26, die Entwicklung stimmt also.",
+      "titel": "Umfang und Belastungsverlauf",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "Vom 31.10. (213 W bei Puls 158) bis 18.11. (213 W bei Puls 149) ist die Leistung pro Herzschlag um etwa 6 % gestiegen, der Bestwert lag bei 227 W bei Puls 153. Das ist ein klarer aerober Fortschritt. Die 4×20-min-Einheiten vom 2.12. und 9.12. fehlen im Key-Session-Verlauf, bitte nachtragen. Zur Einordnung: 213–227 W entsprechen 95–101 % deiner SkiErg-FTP von 224 W. Für eine Schwelle im Sinne von Double Threshold (2–3,5 mmol/l) ist das eher hoch. Entweder ist die FTP veraltet, oder die Intervalle laufen zu hart. Ein Laktatcheck würde das klären.",
+      "titel": "Key Session 3×20 min (SkiErg)",
+      "bewertung": "info"
+     },
+     {
+      "text": "Die HRV liegt am 13.12. bei 139 und damit im Bereich der letzten zwei Wochen (121–156). Der Ruhepuls ist mit 40 leicht über deinen besten Werten (37–38), Recharge 3, und heute hast du dich bei 179 min Rollski klassisch schwach gefühlt. Das ist kein Alarmsignal, aber auch kein Freifahrtschein. Der Schlaf lag in 6 von 12 Nächten unter 7 h (Tiefstwert 5,7 h am 4.12.). Für 9.–11.12. fehlen die Erholungswerte.",
+      "titel": "Erholung",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "In den letzten 12 Wochen hattest du meist 0–1 Krafteinheit pro Woche statt der 2 aus deiner Strategie. Details zu Übungen und Lasten fehlen in den Daten. In der Rennsaison reicht 1 schwere, kurze Einheit pro Woche zum Erhalt (Rønnestad & Mujika 2014). Wichtig ist, dass sie nicht direkt vor Schlüsseleinheiten oder Rennen liegt.",
+      "titel": "Krafttraining",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "Die Metaanalyse von Bosquet et al. 2007 bezieht sich auf etwa 2-wöchige Taper vor Höhepunkten. Für ein B-Rennen ist ein kurzer Mini-Taper Praxiswissen, nicht direkt untersucht: ca. 30–40 % weniger Umfang über 5–6 Tage, eine kurze Intensität am Dienstag, Vorbelastung am Vortag. Kein Double Threshold drei Tage vor dem Rennen ist richtig. Er würde Ermüdung bringen, ohne bis Samstag zu wirken. Die Form sollte so bis Samstag leicht ins Plus gehen.",
+      "titel": "Taper für Gastein (B-Rennen)",
+      "bewertung": "gut"
+     },
+     {
+      "text": "Im Assistenten-Plan sind Rennen und Vorbelastung als Skating eingetragen, Gastein ist aber klassisch. Außerdem stehen am 17.12. zwei Läufe (60 + 125 min) und am Anreisetag 18.12. nochmal 125 min Laufen plus Vorbelastung. Das passt nicht zu einem Taper. Der neue Plan unten ersetzt diese Tage.",
+      "titel": "Fehler im bisherigen Wochenplan",
+      "bewertung": "kritisch"
+     }
+    ],
+    "costUsd": 0.4447,
+    "quellen": [
+     "Walther et al. 2023, Front Physiol – Junioren → Senioren, 17 Weltklasse-Langläufer",
+     "Walther, Kocbach & Sandbakk 2025, Eur J Sport Sci – Day-to-day Periodisierung",
+     "Sandbakk et al. 2025, Sports Med Open – Best Practice norwegischer Weltklasse-Trainer",
+     "Casado et al. 2023 – Das norwegische Modell (Review)",
+     "Bosquet et al. 2007, Med Sci Sports Exerc – Metaanalyse Tapering",
+     "Svendsen et al. 2016, Br J Sports Med – Training und Infekte bei Elite-Langläufern",
+     "Plews et al. 2013 / Granero-Gallegos et al. 2020 – HRV-gesteuertes Training",
+     "Rønnestad & Mujika 2014, Scand J Med Sci Sports – Krafttraining für Ausdauerleistung",
+     "Walsh et al. 2021, Br J Sports Med – Schlaf und Athleten (Konsens)",
+     "McGowan et al. 2015, Sports Med – Aufwärmen",
+     "Jeukendrup 2017, Sports Med – Darmtraining"
+    ],
+    "warnungen": [
+     "Bei Fieber, Halsschmerzen mit Krankheitsgefühl oder Symptomen unterhalb des Halses nicht starten. Gastein ist ein B-Rennen und kein Risiko wert.",
+     "Liegt der Ruhepuls am Montag oder Dienstag bei 43 oder höher oder die HRV deutlich unter 125, die Dienstagseinheit nur locker fahren.",
+     "Schlaf priorisieren, besonders in der Nacht auf Freitag (frühe Anreise): früh ins Bett, auf der Fahrt trinken, Hände waschen.",
+     "Woche ab 21.12.: Das Ziel von 18,9 h direkt nach einer Taperwoche mit ca. 10 h wäre ein Sprung von etwa +80 %. Besser ca. 15–16 h, mit Double Threshold am 23.12. als einziger Schwellen-Doppeleinheit. Die I4-Einheit am 26.12. dann eher kürzer (z. B. 4×4 min) oder streichen.",
+     "Double-Threshold-Intervalle bewusst unter Puls ca. 166 (bzw. Laktat 2–3,5 mmol/l) halten. Die bisherigen SkiErg-Schwellen bei ca. 100 % FTP sind dafür zu hart. Die Evidenz für Double Threshold stammt überwiegend aus Praxisberichten und kleinen Studien."
+    ],
+    "wochenplan": [
+     {
+      "zone": "I1",
+      "datum": "2026-12-14",
+      "sport": "xc_classic",
+      "titel": "Regeneration klassisch + Mobility",
+      "minuten": 60,
+      "belastung": 45,
+      "beschreibung": "Wie von deiner Trainerin geplant: sehr locker, Puls unter 130. Danach 15 min Mobility (Hüfte, Brustwirbelsäule, Waden). Morgens HRV und Ruhepuls prüfen."
+     },
+     {
+      "zone": "I3",
+      "datum": "2026-12-15",
+      "sport": "rollerski_classic",
+      "titel": "Schwelle klassisch kontrolliert: 4×6 min",
+      "minuten": 90,
+      "belastung": 95,
+      "beschreibung": "Auf Schnee alternativ xc_classic. 25 min locker ein inkl. 3 Steigerungen. Dann 4×6 min I3 im Wechsel Doppelstock flach / Diagonal leicht bergauf, Puls 158–166 (unter deiner Laktatschwelle von 170), 2 min Trabpause. Die letzte Wiederholung soll sich wie die erste anfühlen. Danach 2×1 min Renntempo mit 2 min Pause und 15 min locker aus. Ski und Wachs für Samstag testen."
+     },
+     {
+      "zone": "Kraft",
+      "datum": "2026-12-15",
+      "sport": "strength",
+      "titel": "Kraft Erhalt kurz (nachmittags)",
+      "minuten": 35,
+      "belastung": 25,
+      "beschreibung": "Mindestens 4–6 h nach der Schwelle, ca. 60 % des normalen Volumens. Kniebeuge 3×3 bei ca. 80–85 % 1RM, explosiv hoch. Klimmzüge (ggf. mit Zusatzgewicht) 3×4. Doppelstock-Zug am Kabelzug 3×5 explosiv, schwer. Box Jumps 3×4 mit voller Erholung. Copenhagen Plank 2×20 s je Seite. Kein Muskelversagen, Pausen 2–3 min."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-16",
+      "sport": "xc_classic",
+      "titel": "Locker klassisch mit Steigerungen",
+      "minuten": 90,
+      "belastung": 75,
+      "beschreibung": "Ohne Loipe alternativ Laufen 75 min. Puls unter 139, viel Doppelstock-Technik, am Ende 4×15 s Steigerungen. Kein Double Threshold diese Woche."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-17",
+      "sport": "run",
+      "titel": "Kurz locker + Spritzigkeit",
+      "minuten": 60,
+      "belastung": 45,
+      "beschreibung": "Locker vor der Haustür, Puls unter 139, gegen Ende 5×15 s zügig mit voller Pause. Abends packen, Kohlenhydrate auffüllen, früh schlafen wegen der Anreise."
+     },
+     {
+      "zone": "I2",
+      "datum": "2026-12-18",
+      "sport": "xc_classic",
+      "titel": "Anreise + Vorbelastung klassisch",
+      "minuten": 35,
+      "belastung": 30,
+      "beschreibung": "Nach der Anreise auf der Rennstrecke: 20 min locker, 3×1 min Renntempo (Puls bis ca. 170) mit 2 min Pause, 2–3 kurze Sprints, Wachs und Abfahrten prüfen. Wird es zu spät, reichen 20 min ganz locker. Viel trinken, kohlenhydratreich essen."
+     },
+     {
+      "zone": "I4",
+      "datum": "2026-12-19",
+      "sport": "xc_classic",
+      "titel": "Rennen: Gastein Classics 30 km klassisch (B)",
+      "minuten": 130,
+      "belastung": 170,
+      "beschreibung": "20 min ein inkl. 3–4 Steigerungen und 1–2 kurzen Belastungen im Renntempo, danach warm halten. Die ersten 10 min kontrolliert, dann gleichmäßig um die Schwelle (Puls ca. 165–175), Endbeschleunigung über Doppelstock. 60–90 g Kohlenhydrate pro Stunde bzw. Gel ab ca. 40 min. 15 min aus."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-20",
+      "sport": "xc_classic",
+      "titel": "Lockere Grundlage nach dem Rennen",
+      "minuten": 120,
+      "belastung": 95,
+      "beschreibung": "Statt 210 min: 90–120 min sehr locker, Puls unter 135, Verpflegung üben (60 g KH/h). Bei schweren Beinen oder erhöhtem Ruhepuls auf 60–90 min kürzen. Double-Threshold-Start erst am 23.12."
+     }
+    ],
+    "zusammenfassung": "Du gehst mit einer guten Ausgangslage in die Gastein-Woche: Die Fitness liegt bei 82 (nahe dem Saisonhoch von 87), die Form bei −0,8, und die Intensitätsverteilung ist weltklasseähnlich. Dein Gefühl stimmt: Diese Woche kein Double Threshold, sondern ein kurzer Taper mit etwa 10–11 h, einer kontrollierten Schwelleneinheit am Dienstag, einer Vorbelastung am Freitag nach der Anreise und dem Rennen klassisch am Samstag. Double Threshold startest du erst in der Woche ab 21.12., und zwar mit gebremstem Umfangssprung."
+   },
+   "question": "Nächste Woche Taper auf Gastein und jetzt wieder besser von Puls evt auch kein Double threshold die Woche Freitag früh morgens anreisrv"
   }
  ],
  "wellness": [
@@ -982109,6 +983359,16 @@
    "recharge": 5,
    "ansCharge": 4.7,
    "sleepScore": 69
+  },
+  {
+   "hrv": 139,
+   "date": "2026-12-13",
+   "restHr": 40,
+   "sleepH": 7.4,
+   "source": "polar",
+   "recharge": 3,
+   "ansCharge": -2.5,
+   "sleepScore": 65
   }
  ],
  "customExercises": [

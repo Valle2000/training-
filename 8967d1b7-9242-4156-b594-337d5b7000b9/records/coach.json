@@ -2166,5 +2166,163 @@
    },
    "question": "Wie ist Plan von Trainerin deiner Meinung nach? "
   }
+ },
+ {
+  "id": "mxmam7uje3n7d",
+  "deleted": false,
+  "updated_at": "2026-12-13T20:25:22.004641+00:00",
+  "data": {
+   "id": "mxmam7uje3n7d",
+   "key": "k3sqz",
+   "date": "2026-12-13",
+   "result": {
+    "model": "claude-opus-5-5",
+    "usage": {
+     "input": 4,
+     "output": 10294,
+     "cacheRead": 0,
+     "cacheWrite": 47752
+    },
+    "analyse": [
+     {
+      "text": "Über die letzten 12 Wochen (ca. 158 h inkl. Kraft) liegen etwa 83 % in I1, 9 % in I2, 4 % in I3 und 4 % in I4/I5. Das entspricht fast genau dem 92/4/4-Muster der Weltklasse-Senioren (Walther et al. 2023). Die lockeren Einheiten sind wirklich locker (Ø-Puls meist 101–125, also I1 unter ca. 139). Eine Grauzonen-Problematik gibt es nicht.",
+      "titel": "Intensitätsverteilung",
+      "bewertung": "gut"
+     },
+     {
+      "text": "Deine harten Tage lagen am 22.11., 25.11., 28.11., 2.12., 5.12., 9.12. und 12.12., also alle 3–4 Tage wie bei Walther, Kocbach & Sandbakk 2025. Lange Tage (z. B. 29.11. mit 181 min, 6.12. mit 196 min, 13.12. mit 179 min) sind sauber von harten getrennt. Auffällig: Die harten Rollski- und Skating-Einheiten enthalten oft viel I4 (22.11.: 41 min, 28.11.: 24 min, 12.12.: 20 min I4 + 8 min I5). Bevor Double Threshold dazukommt, muss pro Woche klar sein, welche Einheit Schwelle und welche wirklich hart ist.",
+      "titel": "Wochenstruktur und harte Tage",
+      "bewertung": "gut"
+     },
+     {
+      "text": "Nach dem Schnupfen (12.–25.10.) bist du von 10,9 h auf 20,2 h gesprungen (+85 %). Solche Sprünge gehen mit mehr Infekten einher (Svendsen et al. 2016). Seit dem 23.11. fällt der Umfang (19,3 → 13,8 → 12,4 h), die Ermüdung (81,6) ist dadurch abgebaut. Saisonvergleich: 432 h bis jetzt gegenüber 332 h in der ganzen Saison 25/26, die Entwicklung stimmt also.",
+      "titel": "Umfang und Belastungsverlauf",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "Vom 31.10. (213 W bei Puls 158) bis 18.11. (213 W bei Puls 149) ist die Leistung pro Herzschlag um etwa 6 % gestiegen, der Bestwert lag bei 227 W bei Puls 153. Das ist ein klarer aerober Fortschritt. Die 4×20-min-Einheiten vom 2.12. und 9.12. fehlen im Key-Session-Verlauf, bitte nachtragen. Zur Einordnung: 213–227 W entsprechen 95–101 % deiner SkiErg-FTP von 224 W. Für eine Schwelle im Sinne von Double Threshold (2–3,5 mmol/l) ist das eher hoch. Entweder ist die FTP veraltet, oder die Intervalle laufen zu hart. Ein Laktatcheck würde das klären.",
+      "titel": "Key Session 3×20 min (SkiErg)",
+      "bewertung": "info"
+     },
+     {
+      "text": "Die HRV liegt am 13.12. bei 139 und damit im Bereich der letzten zwei Wochen (121–156). Der Ruhepuls ist mit 40 leicht über deinen besten Werten (37–38), Recharge 3, und heute hast du dich bei 179 min Rollski klassisch schwach gefühlt. Das ist kein Alarmsignal, aber auch kein Freifahrtschein. Der Schlaf lag in 6 von 12 Nächten unter 7 h (Tiefstwert 5,7 h am 4.12.). Für 9.–11.12. fehlen die Erholungswerte.",
+      "titel": "Erholung",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "In den letzten 12 Wochen hattest du meist 0–1 Krafteinheit pro Woche statt der 2 aus deiner Strategie. Details zu Übungen und Lasten fehlen in den Daten. In der Rennsaison reicht 1 schwere, kurze Einheit pro Woche zum Erhalt (Rønnestad & Mujika 2014). Wichtig ist, dass sie nicht direkt vor Schlüsseleinheiten oder Rennen liegt.",
+      "titel": "Krafttraining",
+      "bewertung": "achtung"
+     },
+     {
+      "text": "Die Metaanalyse von Bosquet et al. 2007 bezieht sich auf etwa 2-wöchige Taper vor Höhepunkten. Für ein B-Rennen ist ein kurzer Mini-Taper Praxiswissen, nicht direkt untersucht: ca. 30–40 % weniger Umfang über 5–6 Tage, eine kurze Intensität am Dienstag, Vorbelastung am Vortag. Kein Double Threshold drei Tage vor dem Rennen ist richtig. Er würde Ermüdung bringen, ohne bis Samstag zu wirken. Die Form sollte so bis Samstag leicht ins Plus gehen.",
+      "titel": "Taper für Gastein (B-Rennen)",
+      "bewertung": "gut"
+     },
+     {
+      "text": "Im Assistenten-Plan sind Rennen und Vorbelastung als Skating eingetragen, Gastein ist aber klassisch. Außerdem stehen am 17.12. zwei Läufe (60 + 125 min) und am Anreisetag 18.12. nochmal 125 min Laufen plus Vorbelastung. Das passt nicht zu einem Taper. Der neue Plan unten ersetzt diese Tage.",
+      "titel": "Fehler im bisherigen Wochenplan",
+      "bewertung": "kritisch"
+     }
+    ],
+    "costUsd": 0.4447,
+    "quellen": [
+     "Walther et al. 2023, Front Physiol – Junioren → Senioren, 17 Weltklasse-Langläufer",
+     "Walther, Kocbach & Sandbakk 2025, Eur J Sport Sci – Day-to-day Periodisierung",
+     "Sandbakk et al. 2025, Sports Med Open – Best Practice norwegischer Weltklasse-Trainer",
+     "Casado et al. 2023 – Das norwegische Modell (Review)",
+     "Bosquet et al. 2007, Med Sci Sports Exerc – Metaanalyse Tapering",
+     "Svendsen et al. 2016, Br J Sports Med – Training und Infekte bei Elite-Langläufern",
+     "Plews et al. 2013 / Granero-Gallegos et al. 2020 – HRV-gesteuertes Training",
+     "Rønnestad & Mujika 2014, Scand J Med Sci Sports – Krafttraining für Ausdauerleistung",
+     "Walsh et al. 2021, Br J Sports Med – Schlaf und Athleten (Konsens)",
+     "McGowan et al. 2015, Sports Med – Aufwärmen",
+     "Jeukendrup 2017, Sports Med – Darmtraining"
+    ],
+    "warnungen": [
+     "Bei Fieber, Halsschmerzen mit Krankheitsgefühl oder Symptomen unterhalb des Halses nicht starten. Gastein ist ein B-Rennen und kein Risiko wert.",
+     "Liegt der Ruhepuls am Montag oder Dienstag bei 43 oder höher oder die HRV deutlich unter 125, die Dienstagseinheit nur locker fahren.",
+     "Schlaf priorisieren, besonders in der Nacht auf Freitag (frühe Anreise): früh ins Bett, auf der Fahrt trinken, Hände waschen.",
+     "Woche ab 21.12.: Das Ziel von 18,9 h direkt nach einer Taperwoche mit ca. 10 h wäre ein Sprung von etwa +80 %. Besser ca. 15–16 h, mit Double Threshold am 23.12. als einziger Schwellen-Doppeleinheit. Die I4-Einheit am 26.12. dann eher kürzer (z. B. 4×4 min) oder streichen.",
+     "Double-Threshold-Intervalle bewusst unter Puls ca. 166 (bzw. Laktat 2–3,5 mmol/l) halten. Die bisherigen SkiErg-Schwellen bei ca. 100 % FTP sind dafür zu hart. Die Evidenz für Double Threshold stammt überwiegend aus Praxisberichten und kleinen Studien."
+    ],
+    "wochenplan": [
+     {
+      "zone": "I1",
+      "datum": "2026-12-14",
+      "sport": "xc_classic",
+      "titel": "Regeneration klassisch + Mobility",
+      "minuten": 60,
+      "belastung": 45,
+      "beschreibung": "Wie von deiner Trainerin geplant: sehr locker, Puls unter 130. Danach 15 min Mobility (Hüfte, Brustwirbelsäule, Waden). Morgens HRV und Ruhepuls prüfen."
+     },
+     {
+      "zone": "I3",
+      "datum": "2026-12-15",
+      "sport": "rollerski_classic",
+      "titel": "Schwelle klassisch kontrolliert: 4×6 min",
+      "minuten": 90,
+      "belastung": 95,
+      "beschreibung": "Auf Schnee alternativ xc_classic. 25 min locker ein inkl. 3 Steigerungen. Dann 4×6 min I3 im Wechsel Doppelstock flach / Diagonal leicht bergauf, Puls 158–166 (unter deiner Laktatschwelle von 170), 2 min Trabpause. Die letzte Wiederholung soll sich wie die erste anfühlen. Danach 2×1 min Renntempo mit 2 min Pause und 15 min locker aus. Ski und Wachs für Samstag testen."
+     },
+     {
+      "zone": "Kraft",
+      "datum": "2026-12-15",
+      "sport": "strength",
+      "titel": "Kraft Erhalt kurz (nachmittags)",
+      "minuten": 35,
+      "belastung": 25,
+      "beschreibung": "Mindestens 4–6 h nach der Schwelle, ca. 60 % des normalen Volumens. Kniebeuge 3×3 bei ca. 80–85 % 1RM, explosiv hoch. Klimmzüge (ggf. mit Zusatzgewicht) 3×4. Doppelstock-Zug am Kabelzug 3×5 explosiv, schwer. Box Jumps 3×4 mit voller Erholung. Copenhagen Plank 2×20 s je Seite. Kein Muskelversagen, Pausen 2–3 min."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-16",
+      "sport": "xc_classic",
+      "titel": "Locker klassisch mit Steigerungen",
+      "minuten": 90,
+      "belastung": 75,
+      "beschreibung": "Ohne Loipe alternativ Laufen 75 min. Puls unter 139, viel Doppelstock-Technik, am Ende 4×15 s Steigerungen. Kein Double Threshold diese Woche."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-17",
+      "sport": "run",
+      "titel": "Kurz locker + Spritzigkeit",
+      "minuten": 60,
+      "belastung": 45,
+      "beschreibung": "Locker vor der Haustür, Puls unter 139, gegen Ende 5×15 s zügig mit voller Pause. Abends packen, Kohlenhydrate auffüllen, früh schlafen wegen der Anreise."
+     },
+     {
+      "zone": "I2",
+      "datum": "2026-12-18",
+      "sport": "xc_classic",
+      "titel": "Anreise + Vorbelastung klassisch",
+      "minuten": 35,
+      "belastung": 30,
+      "beschreibung": "Nach der Anreise auf der Rennstrecke: 20 min locker, 3×1 min Renntempo (Puls bis ca. 170) mit 2 min Pause, 2–3 kurze Sprints, Wachs und Abfahrten prüfen. Wird es zu spät, reichen 20 min ganz locker. Viel trinken, kohlenhydratreich essen."
+     },
+     {
+      "zone": "I4",
+      "datum": "2026-12-19",
+      "sport": "xc_classic",
+      "titel": "Rennen: Gastein Classics 30 km klassisch (B)",
+      "minuten": 130,
+      "belastung": 170,
+      "beschreibung": "20 min ein inkl. 3–4 Steigerungen und 1–2 kurzen Belastungen im Renntempo, danach warm halten. Die ersten 10 min kontrolliert, dann gleichmäßig um die Schwelle (Puls ca. 165–175), Endbeschleunigung über Doppelstock. 60–90 g Kohlenhydrate pro Stunde bzw. Gel ab ca. 40 min. 15 min aus."
+     },
+     {
+      "zone": "I1",
+      "datum": "2026-12-20",
+      "sport": "xc_classic",
+      "titel": "Lockere Grundlage nach dem Rennen",
+      "minuten": 120,
+      "belastung": 95,
+      "beschreibung": "Statt 210 min: 90–120 min sehr locker, Puls unter 135, Verpflegung üben (60 g KH/h). Bei schweren Beinen oder erhöhtem Ruhepuls auf 60–90 min kürzen. Double-Threshold-Start erst am 23.12."
+     }
+    ],
+    "zusammenfassung": "Du gehst mit einer guten Ausgangslage in die Gastein-Woche: Die Fitness liegt bei 82 (nahe dem Saisonhoch von 87), die Form bei −0,8, und die Intensitätsverteilung ist weltklasseähnlich. Dein Gefühl stimmt: Diese Woche kein Double Threshold, sondern ein kurzer Taper mit etwa 10–11 h, einer kontrollierten Schwelleneinheit am Dienstag, einer Vorbelastung am Freitag nach der Anreise und dem Rennen klassisch am Samstag. Double Threshold startest du erst in der Woche ab 21.12., und zwar mit gebremstem Umfangssprung."
+   },
+   "question": "Nächste Woche Taper auf Gastein und jetzt wieder besser von Puls evt auch kein Double threshold die Woche Freitag früh morgens anreisrv"
+  }
  }
 ]

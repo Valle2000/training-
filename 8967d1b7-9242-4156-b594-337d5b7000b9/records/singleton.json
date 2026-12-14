@@ -17,7 +17,7 @@
  {
   "id": "settings",
   "deleted": false,
-  "updated_at": "2026-12-13T16:08:32.90766+00:00",
+  "updated_at": "2026-12-14T08:54:50.570954+00:00",
   "data": {
    "ai": {
     "coach": {
@@ -148,6 +148,18 @@
      "date": "2026-12-07",
      "kind": "ask",
      "model": "claude-sonnet-5-5"
+    },
+    {
+     "usd": 0.4447,
+     "date": "2026-12-13",
+     "kind": "coach",
+     "model": "claude-opus-5-5"
+    },
+    {
+     "usd": 0.0145,
+     "date": "2026-12-14",
+     "kind": "planImport",
+     "model": "claude-sonnet-5-5"
     }
    ],
    "hrMax": "193",
@@ -240,7 +252,7 @@
     "peakHours": "19",
     "winterRunHours": "5"
    },
-   "lastSync": "2026-12-13T16:08:28.042Z",
+   "lastSync": "2026-12-14T08:54:03.138Z",
    "strategy": "Aktuell ca. 15 h Ausdauer pro Woche plus 2 Krafteinheiten (zusammen ca. 2 h). Bald möchte ich Double-Threshold-Tage einbauen und später auch etwas mehr Intensität.",
    "weightKg": "80",
    "ftpSkierg": "224",
