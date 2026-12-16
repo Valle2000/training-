@@ -1030,5 +1030,50 @@
    "ansCharge": -2.5,
    "sleepScore": 65
   }
+ },
+ {
+  "id": "2026-12-14",
+  "deleted": false,
+  "updated_at": "2026-12-16T08:39:32.911155+00:00",
+  "data": {
+   "hrv": 125,
+   "date": "2026-12-14",
+   "restHr": 38,
+   "sleepH": 6.3,
+   "source": "polar",
+   "recharge": 4,
+   "ansCharge": -1.6,
+   "sleepScore": 66
+  }
+ },
+ {
+  "id": "2026-12-15",
+  "deleted": false,
+  "updated_at": "2026-12-16T08:39:32.912615+00:00",
+  "data": {
+   "hrv": 149,
+   "date": "2026-12-15",
+   "restHr": 40,
+   "sleepH": 5.9,
+   "source": "polar",
+   "recharge": 3,
+   "ansCharge": -0.1,
+   "sleepScore": 55
+  }
+ },
+ {
+  "id": "2026-12-16",
+  "deleted": false,
+  "updated_at": "2026-12-16T11:36:05.230774+00:00",
+  "data": {
+   "hrv": 145,
+   "date": "2026-12-16",
+   "restHr": 40,
+   "sleepH": 8.2,
+   "source": "polar",
+   "recharge": 5,
+   "ansCharge": -2,
+   "sleepScore": 75
+  }
  }
 ]

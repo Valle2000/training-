@@ -5833,20 +5833,20 @@
  {
   "id": "mxn1edan14r0x",
   "deleted": false,
-  "updated_at": "2026-12-14T08:55:04.178829+00:00",
+  "updated_at": "2026-12-16T08:42:04.883407+00:00",
   "data": {
    "id": "mxn1edan14r0x",
    "date": "2026-12-17",
    "done": false,
-   "load": 75,
+   "load": 63,
    "zone": "I1",
    "notes": "easy Skaten, 1:30:00.",
-   "sport": "xc_skate",
-   "title": "easy Skaten",
+   "sport": "run",
+   "title": "easy laufen",
    "source": "trainingpeaks",
-   "minutes": 90,
+   "minutes": 75,
    "externalId": "img-2026-12-17-easy-skaten-2",
-   "description": "easy Skaten, 1:30:00.",
+   "description": "easy Lauf, 1:15:00.",
    "minutesGuessed": false
   }
  },
