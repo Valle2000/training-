@@ -5893,11 +5893,11 @@
  {
   "id": "mxn1edanu4z05",
   "deleted": false,
-  "updated_at": "2026-12-14T08:55:04.18024+00:00",
+  "updated_at": "2026-12-19T18:38:55.333445+00:00",
   "data": {
    "id": "mxn1edanu4z05",
    "date": "2026-12-19",
-   "done": false,
+   "done": true,
    "load": 250,
    "zone": "I5",
    "notes": "Wettkampf Gastein (Pokal-Symbol). Laut Text: Rennen plus Warm-up und Cool-down, insgesamt 2h am Samstag.",
