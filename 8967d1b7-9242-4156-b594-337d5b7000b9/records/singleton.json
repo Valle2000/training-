@@ -17,7 +17,7 @@
  {
   "id": "settings",
   "deleted": false,
-  "updated_at": "2026-12-19T19:47:40.016129+00:00",
+  "updated_at": "2026-12-23T16:11:59.911909+00:00",
   "data": {
    "ai": {
     "coach": {
@@ -252,7 +252,7 @@
     "peakHours": "19",
     "winterRunHours": "5"
    },
-   "lastSync": "2026-12-19T19:47:05.630Z",
+   "lastSync": "2026-12-23T16:11:55.325Z",
    "strategy": "Aktuell ca. 15 h Ausdauer pro Woche plus 2 Krafteinheiten (zusammen ca. 2 h). Bald möchte ich Double-Threshold-Tage einbauen und später auch etwas mehr Intensität.",
    "weightKg": "80",
    "ftpSkierg": "224",
