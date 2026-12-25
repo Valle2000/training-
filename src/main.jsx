@@ -56,7 +56,8 @@ function App() {
   useEffect(() => onSaveError(setSaveErr), []);
   // Vorschau-Adressen von Vercel haben einen eigenen, leeren Speicher.
   const wrongHost = typeof __APP_URL__ === 'string' && __APP_URL__ && !location.origin.startsWith(__APP_URL__) && !/localhost|127\.0\.0\.1/.test(location.hostname);
-  useEffect(() => { scrollTo(0, 0); }, [tab]);
+  // Beim Tab-Wechsel nach oben: es scrollt nur der Inhaltsbereich (fester App-Rahmen, siehe style.css).
+  useEffect(() => { document.querySelector("main")?.scrollTo(0, 0); }, [tab]);
 
   const common = { go: setTab, openActivity: setActivity, openAdd: () => setAdding(true) };
   return (

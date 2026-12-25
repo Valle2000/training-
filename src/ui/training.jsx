@@ -137,7 +137,7 @@ export function Training({ openActivity, openAdd }) {
                 <div key={d} id={`day-${d}`} className={`ag-day${d === t ? ' today' : ''}${d < t ? ' past' : ''}`}>
                   <button className="ag-date" onClick={() => setPlanItem({ date: d })} aria-label={`Einheit am ${fmtDate(d)} planen`}>
                     <span>{fmtDate(d, { weekday: 'short' }).replace('.', '')}</span><b>{Number(d.slice(8))}</b>
-                    {(() => { const v = d <= t ? dayVitals(d, wellness) : null; return v && (v.restHr || v.hrv) ? <small className="ag-vit" title={`Ruhepuls ${v.restHr ?? '–'} · HRV ${v.hrv ?? '–'} ms${v.sleepH ? ` · Schlaf ${v.sleepH} h` : ''}`}>{v.restHr && <i style={v.restHigh ? { color: 'var(--bad)' } : undefined}>♥{v.restHr}</i>}{v.hrv && <i style={v.hrvLow ? { color: 'var(--bad)' } : undefined}>{Math.round(v.hrv)}</i>}</small> : null; })()}
+                    {(() => { const v = d <= t ? dayVitals(d, wellness) : null; return v && (v.restHr || v.hrv) ? <small className="ag-vit" title={`Ruhepuls ${v.restHr ?? '–'} · HRV ${v.hrv ?? '–'} ms${v.sleepH ? ` · Schlaf ${v.sleepH} h` : ''}`}>{v.restHr && <i className={v.restHigh ? 'bad up' : undefined}>♥{v.restHr}</i>}{v.hrv && <i className={v.hrvLow ? 'bad down' : undefined}>{Math.round(v.hrv)}</i>}</small> : null; })()}
                   </button>
                   <div className="ag-items">
                     {race && <div className="ag-race">🏁 <b>{String(race.name || 'Rennen').trim()}</b>{race.distanceKm ? ` · ${race.distanceKm} km` : ''}{race.technique ? ` · ${race.technique}` : ''} <span className={`badge ${race.priority === 'A' ? 'b-kritisch' : race.priority === 'B' ? 'b-achtung' : 'b-info'}`}>{race.priority}</span></div>}

@@ -352,3 +352,21 @@ header .pill.on { background: var(--pill); border-color: var(--pill); color: var
 .wday .wd { width: 38px; padding-top: 13px }
 .wday .wrow + .wrow { border-top: 1px solid var(--line) }
 .wday .wrow .grow { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; font-size: 15px }
+/* Kalender: heutiges Datum schwarz (wie Auswahl), Warnwerte überall lesbar */
+.ag-day.today .ag-date { background: var(--pill); color: var(--pill-ink) }
+.ag-day.today .ag-date b { color: var(--pill-ink) }
+.ag-vit i.bad { color: var(--bad); font-weight: 800 }
+.ag-vit i.bad.up::after { content: " ↑"; font-size: 9px } .ag-vit i.bad.down::after { content: " ↓"; font-size: 9px }
+.ag-day.today .ag-vit i { color: var(--pill-ink); opacity: .85 }
+.ag-day.today .ag-vit i.bad { color: #ff9b8a; opacity: 1 }
+@media (prefers-color-scheme: dark) { .ag-day.today .ag-vit i.bad { color: #c0392b } }
+
+/* Fester App-Rahmen: Nur der Inhalt scrollt, Kopf und Navigation stehen fest.
+   Auf dem iPhone (Web-App vom Home-Bildschirm) rutschten fest positionierte Leisten beim Scrollen bzw.
+   Nachfedern sonst nach oben und blieben in der Bildschirmmitte hängen. */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none }
+#root { position: fixed; inset: 0; display: flex; flex-direction: column }
+header { position: relative; top: auto; flex: none }
+main { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
+  width: 100%; max-width: none; margin: 0; padding: 20px max(16px, calc((100% - 760px) / 2)) calc(128px + env(safe-area-inset-bottom)) }
+nav { position: absolute; transform: none; -webkit-transform: none }
