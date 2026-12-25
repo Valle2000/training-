@@ -94,7 +94,7 @@ await step('Kalender und Wochenliste', async () => {
   await page.evaluate(() => globalThis.document.querySelector('main').scrollTo(0, 1e6));
   await page.waitForTimeout(300);
   const nb = await page.locator('nav').boundingBox(), vh = page.viewportSize().height;
-  if (!nb || nb.y + nb.height < vh - 40) throw new Error(`Navigation nicht unten: ${JSON.stringify(nb)}`);
+  if (!nb || Math.abs(nb.y + nb.height - vh) > 2) throw new Error(`Navigation nicht bündig unten: ${JSON.stringify(nb)} bei Höhe ${vh}`);
   if (process.env.SHOTDIR) await page.screenshot({ path: process.env.SHOTDIR + '/nav.png' });
   await page.evaluate(() => globalThis.document.querySelector('main').scrollTo(0, 0));
   if (process.env.SHOTDIR) { await page.waitForTimeout(700); await page.screenshot({ path: process.env.SHOTDIR + '/plan.png' }); }

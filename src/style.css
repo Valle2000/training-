@@ -370,3 +370,9 @@ header { position: relative; top: auto; flex: none }
 main { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
   width: 100%; max-width: none; margin: 0; padding: 20px max(16px, calc((100% - 760px) / 2)) calc(128px + env(safe-area-inset-bottom)) }
 nav { position: absolute; transform: none; -webkit-transform: none }
+/* Rahmen = echte Bildschirmhöhe (iPhone-Web-App: inset 0 endete zu früh), Navigation bündig unten wie eine Tab-Leiste */
+#root { inset: auto; top: 0; left: 0; right: 0; height: 100vh; height: 100dvh }
+nav { left: 0; right: 0; bottom: 0; max-width: none; margin: 0; border-radius: 22px 22px 0 0; border-width: 1px 0 0;
+  padding: 6px max(8px, calc((100% - 560px) / 2)) calc(6px + env(safe-area-inset-bottom)) }
+main { padding-bottom: calc(96px + env(safe-area-inset-bottom)) }
+.toast { bottom: calc(84px + env(safe-area-inset-bottom)) }

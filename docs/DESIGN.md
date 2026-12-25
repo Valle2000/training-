@@ -83,7 +83,8 @@ Weiße Pille, gewählter Eintrag als schwarze Pille.
 
 ### Kopfzeile und Navigation
 - **Kopf:** hell, leicht durchsichtig mit Unschärfe (`rgba(242,244,247,.86)` + `backdrop-filter: blur(14px)`), Logo als schwarzes Quadrat (34 px, Radius 10) mit hellgrünem Symbol (`#c7f36b`), daneben App-Name fett und darunter eine kleine graue Zeile in Großbuchstaben.
-- **Untere Navigation:** schwebende Glas-Leiste (Radius 24, großer Schatten), aktiver Eintrag mit `--soft`-Hintergrund und Textfarbe `--ink`.
+- **Untere Navigation:** Glas-Leiste bündig am unteren Rand (oben abgerundet, Radius 22), mit `padding-bottom: env(safe-area-inset-bottom)` für den Home-Balken; aktiver Eintrag mit `--soft`-Hintergrund und Textfarbe `--ink`.
+- **App-Rahmen:** `html, body { overflow: hidden }`, `#root { position: fixed; top: 0; left: 0; right: 0; height: 100dvh; display: flex; flex-direction: column }`, nur `main` scrollt (`overflow-y: auto`), Navigation `position: absolute; bottom: 0`. So rutscht auf dem iPhone (Web-App vom Home-Bildschirm) nichts mit.
 
 ### Farbige Kacheln (Art der Einheit)
 Quadrat mit abgerundeten Ecken (Radius ≈ 30 % der Größe), Verlauf 140°, weißes Linien-Symbol (≈ 55 % der Größe).
@@ -130,4 +131,4 @@ Flache Karten in Pastell (`--warnbg` + `--warn`, `--goodbg` + `--good`, `--badbg
 - Seitenrand 16 px, Inhaltsbreite max. 760 px.
 - Karten innen 16–18 px, Abstand zwischen Karten 10–14 px.
 - Listenzeilen 9–12 px vertikal, 12–14 px Abstand zwischen Kachel und Text.
-- Unten Platz für die schwebende Navigation (≈ 128 px).
+- Unten Platz für die Navigation (≈ 96 px + Home-Balken).
